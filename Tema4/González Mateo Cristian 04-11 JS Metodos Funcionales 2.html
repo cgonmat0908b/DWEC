@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    
+    <h2>
+        Ejercicio 1: Reorganización de datos en una tabla<br><br>
+        Contexto: Estás gestionando una tabla de datos de un sistema y necesitas reorganizar algunas
+        filas.<br>
+        1. Descripción: Tienes un array que contiene los ID de las filas de una tabla: [10, 20, 30,
+        40, 50]. Luego:<br>
+        Usa Array.copyWithin() para copiar los IDs que van desde la posición 2 a 4, al
+        inicio del array (en la posición 0).<br>
+        Usa Array.reverse() para invertir el orden de los IDs en el array.<br>
+        Finalmente, usa Array.slice() para seleccionar los tres primeros IDs.<br>
+        2. Resultado esperado:<br>
+        [30, 40, 50]
+    </h2>
+
+    <div id="Ej1"></div>
+
+    <script>
+
+        let arrEj1 = [10,20,30,40,50];
+
+        let arrCopia = arrEj1.copyWithin(0,2,5);
+        
+        let arrInverso = arrCopia.reverse();
+
+        let arrSliceado = arrInverso.slice(0,3);
+
+        document.getElementById("Ej1").innerHTML = `
+        <p>Resultado tras todas las moficaciones: ${arrSliceado}</p>`;
+
+
+    </script>
+
+    <h2>
+        Ejercicio 2: Nombres de productos en un catálogo<br><br>
+        Contexto: Tienes un catálogo de productos con sus nombres y quieres mostrar la clave de
+        cada producto junto con su nombre.<br>
+        1. Descripción: Tienes un array con los nombres de los productos [“manzana”, “naranja”,
+        “plátano”]. Luego:<br>
+        Usa Array.entries() para obtener tanto la clave (índice) como el valor (nombre del
+        producto).<br>
+        Usa un bucle for...of para recorrer las entradas y mostrar un mensaje para cada
+        producto, por ejemplo: "Producto 0: manzana".<br>
+        Finalmente, usa Array.keys() para obtener un array de las claves de los
+        productos.<br>
+        2. Resultado esperado:<br>
+
+        Producto 0: manzana<br>
+        Producto 1: naranja<br>
+        Producto 2: plátano<br>
+        Claves de productos: [0, 1, 2]<br>
+    </h2>
+
+    <div id="Ej2"></div>
+
+    <script>
+        let arrEj2 = ["manzana", "naranja", "platano"];
+        let resultadoEj2 = "";
+        for (let [indice,fruta] of arrEj2.entries()){
+            resultadoEj2 += `Indice: ${indice} : ${fruta}<br>`;
+        }
+        let indices = [...arrEj2.keys()];
+
+        document.getElementById("Ej2").innerHTML = `
+        ${resultadoEj2}${indices}`;
+    </script>
+
+    <h2>
+        Ejercicio 3: Filtrar y ordenar un registro de estudiantes<br><br>
+        Contexto: Estás gestionando un registro de calificaciones de estudiantes.<br>
+        1. Descripción: Tienes un array con las calificaciones [85, 75, 95, 65, 90]. Luego:<br>
+        Usa Array.values() para obtener un iterador que contenga únicamente los valores
+        de las calificaciones.<br>
+        Usa Array.sort() con una función de comparación para ordenar las calificaciones
+        de mayor a menor.<br>
+        Finalmente, usa Array.slice() para obtener las tres calificaciones más altas.
+        2. Resultado esperado:<br>
+
+        [95, 90, 85]<br>
+    </h2>
+
+    <div id="Ej3"></div>
+
+    <script>
+
+        let calificaciones = [85,75,95,65,90];
+        let iterador = calificaciones.values();
+        let califOrdenadas = [...iterador].sort((num1,num2) => num2 - num1);
+
+        document.getElementById("Ej3").innerHTML = `
+        <p>Calificaciones ordenadas: ${califOrdenadas.slice(0,3).join(", ")}</p>`;
+
+    </script>
+
+    <h2>
+        Ejercicio 4: Gestión de pedidos en una tienda en línea
+        Contexto: Estás gestionando una lista de pedidos y necesitas modificarla para procesar y
+        mostrar ciertos pedidos prioritarios.
+        1. Descripción: Tienes un array con los números de pedidos [1003, 1001, 1002, 1005,
+        1004]. Luego:
+        Usa Array.sort() para ordenar los pedidos en orden ascendente.
+        Usa Array.reverse() para invertir el orden y mostrar los pedidos en orden
+        descendente (priorizando los más recientes).
+        Usa Array.slice() para seleccionar los tres primeros pedidos prioritarios.
+    </h2>
+    <div id="Ej4"></div>
+
+    <script>
+
+        let arrEj4 = [1003,1001,1002,1005,1004];
+        let arraEj4Ord = [...arrEj4].sort((num1,num2) => num1 - num2);
+        arraEj4Ord.reverse();
+        let tresPrimeros = arraEj4Ord.slice(0,3);
+
+        document.getElementById("Ej4").innerHTML = `${tresPrimeros}`;
+    </script>
+
+    <h2>
+        Contexto: Tienes una lista de IDs de empleados en un sistema, y necesitas reorganizarla y
+        filtrar los empleados activos.
+        1. Descripción: Crea un array con los IDs de los empleados [300, 200, 400, 100]. Luego:
+        Usa Array.toSorted() para crear un nuevo array con los IDs ordenados en orden
+        ascendente, sin modificar el array original.
+        Usa Array.toReverse() para crear una versión invertida de este array.
+        Usa Array.slice() para seleccionar los dos primeros empleados de la lista
+        invertida (los empleados más recientes).
+    </h2>
+    <div id="Ej5"></div>
+
+    <script>
+        let arrEj5 = [300,200,400,100];
+        let arrEj5Ord = arrEj5.toSorted((num1,num2) => num1 - num2);
+        let arrEj5OrdReverso = arrEj5Ord.toReversed();
+        let primeros2 = arrEj5OrdReverso.slice(0,2);
+
+        document.getElementById("Ej5").innerHTML = `${primeros2}`;
+    </script>
+
+    <h2>
+        Ejercicio 6: Selección de artículos destacados en una tienda
+        Contexto: Eres responsable de gestionar los artículos destacados en la página principal de una
+        tienda en línea.
+        1. Descripción: Crea un array que contenga los precios de los artículos destacados [50,
+        30, 20, 10, 40]. Luego:
+        Usa Array.copyWithin() para copiar el segundo y tercer artículo (índices 1 y 2) y
+        reemplazar las posiciones 3 y 4.
+        Usa Array.sort() para ordenar los precios de menor a mayor.
+        Usa Array.slice() para seleccionar los tres artículos más baratos.
+    </h2>
+    <div id="Ej6"></div>
+
+    <script>
+        let arrEj6 = [50,30,20,10,40];
+        arrEj6.copyWithin(3,1,3);
+        arrEj6.sort((num1,num2) => num1 - num2);
+        let arrEj6slice = arrEj6.slice(0,3);
+
+        document.getElementById("Ej6").innerHTML = `${arrEj6slice}`;
+    </script>
+
+    <h2>
+        Ejercicio 7: Mostrar claves y valores de configuraciones del sistema
+        Contexto: Estás administrando una aplicación y necesitas mostrar las configuraciones claves
+        junto con sus valores.
+        1. Descripción: Tienes un array con las configuraciones del sistema [“pantalla completa”,
+        “sonido activado”, “modo oscuro”]. Luego:
+        Usa Array.keys() para obtener las claves de cada configuración.
+        Usa Array.values() para obtener los valores.
+        Usa un bucle for...of para mostrar tanto la clave como el valor de cada
+        configuración en la consola.
+    </h2>
+    <div id="Ej7"></div>
+
+    <script>
+        let arrEj7 = ["pantalla completa", "sonido activado", "modo oscuro"];
+        let indicesEj7 = arrEj7.keys();
+        let valoresEj7 = arrEj7.values();
+        let resultadoEj7 = "";
+
+        for(indice of indicesEj7){
+            resultadoEj7 += `Indice ${indice}: ${valoresEj7.next().value}<br>`;
+        }
+
+        document.getElementById("Ej7").innerHTML = `${resultadoEj7}`;
+    </script>
+
+    <h2>
+        Ejercicio 8: Reorganizar comentarios de un blog
+        Contexto: Estás gestionando los comentarios de un blog y necesitas reorganizarlos.
+        1. Descripción: Tienes un array con los IDs de los comentarios más recientes en un blog
+        [5003, 5001, 5002, 5005, 5004]. Luego:
+        Usa Array.toSorted() para crear un array con los comentarios ordenados por
+        orden ascendente (más antiguos primero).
+        Usa Array.reverse() para invertir el orden y mostrar los comentarios en orden
+        descendente (más recientes primero).
+        Usa Array.slice() para seleccionar los últimos dos comentarios publicados.
+    </h2>
+    <div id="Ej8"></div>
+
+    <script>
+        let arrEj8 = [5003,5001,5002,5005,5004];
+        let arrEj8Ord = arrEj8.toSorted((num1,num2) => num1 - num2);
+        arrEj8Ord.reverse();
+        let arrEj8OrdSlice = arrEj8Ord.slice(0,2);
+
+        document.getElementById("Ej8").innerHTML = `${arrEj8OrdSlice}`;
+    </script>
+
+</body>
+
+</html>

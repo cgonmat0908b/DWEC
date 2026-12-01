@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Nombre: Cristian González Mateo</h2>
+    <h2>Práctica: 04-12 JS Metodos Funcionales 3</h2>
+
+    <h2>
+        Ejercicio 1: Verificación de productos en un inventario
+        Contexto: Tienes un inventario de productos y quieres verificar si un producto específico está
+        en stock.
+        1. Descripción: Tienes un array con los nombres de los productos [“manzana”, “naranja”,
+        “plátano”, “pera”]. Luego:
+        Usa Array.includes() para verificar si la "naranja" está en el inventario.
+        Usa Array.includes() nuevamente para comprobar si "mango"
+    </h2>
+    <div id="Ej1"></div>
+
+    <script>
+        let productos = ["manzana","naranja","plátano","pera"];
+
+        let existeNaranja = productos.includes("naranja");
+        let existeMango = productos.includes("Mango",2);
+
+        document.getElementById("Ej1").innerHTML = `Existe naranja en el array?: ${existeNaranja}<br>
+        Existe mango en el array a partir del indice 2?: ${existeMango}`;
+    </script>
+
+    <h2>
+        Ejercicio 2: Verificar si una variable es un array
+        Contexto: Estás procesando datos y necesitas asegurarte de que ciertas variables sean
+        arrays.
+        1. Descripción: Tienes una variable data que podría ser un array o no. Luego:
+        Usa Array.isArray() para verificar si la variable data es realmente un array o no.
+        Si es un array, debes recorrerlo y mostrar los elementos. Si no es un array,
+        muestra un mensaje de error.
+    </h2>
+    <div id="Ej2"></div>
+
+    <script>
+        let data = [1,2,3,4];
+        let resultadoEj2 = "";
+
+        if(Array.isArray(data)){
+            resultadoEj2 += data.join(",");
+        }else{
+            resultadoEj2 += "No es un array";
+        }
+
+        document.getElementById("Ej2").innerHTML = `${resultadoEj2}`;
+    </script>
+
+    <h2>
+        Ejercicio 3: Validación de formularios
+        Contexto: Estás validando un formulario en el que se espera que todos los campos estén
+        completados.
+        1. Descripción: Tienes un array que representa el estado de varios campos en un
+        formulario, donde cada valor es un booleano indicando si el campo está lleno (true) o
+        vacío (false): [true, true, false, true]. Luego:
+        Usa Array.every() para verificar si todos los campos están completos.
+        Si algún campo está vacío, muestra un mensaje de advertencia.
+    </h2>
+    <div id="Ej3"></div>
+
+    <script>
+
+        let camposForm = [true,true,true,false];
+        let resultadoEj3 = "";
+
+        if(camposForm.every((campo) => campo)){
+            resultadoEj3 += "Todos los campos estan llenos";
+        }else{
+            resultadoEj3 += "Algún campo esta vacio.";
+        }
+    
+
+        document.getElementById("Ej3").innerHTML = `${resultadoEj3}`;
+    </script>
+
+    <h2>
+        Ejercicio 4: Verificación de permisos de usuarios
+        Contexto: Estás verificando si al menos uno de los usuarios tiene permiso para realizar una
+        acción.
+        1. Descripción: Tienes un array que indica si ciertos usuarios tienen permisos [false, false,
+        true, false]. Luego:
+        Usa Array.some() para verificar si al menos un usuario tiene permisos para
+        realizar una acción específica.
+    </h2>
+    <div id="Ej4"></div>
+
+    <script>
+        let permisos = [true,false,true,false,false];
+        let resultadoEj4 = "";
+
+        if(permisos.some((permiso) => permiso)){
+            resultadoEj4 += "Al menos un usuario tiene permiso";
+        }else{
+            resultadoEj4 += "Ningún usuario tiene permisos";
+        }
+
+        document.getElementById("Ej4").innerHTML = `${resultadoEj4}`;
+    </script>
+
+    <h2>
+        Ejercicio 5: Encontrar el primer producto con stock bajo
+        Contexto: Tienes un inventario de productos con sus cantidades y necesitas encontrar el
+        primer producto con un stock menor a 10 unidades.
+    
+        1. Descripción: Tienes un array con las cantidades de stock [15, 7, 25, 5]. Luego:
+        Usa Array.find() para encontrar el primer producto con stock menor a 10.
+    </h2>
+    <div id="Ej5"></div>
+
+    <script>
+        let stock = [15,7,25,5];
+        let primerMenor10 = stock.find((producto) => producto < 10); 
+
+        document.getElementById("Ej5").innerHTML = `
+        El stock del primer producto menor que 10 es: ${primerMenor10}`;
+    </script>
+
+    <h2>
+        Ejercicio 6: Encontrar el último pedido urgente
+        Contexto: Estás gestionando pedidos y necesitas encontrar el último pedido con prioridad alta.
+        1. Descripción: Tienes un array con las prioridades de los pedidos [“baja”, “media”, “alta”,
+        “baja”]. Luego:
+        Usa Array.findLast() para encontrar el último pedido con prioridad "alta".
+    </h2>
+    <div id="Ej6"></div>
+
+    <script>
+        let prioridades = ["baja","media","alta","baja"];
+        let ultimoPedidoAlta = prioridades.findLast((prioridad) => prioridad === "alta");
+
+        document.getElementById("Ej6").innerHTML = `${ultimoPedidoAlta}`;
+    </script>
+
+    <h2>Ejercicio 7: Encontrar el índice del primer producto en oferta
+        Contexto: En una tienda en línea, necesitas encontrar el índice del primer producto que está
+        en oferta.
+        1. Descripción: Tienes un array que indica el precio de los productos [100, 50, 30, 150].
+        Luego:
+        Usa Array.findIndex() para encontrar el índice del primer producto cuyo precio es
+        menor a 50 (producto en oferta).
+    </h2>
+    <div id="Ej7"></div>
+
+    <script>
+        let precios = [100,50,30,150];
+        let indicePrimerMenor50 = precios.findIndex((precio) => precio < 50);
+
+        document.getElementById("Ej7").innerHTML = `${indicePrimerMenor50}`;
+    </script>
+
+    <h2>
+        Ejercicio 8: Encontrar el índice del último cliente VIP
+        Contexto: Tienes una lista de clientes y necesitas encontrar el índice del último cliente VIP.
+        1. Descripción: Tienes un array con el estatus de los clientes [“regular”, “VIP”, “regular”,
+        “VIP”]. Luego:
+        Usa Array.findLastIndex() para encontrar el índice del último cliente con estatus
+        "VIP".
+    </h2>
+    <div id="Ej8"></div>
+
+    <script>
+        let estatus = ["regular","VIP","regular","VIP"];
+        let ultIndiceVIP = estatus.findLastIndex((estatus) => estatus === "VIP");
+
+        document.getElementById("Ej8").innerHTML = `${ultIndiceVIP}`;
+    </script>
+
+    <h2>
+        Ejercicio 9: Búsqueda del índice de un producto específico
+        Contexto: Tienes una lista de productos y necesitas encontrar la posición de uno específico.
+        1. Descripción: Tienes un array con los nombres de los productos [“manzana”, “naranja”,
+        “plátano”]. Luego:
+        Usa Array.indexOf() para encontrar el índice del producto "plátano".
+        Usa Array.lastIndexOf() para buscar el último índice del producto "manzana", en
+        caso de que esté duplicado.
+    </h2>
+    <div id="Ej9"></div>
+
+    <script>
+        let frutas = ["manzana","naranja","plátano"];
+        let primerIndicePlatano = frutas.indexOf("plátano");
+        let ultIndiceManzana = frutas.lastIndexOf("manzana");
+
+        document.getElementById("Ej9").innerHTML = `
+        Primer índice plátano: ${primerIndicePlatano}<br>
+        Último índice manzana: ${ultIndiceManzana}`;
+    </script>
+
+    <h2>Ejercicio 10: Validación de usuarios con un tipo específico
+        Contexto: Estás verificando si en una lista de usuarios hay un tipo de usuario específico (por
+        ejemplo, "administrador").
+        1. Descripción: Tienes un array con los roles de los usuarios [“usuario”, “usuario”, “admin”,
+        “moderador”]. Luego:
+        Usa Array.includes() para verificar si hay un administrador.
+        Usa Array.some() para verificar si al menos uno de los usuarios es un
+        administrador.
+    </h2>
+    <div id="Ej10"></div>
+
+    <script>
+        let roles = ["usuario","usuario","admin","moderador"];
+
+        let hayAdmin = roles.includes("admin");
+        let alMenosUnAdmin = roles.some((usuario) => usuario === "admin");
+
+        document.getElementById("Ej10").innerHTML = ``;
+    </script>
+
+</body>
+
+</html>
