@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    
+    <h2>Nombre: Cristian González Mateo</h2>
+    <h2>Práctica: 04-04 JS Objetos</h2>
+
+    <h2>
+        Ejercicio 1. Crea un objeto alumno con los siguientes valores metodos y propiedades
+        1. Propiedades: nombre, apellidos, id, NombreModulos, notasModulos (estos dos son dos arrays
+        paralelos)
+        2. Metodos:
+        1. set y get de las propiedades nombre, apellidos, id
+        2. Mostrar modulos(id): muestra el nombre de los modulos
+        3. nota(nombremodulo) : muestra la nota del modulo
+        4. media(id) te muestra su media
+        5. suspensas(id): te muestra las notas suspensas
+        6. Aprobadas(id): te muestra las notas aprobadas
+        el id es para que se muestre en el InnerElement que tenga ese id.
+    </h2>
+    <div id="Ej1"></div>
+
+    <script>
+        
+        // Constructor
+        function Alumno(nombre,apellidos,id,NombreModulos,notasModulos){
+            this.nombre = nombre;
+            this.apellidos = apellidos
+            this.id = id;
+            this.NombreModulos = NombreModulos;
+            this.notasModulos = notasModulos;
+        };
+
+        // setters
+        Alumno.prototype.setNombre = function(nombre) {this.nombre = nombre};
+        Alumno.prototype.setApellidos = function(apellidos) {this.apellidos = apellidos};
+        Alumno.prototype.setId = function(id) {this.id = id};
+
+        // getters
+        Alumno.prototype.getNombre = function() {return this.nombre};
+        Alumno.prototype.getApellidos = function() {return this.apellidos};
+        Alumno.prototype.getId = function() {return this.id};
+
+        // Mostrar módulos
+        Alumno.prototype.modulos = function (id){ document.getElementById(id).innerHTML = this.NombreModulos};
+
+        // Nota módulo
+        Alumno.prototype.nota = function(nomMod){
+            let indice = this.NombreModulos.indexOf(nomMod);
+            document.getElementById("Ej1").innerHTML = this.notasModulos[indice];
+        };
+
+        // Media notas
+        Alumno.prototype.media = function(id) {
+            let suma = this.notasModulos.reduce((acum,num) => acum + num,0)
+            document.getElementById(id).innerHTML = suma / this.notasModulos.length;
+        };
+
+        // Suspensas
+        Alumno.prototype.suspensas = function(id){
+            let suspensas = this.notasModulos.filter((num) => num < 5);
+            document.getElementById(id).innerHTML = suspensas;
+        }
+
+        // Aprobadas
+        Alumno.prototype.aprobadas = function(id){
+            let aprobadas = this.notasModulos.filter((num) => num >= 5);
+            document.getElementById(id).innerHTML = aprobadas;
+        }
+
+        let nombreModulos = ["DWEC","DIW","DWES","Despliegue","Ing"];
+        let notasMods = [1,10,2,8,5]
+        let alum = new Alumno("Paco","González Vazquez", 5, nombreModulos, notasMods);
+
+    </script>
+
+    <h2>
+        Ejercicio 2. Realiza el anterior para que los metodos sean funciones anonimas. Usando la notacion () =>
+    </h2>
+    <div id="Ej2"></div>
+
+    <script>
+        // Mostrar módulos
+        Alumno.prototype.modulos =(id) => { document.getElementById(id).innerHTML = this.NombreModulos};
+
+        // Nota módulo
+        Alumno.prototype.nota = (nomMod) => {
+            let indice = this.NombreModulos.indexOf(nomMod);
+            document.getElementById("Ej1").innerHTML = this.notasModulos[indice];
+        };
+
+        // Media notas
+        Alumno.prototype.media = (id) => {
+            let suma = this.notasModulos.reduce((acum,num) => acum + num,0)
+            document.getElementById(id).innerHTML = suma / this.notasModulos.length;
+        };
+
+        // Suspensas
+        Alumno.prototype.suspensas = (id) => {
+            let suspensas = this.notasModulos.filter((num) => num < 5);
+            document.getElementById(id).innerHTML = suspensas;
+        }
+
+        // Aprobadas
+        Alumno.prototype.aprobadas = (id) => {
+            let aprobadas = this.notasModulos.filter((num) => num >= 5);
+            document.getElementById(id).innerHTML = aprobadas;
+        }
+    </script>
+
+    <h2>
+        Ejercicio 3. Crea un ejemplo que Muestra cada elemento.
+    </h2>
+    <div id="Ej3"></div>
+
+    <script>
+
+        document.getElementById("Ej3").innerHTML = ``;
+    </script>
+
+    <h2></h2>
+    <div id="Ej4"></div>
+
+    <script>
+
+        document.getElementById("Ej4").innerHTML = ``;
+    </script>
+
+    <h2></h2>
+    <div id="Ej5"></div>
+
+    <script>
+
+        document.getElementById("Ej5").innerHTML = ``;
+    </script>
+
+    <h2></h2>
+    <div id="Ej6"></div>
+
+    <script>
+
+        document.getElementById("Ej6").innerHTML = ``;
+    </script>
+
+    <h2></h2>
+    <div id="Ej7"></div>
+
+    <script>
+
+        document.getElementById("Ej7").innerHTML = ``;
+    </script>
+
+    <h2></h2>
+    <div id="Ej8"></div>
+
+    <script>
+
+        document.getElementById("Ej8").innerHTML = ``;
+    </script>
+
+    <h2></h2>
+    <div id="Ej9"></div>
+
+    <script>
+
+        document.getElementById("Ej9").innerHTML = ``;
+    </script>
+
+    <h2></h2>
+    <div id="Ej10"></div>
+
+    <script>
+
+        document.getElementById("Ej10").innerHTML = ``;
+    </script>
+
+</body>
+
+</html>
