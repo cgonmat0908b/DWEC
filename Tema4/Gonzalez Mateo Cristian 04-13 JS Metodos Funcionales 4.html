@@ -103,7 +103,11 @@
 
     <script>
         
+        let categorias = ["Electrónica",["Teléfonos","Computadoras"],"Ropa"];
+        let listaPlana = categorias.flat();
+
         document.getElementById("Ej7").innerHTML = `
+        <p>Lista aplanada: ${listaPlana.join("-")}</p>
         `;
     </script>
 
@@ -111,7 +115,12 @@
     <div id="Ej8"></div>
 
     <script>
+
+        let nombres = ["juan","maría","pedro"];
+        let nombresMayus = nombres.map((nom) => nom.toUpperCase());
+
         document.getElementById("Ej8").innerHTML = `
+        <p>Nombres en mayúsculas: ${nombresMayus}</p>
         `;
     </script>
 
@@ -119,7 +128,16 @@
     <div id="Ej9"></div>
 
     <script>
+
+        let cantidades = [10,20,30,40];
+        let mensaje = "";
+
+        cantidades.forEach(cantidad => {
+            mensaje += `Se vendieron ${cantidad} productos<br>`;
+        });
+
         document.getElementById("Ej9").innerHTML = `
+        ${mensaje}
         `;
     </script>
 
@@ -127,7 +145,12 @@
     <div id="Ej10"></div>
 
     <script>
+
+        let precios2 = [50,100,150];
+        let precios2Descuentos = precios2.map((precio) => precio * 0.9);
+
         document.getElementById("Ej10").innerHTML = `
+        <p>Lista de precios con descuento aplicado: ${precios2Descuentos}</p>
         `;
     </script>
 
