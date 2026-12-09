@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <select name="select1" id="select1">
+        <option value="op1">Op1</option>
+        <option value="op2">Op2</option>
+        <option value="op3">Op3</option>
+    </select>
+
+    <button id="botonSelect"> Valor seleccionado</button>
+    <div id="selcValor"></div>
+
+    <script>
+
+        document.getElementById("botonSelect").addEventListener("click",valorSeleccionado);
+
+        function valorSeleccionado(){
+            let indice = document.getElementById("select1").selectedIndex;
+            let valor = document.getElementById("select1").options[indice].value;
+            document.getElementById("selcValor").innerHTML = valor;
+        }
+
+    </script>
+
+    <br>
+    <label for="radio">Selecciona</label>
+    <input type="radio" name="radio1" id="radio1" value="op1">
+    <input type="radio" name="radio1" id="radio2" value="op2">
+    <input type="radio" name="radio1" id="radio3" value="op3">
+    
+    <button id="botonRadio">Valor seleccionado</button>
+    <div id="radioValor"></div>
+    
+    <script>
+
+        document.getElementById("botonRadio").addEventListener("click",valorSeleccionadoR);
+
+        function valorSeleccionadoR(){
+            let opcionesRadio = document.getElementsByName("radio1");
+            for(indice in opcionesRadio){
+                if(opcionesRadio[indice].checked){
+                    document.getElementById("radioValor").innerHTML = opcionesRadio[indice].value;
+                }
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

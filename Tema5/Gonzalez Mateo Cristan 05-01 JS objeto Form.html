@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Nombre: Cristian González Mateo</h2>
+    <h2>Práctica: 05-01 JS objeto Form</h2>
+
+    <form action="" method="post">
+        <div>
+            <fieldset>
+                <legend> Datos Personales </legend>
+                <p> Nombre: <input type="text" name="name_control" id="input1" autofocus required /> </p>
+                <p> Contraseña: <input type="password" name="pass_control" id="input2" required /></p>
+                <p> Correo Electrónico: <input type="email" id="input3" name="email_control" required /></p>
+                <br />
+            </fieldset>
+            <fieldset>
+                <legend> Gustos </legend>
+                <br />
+                <p> URL: <input type="url" id="input4" name="url_control" placeholder="Escripe la URL de tu página web personal" />
+                </p>
+                <p> Fecha: <input type="date" id="input5" name="date_control" /> </p>
+                <p> Tiempo: <input type="time" id="input6" name="time_control" /> </p>
+                <p> Número (min -10, max 10): <input type="number" id="input7" name="number_control" min="-10" max="10" value="0" />
+                </p>
+                <p> Teléfono: <input type="tel" id="input19" name="tel_control" /></p>
+                <p> Término de búsqueda: <input type="search" id="input8" name="search_control" /></p>
+                <p> Color Favorito: <input type="color" id="input9" name="color_control" /></p>
+                <br /><br />
+            </fieldset>
+            <fieldset>
+                <legend> Informatica </legend>
+                <br />
+                <p> Sistema operativo:
+                    <select id="input10" name="sistema_control">
+                        <option value="windows">Windows</option>
+                        <option value="linux">Linux</option>
+                        <option value="macos">Macos</option>
+                    </select>
+                </p>
+                <p> Que lenguaje de programación web conoces? </p>
+                <input name="lenguaje_control" type="checkbox" id="input11" value="html5" checked /> Html5
+                <input name="lenguaje_control" type="checkbox" id="input12" value="ccs3" checked /> Css3
+                <input name="lenguaje_control" type="checkbox" id="input13" value="javascript" /> JavaScript
+                <input name="lenguaje_control" type="checkbox" id="input14" value="php" /> Php
+                <input name="lenguaje_control" type="checkbox" id="input15" value="python" /> Python </p>
+                <p> Sabes utilizar Python? </p>
+                <p> <input name="python_control" id="input16" type="radio" value="si" checked /> Si <input id="input20" name="python_control"
+                        type="radio" value="no" /> No </p>
+                <p> Comentarios: </p>
+                <p> <textarea name="comentario_control" id="input17" rows="4" cols="50"></textarea> </p>
+                <p>
+                    <br /><br />
+                    <input id="input18" type="submit" value="Submit!" />
+            </fieldset>
+        </div>
+    </form>
+
+    <h2> Ejercicio2 </h2>
+    <button onclick="salidaForms()">Mostrar controles</button>
+    <div id="Ejercicio2"></div>
+
+    <script>
+        let salidaForms = () => {
+            let form = document.forms[0];
+            let salidaEj2 = "";
+
+            for (let i = 0; i < form.elements.length; i++) {
+                let el = form.elements[i];
+
+                if (el.type === "checkbox" || el.type === "radio") {
+                    salidaEj2 += `Elemento ${i}: name=${el.name}, type=${el.type}, value=${el.value}, checked=${el.checked}<br>`;
+                } else {
+                    salidaEj2 += `Elemento ${i}: name=${el.name}, type=${el.type}, value=${el.value}<br>`;
+                }
+            }
+
+            document.getElementById("Ejercicio2").innerHTML = salidaEj2;
+        };
+    </script>
+
+    <h2> Ejercicio3 </h2>
+    <div id="Ejercicio3"></div>
+    <button onclick="salidaForms2()">MostrarDatosName</button>
+
+    <script>
+
+        let salidaForms2 = () =>{
+            let form = document.getElementsByTagName("form")[0];
+            let salidaEj3 = "";
+
+            for(let i = 0; i < form.elements.length; i++){
+                let inputs = form.elements[i];
+                if (inputs.type === "checkbox" || inputs.type === "radio") {
+                    salidaEj3 += `Elemento ${i}: name=${inputs.name}, type=${inputs.type}, value=${inputs.value}, checked=${inputs.checked}<br>`;
+                } else {
+                    salidaEj3 += `Elemento ${i}: name=${inputs.name}, type=${inputs.type}, value=${inputs.value}<br>`;
+                }
+            }
+
+            document.getElementById("Ejercicio3").innerHTML = salidaEj3;
+        }
+        
+    </script>
+
+    <h2> Ejercicio4 </h2>
+    <div id="Ejercicio4"></div>
+    <button onclick="salidaForms3()">Salida con IDS</button>
+
+    <script>
+
+        let salidaForms3 = () =>{
+
+            let inputs = [
+                document.getElementById("input1"),
+                document.getElementById("input2"),
+                document.getElementById("input3"),
+                document.getElementById("input4"),
+                document.getElementById("input5"),
+                document.getElementById("input6"),
+                document.getElementById("input7"),
+                document.getElementById("input8"),
+                document.getElementById("input9"),
+                document.getElementById("input10"),
+                document.getElementById("input11"),
+                document.getElementById("input12"),
+                document.getElementById("input13"),
+                document.getElementById("input14"),
+                document.getElementById("input15"),
+                document.getElementById("input16"),
+                document.getElementById("input17"),
+                document.getElementById("input18"),
+                document.getElementById("input19"),
+                document.getElementById("input20")
+            ];
+
+            let salidaEj4 = "";
+
+            for(let i = 0; i < inputs.length; i++){
+                if (inputs[i].type === "checkbox" || inputs[i].type === "radio") {
+                    salidaEj4 += `Elemento ${i}: name=${inputs[i].name}, type=${inputs[i].type}, value=${inputs[i].value}, checked=${inputs[i].checked}<br>`;
+                } else {
+                    salidaEj4 += `Elemento ${i}: name=${inputs[i].name}, type=${inputs[i].type}, value=${inputs[i].value}<br>`;
+                }
+            }
+
+            document.getElementById("Ejercicio4").innerHTML = salidaEj4;
+
+        }
+
+    </script>
+
+    <h2> Ejercicio5</h2>
+    <button onclick="rellenarControles()">Rellenar controles</button>
+    <div id="Ejercicio5"> </div>
+
+    <script>
+
+        let rellenarControles = () => {
+            let form = document.forms[0];
+
+            // form.elements[0] es el fieldset "Datos Personales"
+            form.elements[1].value = "Cristian";                 // nombre
+            form.elements[2].value = "1234";                     // contraseña
+            form.elements[3].value = "cristian@gmail.com";       // email
+            // form.elements[4] es el fieldset "Gustos"
+            form.elements[5].value = "https://google.com";       // url
+            form.elements[6].value = "09/09/2004";               // fecha
+            form.elements[7].value = "15:30";                    // hora
+            form.elements[8].value = 5;                          // número
+            form.elements[9].value = 675432403;                  // teléfono
+            form.elements[10].value = "Paco";                    // búsqueda
+            form.elements[11].value = "#FFFFFF";                 // color
+            // form.elements[12] es el fieldset "Informatica"
+            form.elements[13].value = "windows";                 // select
+            form.elements[14].value = 1;                         // checkbox html5
+            form.elements[15].value = 1;                         // checkbox css3
+            form.elements[16].value = 1;                         // checkbox javascript
+            form.elements[17].value = 1;                         // checkbox php
+            form.elements[18].value = 1;                         // checkbox python
+            form.elements[19].value = 1;                         // radio "Si"
+            // form.elements[20] es el radio "No"
+            form.elements[21].value = "Paquito el chocolatero";  // textarea
+            // form.elements[22] es el botón submit
+        };
+
+
+    </script>
+
+
+    <h2> Ejercicio6 </h2>
+    <button onclick="algunoVacio()">Comprobar controles vacios</button>
+    <div id="Ejercicio6"></div>
+
+    <script>
+
+        let algunoVacio = () =>{
+            let form = document.forms[0];
+
+            for(let i = 0; i < form.elements.length; i++){
+                if(form.elements[i].value.trim() == ""){
+                    alert("Campo nº" + i + " vacio");
+                }
+            }
+        }
+
+    </script>
+
+
+</body>
+
+</html>
