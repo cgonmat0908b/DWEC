@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- Ejercicio 1 (con la solución 1: defer en main.js) -->
+    <script src="a.js" defer></script>
+    <script src="b.js" async></script>
+    <script src="main.js" defer></script>
+
+    <style>
+        .oculto { display: none; }
+    </style>
+</head>
+
+<body>
+
+    <h2>Nombre: Cristian González Mateo</h2>
+    <h2>Práctica: Repaso Tema 3</h2>
+
+    <h2>
+        1. Orden de carga y un fallo <br>
+        Antes de ejecutarlo, escribe en un comentario en qué orden crees que saldrán los mensajes y
+        cuál no tiene una posición garantizada. <br>
+        Ejecútalo, explica el error y arréglalo de dos formas distintas (dos copias). ¿Cómo cambia el
+        orden de los mensajes en cada una? <br>
+        Di si usarías script normal, defer o async, y por qué: a) un contador de visitas que no toca la
+        página; b) utilidades.js y app.js, que usa funciones del primero y modifica botones; c) un
+        script muy corto que debe poner el color de fondo antes de que se vea la página.
+    </h2>
+
+    <button id="miBoton">Hacer clic</button>
+
+    <p>Respuesta:</p>
+    <p>
+        Orden con el código original: Main (y salta el error), Inline y A. <br>
+        B no tiene una posición garantizada porque es async y se ejecuta cuando termina de descargarse.
+    </p>
+    <p>
+        El error es que main.js se ejecuta en el head antes de que exista el botón, getElementById
+        devuelve null y no se puede hacer addEventListener.
+    </p>
+    <p>
+        Solución 1: poner defer en main.js. Orden: Inline, A, Main (B puede salir en cualquier sitio). <br>
+        Solución 2: mover &lt;script src="main.js">&lt;/script> al final del body. Orden: Inline, Main, A (B igual).
+    </p>
+    <p>a) async, porque no depende de nada ni toca la página.</p>
+    <p>b) defer, porque respeta el orden y los botones ya existen cuando se ejecuta.</p>
+    <p>c) Script normal en el head, porque tiene que ejecutarse antes de que se vea la página.</p>
+
+    <script>
+        console.log("Inline");
+    </script>
+
+    <h2>
+        2. Radiografía de un texto <br>
+        Pide un texto y muestra: su longitud; el primer carácter, el central (posición longitud / 2,
+        sin decimales) y el último, cada uno con su código Unicode; sus dos mitades; y el texto en
+        mayúsculas y en minúsculas. <br>
+        Pide un segundo texto, únelo al primero y muestra el carácter central de la unión con su
+        código. <br>
+        Después pide un número entre 33 y 126 y muestra su carácter. <br>
+        Si algo se cancela, se deja vacío o no es válido, muestra un error.
+    </h2>
+
+    <label for="textoEj2">Introduce un texto</label>
+    <input type="text" id="textoEj2"><br>
+
+    <label for="texto2Ej2">Introduce un segundo texto</label>
+    <input type="text" id="texto2Ej2"><br>
+
+    <label for="numEj2">Número entre 33 y 126</label>
+    <input type="number" step="1" id="numEj2">
+
+    <button onclick="resultadoEj2()">Enviar</button>
+
+    <div id="Ej2"></div>
+
+    <script>
+
+        let resultadoEj2 = () => {
+            let txt1 = document.getElementById("textoEj2").value;
+            let txt2 = document.getElementById("texto2Ej2").value;
+            let num = document.getElementById("numEj2").value;
+            let numValor = Number(num);
+
+            let validosEj2 = true;
+
+            if(txt1.trim().length == 0 || txt2.trim().length == 0){
+                validosEj2 = false;
+            }
+
+            if(num.trim().length == 0 || isNaN(numValor) || numValor < 33 || numValor > 126){
+                validosEj2 = false;
+            }
+
+            if(validosEj2){
+
+                let mitad = txt1.length / 2;
+                let ultimo = txt1.length - 1;
+
+                let primerChar = [txt1.charAt(0), txt1.charCodeAt(0)];
+                let charMedio = [txt1.charAt(mitad), txt1.charCodeAt(mitad)];
+                let ultChar = [txt1.charAt(ultimo), txt1.charCodeAt(ultimo)];
+
+                let mitad1 = txt1.slice(0, mitad);
+                let mitad2 = txt1.slice(mitad);
+
+                let concatenacion = txt1.concat(txt2);
+                let mitadConcat = concatenacion.length / 2;
+                let centralConcat = [concatenacion.charAt(mitadConcat), concatenacion.charCodeAt(mitadConcat)];
+
+                let caracterNum = String.fromCharCode(numValor);
+
+                document.getElementById("Ej2").innerHTML = `
+                <p>Texto "${txt1}": longitud ${txt1.length} - ${primerChar[0]} (${primerChar[1]}), ${charMedio[0]} (${charMedio[1]}), ${ultChar[0]} (${ultChar[1]}) - mitades "${mitad1}" y "${mitad2}"</p>
+                <p>Mayúsculas: ${txt1.toUpperCase()}<br>Minúsculas: ${txt1.toLowerCase()}</p>
+                <p>Segundo texto "${txt2}": el central de "${concatenacion}" es ${centralConcat[0]} (${centralConcat[1]})</p>
+                <p>Número ${numValor}: ${caracterNum}</p>`;
+
+            }else{
+                document.getElementById("Ej2").innerHTML = "";
+                alert("Algún valor es invalido.");
+            }
+        }
+
+    </script>
+
+    <h2>
+        3. Buscar, contar y reemplazar <br>
+        Pide una frase y una palabra. Si la palabra no aparece, dilo. <br>
+        Muestra la posición de la primera y de la última aparición, cuántas veces aparece (pista:
+        split) y lo que devuelve search. <br>
+        Pide un texto de reemplazo y muestra la frase dos veces: cambiando solo la primera aparición y
+        cambiándolas todas. El texto nuevo debe verse en negrita.
+    </h2>
+
+    <label for="fraseEj3">Frase</label>
+    <input type="text" id="fraseEj3"><br>
+    <label for="palabraEj3">Palabra a buscar</label>
+    <input type="text" id="palabraEj3"><br>
+    <label for="nuevoEj3">Texto de reemplazo</label>
+    <input type="text" id="nuevoEj3">
+    <button onclick="buscarEj3()">Enviar</button>
+
+    <div id="Ej3"></div>
+
+    <script>
+
+        let buscarEj3 = () => {
+            let frase = document.getElementById("fraseEj3").value;
+            let palabra = document.getElementById("palabraEj3").value;
+            let nuevo = document.getElementById("nuevoEj3").value;
+            let salidaEj3 = "";
+
+            if(frase.trim() == "" || palabra.trim() == "" || nuevo.trim() == ""){
+                salidaEj3 = "Algún valor es invalido.";
+            }else if(frase.indexOf(palabra) == -1){
+                salidaEj3 = "La palabra no aparece en la frase.";
+            }else{
+                let veces = frase.split(palabra).length - 1;
+                let negrita = "<b>" + nuevo + "</b>";
+                let posSearch = "";
+
+                // search() falla con símbolos como ( o ?
+                try{
+                    posSearch = frase.search(palabra);
+                }catch(e){
+                    posSearch = "no se puede buscar ese símbolo";
+                }
+
+                salidaEj3 = `<p>Primera: ${frase.indexOf(palabra)} - Última: ${frase.lastIndexOf(palabra)} - Aparece ${veces} veces - search: ${posSearch}</p>
+                <p>Solo la primera: ${frase.replace(palabra, negrita)}</p>
+                <p>Todas: ${frase.split(palabra).join(negrita)}</p>`;
+            }
+
+            document.getElementById("Ej3").innerHTML = salidaEj3;
+        }
+
+    </script>
+
+    <h2>
+        4. Descomponer un código <br>
+        Pide un código con formato AÑO-CICLO-MÓDULO. Comprueba que tiene tres partes y que el año es un
+        número de 4 cifras. <br>
+        Extrae cada parte con un método distinto (slice, substring y substr), ayudándote de indexOf y
+        lastIndexOf. <br>
+        Muestra además las tres partes unidas con " | ". <br>
+        Pide una frase y muestra la primera referencia a un tema con match y la expresión /(tema
+        \d+)/i. Si no hay ninguna, avisa (cuidado con lo que devuelve match en ese caso).
+    </h2>
+
+    <label for="codigoEj4">Código (AÑO-CICLO-MÓDULO)</label>
+    <input type="text" id="codigoEj4">
+    <button onclick="codigoEj4F()">Enviar</button>
+    <div id="Ej4"></div>
+
+    <label for="fraseEj4">Frase con temas</label>
+    <input type="text" id="fraseEj4">
+    <button onclick="temaEj4()">Buscar tema</button>
+    <div id="Ej4b"></div>
+
+    <script>
+
+        let codigoEj4F = () => {
+            let codigo = document.getElementById("codigoEj4").value.trim();
+            let partes = codigo.split("-");
+            let salidaEj4 = "";
+
+            if(partes.length != 3 || partes[0].length != 4 || isNaN(Number(partes[0])) || partes[1] == "" || partes[2] == ""){
+                salidaEj4 = "Código invalido";
+            }else{
+                let anio = codigo.slice(0, codigo.indexOf("-"));
+                let ciclo = codigo.substring(codigo.indexOf("-") + 1, codigo.lastIndexOf("-"));
+                let modulo = codigo.substr(codigo.lastIndexOf("-") + 1);
+
+                salidaEj4 = `<p>Año: ${anio}<br>Ciclo: ${ciclo}<br>Módulo: ${modulo}</p>
+                <p>${partes.join(" | ")}</p>`;
+            }
+
+            document.getElementById("Ej4").innerHTML = salidaEj4;
+        }
+
+        let temaEj4 = () => {
+            let frase = document.getElementById("fraseEj4").value;
+            let expresion = /(tema \d+)/i;
+            let hallado = frase.match(expresion);
+            let salidaEj4b = "";
+
+            // match() devuelve null si no encuentra nada
+            if(hallado == null){
+                salidaEj4b = "No hay ninguna referencia a un tema.";
+            }else{
+                salidaEj4b = hallado[1];
+            }
+
+            document.getElementById("Ej4b").innerHTML = salidaEj4b;
+        }
+
+    </script>
+
+    <h2>
+        5. Tarjetas de usuario <br>
+        Crea una función que reciba un usuario y devuelva su tarjeta HTML (nombre, edad, ciudad y lista
+        de intereses). <br>
+        Los nombres deben salir sin espacios sobrantes, con la inicial de cada palabra en mayúscula y
+        el resto en minúscula. <br>
+        Muestra las tres tarjetas recorriendo [u1, u2, u3] con for...of, y debajo una lista ul solo con
+        los nombres. <br>
+        En consola, una línea por usuario: el nombre rellenado con puntos hasta 15 caracteres y la edad
+        alineada a la derecha en 3.
+    </h2>
+
+    <div id="Ej5"></div>
+
+    <script>
+
+        const u1 = { nombre: "  lAURA garcía ", edad: 29, ciudad: "Madrid",
+                     intereses: ["fotografía", "viajes", "tecnología"] };
+        const u2 = { nombre: "PEDRO ruiz", edad: 31, ciudad: "Málaga",
+                     intereses: ["música", "cine"] };
+        const u3 = { nombre: "maría LÓPEZ  ", edad: 20, ciudad: "Sevilla",
+                     intereses: ["deporte", "videojuegos", "lectura"] };
+
+        let formatearNombreEj5 = (nombre) => {
+            // Quitar espacios y todo a minúsculas
+            let palabras = nombre.trim().toLowerCase().split(" ");
+
+            let palabrasMayus = palabras.map(palabra =>{
+                return palabra[0].toUpperCase() + palabra.slice(1);
+            })
+
+            return palabrasMayus.join(" ");
+        }
+
+        let tarjetaEj5 = (usuario) => {
+            return `
+            <div class="tarjeta">
+            <h2>${formatearNombreEj5(usuario.nombre)}</h2>
+            <p>Edad: ${usuario.edad}</p>
+            <p>Ciudad: ${usuario.ciudad}</p>
+            <h4>Intereses:</h4>
+            <ul>
+            ${usuario.intereses.map(interes => `<li>${interes}</li>`).join("")}
+            </ul>
+            </div>`;
+        }
+
+        let salidaEj5 = "";
+        let listaEj5 = "<ul>";
+
+        for(let usuario of [u1, u2, u3]){
+            salidaEj5 += tarjetaEj5(usuario);
+            listaEj5 += `<li>${formatearNombreEj5(usuario.nombre)}</li>`;
+            console.log(formatearNombreEj5(usuario.nombre).padEnd(15, ".") + usuario.edad.toString().padStart(3, " "));
+        }
+
+        listaEj5 += "</ul>";
+
+        document.getElementById("Ej5").innerHTML = salidaEj5 + listaEj5;
+
+    </script>
+
+    <h2>
+        6. Descripción de un producto <br>
+        Pide producto, marca y precio (admite coma decimal; debe ser mayor que 0). <br>
+        Muestra la frase Los &lt;producto&gt; de la marca &lt;marca&gt; cuestan &lt;precio&gt;€. con la
+        inicial de cada palabra del producto en mayúscula. <br>
+        Crea una segunda versión: cambia € por " euros" y, si el producto contiene "inalámbric"
+        (escrito con cualquier combinación de mayúsculas), añade " (sin cables)" al final. Muéstrala
+        junto con su longitud. <br>
+        Si la segunda versión supera 60 caracteres, muéstrala además cortada a 60 y terminada en "...".
+    </h2>
+
+    <label for="productoEj6">Producto</label>
+    <input type="text" id="productoEj6"><br>
+    <label for="marcaEj6">Marca</label>
+    <input type="text" id="marcaEj6"><br>
+    <label for="precioEj6">Precio</label>
+    <input type="text" id="precioEj6">
+    <button onclick="describirEj6()">Enviar</button>
+
+    <div id="Ej6"></div>
+
+    <script>
+
+        let describirEj6 = () => {
+            let producto = document.getElementById("productoEj6").value.trim();
+            let marca = document.getElementById("marcaEj6").value.trim();
+            let precio = Number(document.getElementById("precioEj6").value.replace(",", "."));
+            let salidaEj6 = "";
+
+            if(producto == "" || marca == "" || isNaN(precio) || precio <= 0){
+                salidaEj6 = "Algún valor es invalido.";
+            }else{
+                let palabras = producto.split(" ");
+                let palabrasMayus = palabras.map(palabra =>{
+                    return palabra.charAt(0).toUpperCase() + palabra.slice(1);
+                })
+
+                let frase = `Los ${palabrasMayus.join(" ")} de la marca ${marca} cuestan ${precio}€.`;
+                let segunda = frase.replace("€", " euros");
+
+                if(producto.toLowerCase().includes("inalámbric")){
+                    segunda += " (sin cables)";
+                }
+
+                salidaEj6 = `<p>${frase}</p><p>${segunda}<br>Longitud: ${segunda.length}</p>`;
+
+                if(segunda.length > 60){
+                    salidaEj6 += `<p>Cortada: ${segunda.slice(0, 60)}...</p>`;
+                }
+            }
+
+            document.getElementById("Ej6").innerHTML = salidaEj6;
+        }
+
+    </script>
+
+    <h2>
+        7. Figuras geométricas <br>
+        Pide el nombre de una figura (sin tildes, con cualquier combinación de mayúsculas) y resuélvelo
+        con switch. Repite cada pregunta de medida hasta recibir un número mayor que 0; Cancelar
+        abandona. Resultados con 2 decimales: <br>
+        circulo: longitud y área. <br>
+        triangulo rectángulo (se piden los catetos): hipotenusa y área. <br>
+        cilindro: área total 2·π·r·(r+h) y volumen π·r²·h. <br>
+        cono: área total π·r·(r+g) y volumen π·r²·h / 3. La generatriz g no se pide: se calcula. <br>
+        esfera: área 4·π·r² y volumen 4·π·r³ / 3.
+    </h2>
+
+    <label for="figEj7">Figura (circulo, triangulo, cilindro, cono, esfera)</label>
+    <input type="text" id="figEj7">
+    <button onclick="calcularEj7()">Calcular</button>
+
+    <div id="Ej7"></div>
+
+    <script>
+
+        let pedirMedidaEj7 = (mensaje) => {
+            let valor = 0;
+            let continuar = true;
+
+            while(continuar){
+                let entrada = prompt(mensaje);
+                if(entrada == null){
+                    valor = null;
+                    continuar = false;
+                }else{
+                    valor = Number(entrada);
+                    if(!isNaN(valor) && valor > 0){
+                        continuar = false;
+                    }
+                }
+            }
+
+            return valor;
+        }
+
+        let calcularEj7 = () => {
+            let figura = document.getElementById("figEj7").value.trim().toLowerCase();
+            let salidaEj7 = "Cancelado";
+
+            switch(figura){
+                case "circulo":
+                    let rCirculo = pedirMedidaEj7("7. Radio:");
+                    if(rCirculo != null){
+                        let longitud = 2 * Math.PI * rCirculo;
+                        let areaCirculo = Math.PI * Math.pow(rCirculo, 2);
+                        salidaEj7 = `Longitud: ${longitud.toFixed(2)}, Área: ${areaCirculo.toFixed(2)}`;
+                    }
+                    break;
+
+                case "triangulo":
+                    let catetoA = pedirMedidaEj7("7. Primer cateto:");
+                    let catetoB = null;
+                    if(catetoA != null){
+                        catetoB = pedirMedidaEj7("7. Segundo cateto:");
+                    }
+                    if(catetoB != null){
+                        let hipotenusa = Math.sqrt(Math.pow(catetoA, 2) + Math.pow(catetoB, 2));
+                        let areaTri = (catetoA * catetoB) / 2;
+                        salidaEj7 = `Hipotenusa: ${hipotenusa.toFixed(2)}, Área: ${areaTri.toFixed(2)}`;
+                    }
+                    break;
+
+                case "cilindro":
+                    let rCilindro = pedirMedidaEj7("7. Radio:");
+                    let hCilindro = null;
+                    if(rCilindro != null){
+                        hCilindro = pedirMedidaEj7("7. Altura:");
+                    }
+                    if(hCilindro != null){
+                        let areaCil = 2 * Math.PI * rCilindro * (rCilindro + hCilindro);
+                        let volCil = Math.PI * Math.pow(rCilindro, 2) * hCilindro;
+                        salidaEj7 = `Área: ${areaCil.toFixed(2)}, Volumen: ${volCil.toFixed(2)}`;
+                    }
+                    break;
+
+                case "cono":
+                    let rCono = pedirMedidaEj7("7. Radio:");
+                    let hCono = null;
+                    if(rCono != null){
+                        hCono = pedirMedidaEj7("7. Altura:");
+                    }
+                    if(hCono != null){
+                        let gen = Math.sqrt(Math.pow(hCono, 2) + Math.pow(rCono, 2));
+                        let areaCono = Math.PI * rCono * (rCono + gen);
+                        let volCono = (1 / 3) * Math.PI * Math.pow(rCono, 2) * hCono;
+                        salidaEj7 = `Área: ${areaCono.toFixed(2)}, Volumen: ${volCono.toFixed(2)}`;
+                    }
+                    break;
+
+                case "esfera":
+                    let rEsfera = pedirMedidaEj7("7. Radio:");
+                    if(rEsfera != null){
+                        let areaEsf = 4 * Math.PI * Math.pow(rEsfera, 2);
+                        let volEsf = (4 / 3) * Math.PI * Math.pow(rEsfera, 3);
+                        salidaEj7 = `Área: ${areaEsf.toFixed(2)}, Volumen: ${volEsf.toFixed(2)}`;
+                    }
+                    break;
+
+                default:
+                    salidaEj7 = "Figura no válida";
+            }
+
+            document.getElementById("Ej7").innerHTML = salidaEj7;
+        }
+
+    </script>
+
+    <h2>
+        8. Estadísticas de una serie <br>
+        Pide números (decimales con punto) hasta que se escriba 0 o se pulse Cancelar. El 0 no cuenta y
+        lo que no sea un número se ignora. <br>
+        Muestra cuántos hay, la suma y la media con 2 decimales, el máximo y el mínimo. <br>
+        Muestra una tabla con una fila por número: valor, techo, suelo, redondeo y redondeo con 1
+        decimal. <br>
+        Si no hay ningún número, dilo (que no aparezcan NaN ni Infinity).
+    </h2>
+
+    <button onclick="serieEj8()">Introducir números</button>
+
+    <div id="Ej8"></div>
+
+    <script>
+
+        let serieEj8 = () => {
+            let continuar = true;
+            let numeros = [];
+
+            while(continuar){
+                let entrada = prompt("8. Introduce un número (0 para terminar):");
+                if(entrada == null){
+                    continuar = false;
+                }else{
+                    let num = parseFloat(entrada);
+                    if(num == 0){
+                        continuar = false;
+                    }else if(!isNaN(num)){
+                        numeros.push(num);
+                    }
+                }
+            }
+
+            let salidaEj8 = "";
+
+            if(numeros.length > 0){
+                let suma = 0;
+                let filas = "<tr><th>Valor</th><th>Techo</th><th>Suelo</th><th>Redondeo</th><th>1 decimal</th></tr>";
+
+                for(let num of numeros){
+                    suma += num;
+                    filas += `<tr><td>${num}</td><td>${Math.ceil(num)}</td><td>${Math.floor(num)}</td>
+                    <td>${Math.round(num)}</td><td>${Math.round(num * 10) / 10}</td></tr>`;
+                }
+
+                salidaEj8 = `<p>Cantidad: ${numeros.length}<br>Suma: ${suma.toFixed(2)}<br>Media: ${(suma / numeros.length).toFixed(2)}<br>
+                Máximo: ${Math.max(...numeros)}<br>Mínimo: ${Math.min(...numeros)}</p>
+                <table border="1">${filas}</table>`;
+            }else{
+                salidaEj8 = "Valores no introducidos";
+            }
+
+            document.getElementById("Ej8").innerHTML = salidaEj8;
+        }
+
+    </script>
+
+    <h2>
+        9. Aleatorios y formatos <br>
+        Pide dos enteros A y B (A menor que B), genera 5 aleatorios entre ambos con la fórmula de clase
+        y muestra cada uno en base 2, 8 y 16. <br>
+        Pide un importe (admite coma decimal) y muéstralo: en notación exponencial; con 10 decimales;
+        con longitud 8; en euros (es-ES); en yenes (ja-JP); con 3 decimales como mínimo y máximo; y en
+        formato en-IN con 3 cifras significativas.
+    </h2>
+
+    <label for="aEj9">A</label>
+    <input type="number" id="aEj9">
+    <label for="bEj9">B</label>
+    <input type="number" id="bEj9">
+    <button onclick="aleatoriosEj9()">Generar</button>
+    <div id="Ej9"></div>
+
+    <label for="importeEj9">Importe</label>
+    <input type="text" id="importeEj9">
+    <button onclick="formatearEj9()">Formatear</button>
+    <div id="Ej9b"></div>
+
+    <script>
+
+        let aleatoriosEj9 = () => {
+            let entradaA = document.getElementById("aEj9").value;
+            let entradaB = document.getElementById("bEj9").value;
+            let a = Number(entradaA);
+            let b = Number(entradaB);
+            let salidaEj9 = "";
+
+            if(entradaA == "" || entradaB == "" || a != Math.floor(a) || b != Math.floor(b) || a >= b){
+                salidaEj9 = "A y B tienen que ser enteros y A menor que B";
+            }else{
+                for(let i = 0; i < 5; i++){
+                    let aleatorio = Math.round(Math.random() * (b - a)) + a;
+                    salidaEj9 += `<p>${aleatorio} - Base 2: ${aleatorio.toString(2)} - Base 8: ${aleatorio.toString(8)} - Base 16: ${aleatorio.toString(16)}</p>`;
+                }
+            }
+
+            document.getElementById("Ej9").innerHTML = salidaEj9;
+        }
+
+        let formatearEj9 = () => {
+            let entrada = document.getElementById("importeEj9").value;
+            let num = Number(entrada.replace(",", "."));
+            let salidaEj9b = "";
+
+            if(entrada.trim() == "" || isNaN(num)){
+                salidaEj9b = "Valor invalido";
+            }else{
+                salidaEj9b = `<p>Exponencial: ${num.toExponential()}</p>
+                <p>Diez decimales: ${num.toFixed(10)}</p>
+                <p>Longitud 8: ${num.toPrecision(8)}</p>
+                <p>Euros: ${num.toLocaleString("es-ES", { style: "currency", currency: "EUR" })}</p>
+                <p>Yenes: ${num.toLocaleString("ja-JP", { style: "currency", currency: "JPY" })}</p>
+                <p>3 decimales: ${num.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</p>
+                <p>en-IN: ${num.toLocaleString("en-IN", { maximumSignificantDigits: 3 })}</p>`;
+            }
+
+            document.getElementById("Ej9b").innerHTML = salidaEj9b;
+        }
+
+    </script>
+
+    <h2>
+        10. Ecuaciones y sistemas <br>
+        Con un prompt, elige: 1 (ecuación a·x² + b·x + c = 0) o 2 (sistema a1·x + b1·y = c1, a2·x +
+        b2·y = c2). <br>
+        En la ecuación distingue dos soluciones, una o ninguna real. Si a es 0, resuélvela como de
+        primer grado; si a y b son 0, avisa. <br>
+        En el sistema, avisa si no hay una solución única. <br>
+        Escribe una función para pedir los números y no repetir código.
+    </h2>
+
+    <button onclick="resolverEj10()">Resolver</button>
+
+    <div id="Ej10"></div>
+
+    <script>
+
+        let pedirEj10 = (mensaje) => {
+            let entrada = prompt(mensaje);
+
+            if(entrada == null || entrada.trim() == ""){
+                return NaN;
+            }
+
+            return Number(entrada.replace(",", "."));
+        }
+
+        function ecuacionEj10(a, b, c){
+            if(a == 0){
+                if(b == 0){
+                    return "No es una ecuación";
+                }
+                return `X = ${-c / b}`;
+            }
+
+            let discriminante = Math.pow(b, 2) - 4 * a * c;
+
+            if(discriminante < 0){
+                return "No tiene solución real";
+            }else if(discriminante == 0){
+                return `X = ${-b / (2 * a)}`;
+            }
+
+            let positivo = (-b + Math.sqrt(discriminante)) / (2 * a);
+            let negativo = (-b - Math.sqrt(discriminante)) / (2 * a);
+
+            return `X1 = ${positivo}, X2 = ${negativo}`;
+        }
+
+        let resolverEj10 = () => {
+            let opcion = prompt("10. Elige: 1 (ecuación) o 2 (sistema)");
+            let salidaEj10 = "";
+
+            if(opcion == "1"){
+                let a = pedirEj10("10. A:");
+                let b = pedirEj10("10. B:");
+                let c = pedirEj10("10. C:");
+
+                if(isNaN(a) || isNaN(b) || isNaN(c)){
+                    salidaEj10 = "Valor invalido";
+                }else{
+                    salidaEj10 = ecuacionEj10(a, b, c);
+                }
+            }else if(opcion == "2"){
+                let a1 = pedirEj10("10. A1:");
+                let b1 = pedirEj10("10. B1:");
+                let c1 = pedirEj10("10. C1:");
+                let a2 = pedirEj10("10. A2:");
+                let b2 = pedirEj10("10. B2:");
+                let c2 = pedirEj10("10. C2:");
+
+                let determinante = a1 * b2 - a2 * b1;
+
+                if(isNaN(a1) || isNaN(b1) || isNaN(c1) || isNaN(a2) || isNaN(b2) || isNaN(c2)){
+                    salidaEj10 = "Valor invalido";
+                }else if(determinante == 0){
+                    salidaEj10 = "No hay una solución única";
+                }else{
+                    let x = (c1 * b2 - c2 * b1) / determinante;
+                    let y = (a1 * c2 - a2 * c1) / determinante;
+                    salidaEj10 = `X = ${x}, Y = ${y}`;
+                }
+            }else{
+                salidaEj10 = "Opción invalida";
+            }
+
+            document.getElementById("Ej10").innerHTML = salidaEj10;
+        }
+
+    </script>
+
+    <h2>
+        11. Ángulos y logaritmos <br>
+        Pide un ángulo repitiendo la pregunta hasta que esté entre 0 y 360; Cancelar abandona. <br>
+        Muestra sus radianes, seno, coseno y tangente con 4 decimales. <br>
+        Si es mayor que 0, muestra su logaritmo neperiano, en base 2 y en base 10 (4 decimales), usando
+        Math.log, Math.LN2 y Math.LN10. <br>
+        Muestra las constantes E, LN2, LN10, LOG2E y LOG10E. <br>
+        Pide un valor entre 0 y 1 (fuera de rango: error) y muestra su arcocoseno, arcoseno y
+        arcotangente en radianes y en grados (2 decimales).
+    </h2>
+
+    <button onclick="anguloEj11()">Introducir ángulo</button>
+    <div id="Ej11"></div>
+
+    <label for="valorEj11">Valor entre 0 y 1</label>
+    <input type="text" id="valorEj11">
+    <button onclick="arcosEj11()">Calcular</button>
+    <div id="Ej11b"></div>
+
+    <script>
+
+        let anguloEj11 = () => {
+            let angulo = 0;
+            let valido = false;
+            let cancelado = false;
+
+            while(!valido && !cancelado){
+                let entrada = prompt("11. Introduce un ángulo (0-360):");
+                if(entrada == null){
+                    cancelado = true;
+                }else{
+                    angulo = parseFloat(entrada);
+                    if(!isNaN(angulo) && angulo >= 0 && angulo <= 360){
+                        valido = true;
+                    }
+                }
+            }
+
+            let salidaEj11 = "Cancelado";
+
+            if(valido){
+                let radianes = (angulo / 180) * Math.PI;
+
+                salidaEj11 = `<p>Radianes: ${radianes.toFixed(4)}<br>Seno: ${Math.sin(radianes).toFixed(4)}<br>
+                Coseno: ${Math.cos(radianes).toFixed(4)}<br>Tangente: ${Math.tan(radianes).toFixed(4)}</p>`;
+
+                if(angulo > 0){
+                    let logNep = Math.log(angulo);
+                    salidaEj11 += `<p>Logaritmo neperiano: ${logNep.toFixed(4)}<br>
+                    Logaritmo base 2: ${(logNep / Math.LN2).toFixed(4)}<br>
+                    Logaritmo base 10: ${(logNep / Math.LN10).toFixed(4)}</p>`;
+                }
+
+                salidaEj11 += `<p>E: ${Math.E}<br>LN2: ${Math.LN2}<br>LN10: ${Math.LN10}<br>
+                LOG2E: ${Math.LOG2E}<br>LOG10E: ${Math.LOG10E}</p>`;
+            }
+
+            document.getElementById("Ej11").innerHTML = salidaEj11;
+        }
+
+        let arcosEj11 = () => {
+            let num = parseFloat(document.getElementById("valorEj11").value.replace(",", "."));
+            let salidaEj11b = "";
+
+            if(isNaN(num) || num < 0 || num > 1){
+                salidaEj11b = "Valor invalido";
+            }else{
+                let arcos = [Math.acos(num), Math.asin(num), Math.atan(num)];
+                let grados = arcos.map(arco => (arco * 180 / Math.PI).toFixed(2));
+
+                salidaEj11b = `<p>Arco coseno: ${arcos[0]} rad (${grados[0]}°)<br>
+                Arco seno: ${arcos[1]} rad (${grados[1]}°)<br>
+                Arco tangente: ${arcos[2]} rad (${grados[2]}°)</p>`;
+            }
+
+            document.getElementById("Ej11b").innerHTML = salidaEj11b;
+        }
+
+    </script>
+
+    <h2>
+        12. Tabla de pH <br>
+        Pide la concentración de iones de tres muestras (admite coma decimal y notación como 1e-3). <br>
+        Calcula pH = -log10(concentración) y redondéalo a 2 decimales antes de compararlo. <br>
+        Muestra una sola tabla con una fila por muestra: concentración, pH y "ácido", "neutro" o
+        "básico". <br>
+        Colorea cada fila como en tu práctica: rojo (pH 3 o menos), naranja (entre 3 y 7), verde (7),
+        cian claro (entre 7 y 11) y azul (11 o más). <br>
+        Si una concentración no es válida o no es mayor que 0, su fila dirá "Valor inválido".
+    </h2>
+
+    <label for="m1Ej12">Muestra 1</label>
+    <input type="text" id="m1Ej12"><br>
+    <label for="m2Ej12">Muestra 2</label>
+    <input type="text" id="m2Ej12"><br>
+    <label for="m3Ej12">Muestra 3</label>
+    <input type="text" id="m3Ej12">
+    <button onclick="tablaEj12()">Calcular pH</button>
+
+    <div id="Ej12"></div>
+
+    <script>
+
+        let tablaEj12 = () => {
+            let muestras = [
+                document.getElementById("m1Ej12").value,
+                document.getElementById("m2Ej12").value,
+                document.getElementById("m3Ej12").value
+            ];
+            let filas = "<tr><th>Concentración</th><th>pH</th><th>Tipo</th></tr>";
+
+            for(let muestra of muestras){
+                let concentracion = Number(muestra.replace(",", "."));
+
+                if(Number.isFinite(concentracion) && concentracion > 0){
+                    let ph = Number((-Math.log10(concentracion)).toFixed(2));
+                    let color = "";
+                    let tipo = "";
+
+                    if(ph <= 3){
+                        color = "red";
+                    }else if(ph < 7){
+                        color = "orange";
+                    }else if(ph == 7){
+                        color = "green";
+                    }else if(ph < 11){
+                        color = "lightcyan";
+                    }else{
+                        color = "blue";
+                    }
+
+                    if(ph < 7){
+                        tipo = "ácido";
+                    }else if(ph == 7){
+                        tipo = "neutro";
+                    }else{
+                        tipo = "básico";
+                    }
+
+                    filas += `<tr style="background-color:${color}"><td>${muestra}</td><td>${ph.toFixed(2)}</td><td>${tipo}</td></tr>`;
+                }else{
+                    filas += `<tr><td colspan="3">Valor inválido</td></tr>`;
+                }
+            }
+
+            document.getElementById("Ej12").innerHTML = `<table border="1">${filas}</table>`;
+        }
+
+    </script>
+
+    <h2>
+        13. Tiempo entre dos fechas <br>
+        Pide dos fechas como dd/mm/aaaa. Sepáralas y créalas con el formato de texto de clase, new
+        Date("mm/dd/aaaa"); cuidado con el orden. <br>
+        Muestra ambas en formato español y la diferencia en días (redondeados), horas, minutos,
+        segundos y años (días / 365, con 2 decimales). <br>
+        La diferencia debe salir positiva aunque la segunda fecha sea anterior. <br>
+        Muestra también cuántos días han pasado desde la primera fecha hasta hoy.
+    </h2>
+
+    <label for="f1Ej13">Fecha 1 (dd/mm/aaaa)</label>
+    <input type="text" id="f1Ej13"><br>
+    <label for="f2Ej13">Fecha 2 (dd/mm/aaaa)</label>
+    <input type="text" id="f2Ej13">
+    <button onclick="diferenciaEj13()">Calcular</button>
+
+    <div id="Ej13"></div>
+
+    <script>
+
+        let crearFechaEj13 = (texto) => {
+            let partes = texto.trim().split("/");
+
+            if(partes.length != 3){
+                return null;
+            }
+
+            // new Date() necesita mm/dd/aaaa
+            let fecha = new Date(`${partes[1]}/${partes[0]}/${partes[2]}`);
+
+            if(isNaN(fecha)){
+                return null;
+            }
+
+            return fecha;
+        }
+
+        let diferenciaEj13 = () => {
+            let fecha1 = crearFechaEj13(document.getElementById("f1Ej13").value);
+            let fecha2 = crearFechaEj13(document.getElementById("f2Ej13").value);
+            let salidaEj13 = "";
+
+            if(fecha1 == null || fecha2 == null){
+                salidaEj13 = "Alguna fecha es invalida.";
+            }else{
+                let dias = Math.abs(Math.round((fecha2 - fecha1) / (1000 * 60 * 60 * 24)));
+                let diasHastaHoy = Math.floor((Date.now() - fecha1) / (1000 * 60 * 60 * 24));
+
+                salidaEj13 = `<p>Fechas: ${fecha1.toLocaleDateString("es-ES")} y ${fecha2.toLocaleDateString("es-ES")}</p>
+                <p>Días: ${dias}<br>Horas: ${dias * 24}<br>Minutos: ${dias * 24 * 60}<br>
+                Segundos: ${dias * 24 * 60 * 60}<br>Años: ${(dias / 365).toFixed(2)}</p>
+                <p>Días desde la primera fecha hasta hoy: ${diasHastaHoy}</p>`;
+            }
+
+            document.getElementById("Ej13").innerHTML = salidaEj13;
+        }
+
+    </script>
+
+    <h2>
+        14. Esperanza de vida <br>
+        Pide fecha de nacimiento (dd/mm/aaaa), país y sexo. No deben importar las mayúsculas ni los
+        espacios de más. <br>
+        Guarda la tabla en un array de objetos y búscalo recorriéndolo. <br>
+        Muestra la edad (años de 365 días, 2 decimales) y cuánto falta para la media de ese país y
+        sexo. Si ya se ha superado, indícalo con la cantidad en positivo. <br>
+        Avisa si la fecha, el país o el sexo no son válidos.
+    </h2>
+
+    <label for="fechaEj14">Fecha de nacimiento (dd/mm/aaaa)</label>
+    <input type="text" id="fechaEj14"><br>
+    <label for="paisEj14">País</label>
+    <input type="text" id="paisEj14"><br>
+    <label for="sexoEj14">Sexo (Hombre o Mujer)</label>
+    <input type="text" id="sexoEj14">
+    <button onclick="esperanzaEj14()">Calcular</button>
+
+    <div id="Ej14"></div>
+
+    <script>
+
+        let paisesEj14 = [
+            {"Pais" : "Japón", "Hombre" : 81.5, "Mujer" : 86.9},
+            {"Pais" : "Suiza", "Hombre" : 81.8, "Mujer" : 85.1},
+            {"Pais" : "España", "Hombre" : 80.7, "Mujer" : 85.7},
+            {"Pais" : "Italia", "Hombre" : 80.9, "Mujer" : 84.9},
+            {"Pais" : "Irak", "Hombre" : 69.9, "Mujer" : 75.0},
+            {"Pais" : "Guinea Ecuatorial", "Hombre" : 60.9, "Mujer" : 63.6},
+            {"Pais" : "Somalia", "Hombre" : 54.0, "Mujer" : 59.2}
+        ];
+
+        let esperanzaEj14 = () => {
+            let nacimiento = crearFechaEj13(document.getElementById("fechaEj14").value);
+            let pais = document.getElementById("paisEj14").value.trim().toLowerCase();
+            let sexo = document.getElementById("sexoEj14").value.trim().toLowerCase();
+            let salidaEj14 = "El país no está en la lista.";
+
+            if(nacimiento == null || (sexo != "hombre" && sexo != "mujer")){
+                salidaEj14 = "Algún valor introducido es invalido.";
+            }else{
+                let edadActual = Number(((new Date() - nacimiento) / (1000 * 60 * 60 * 24 * 365)).toFixed(2));
+
+                for(let paises of paisesEj14){
+                    if(paises.Pais.toLowerCase() == pais){
+                        let media = paises.Hombre;
+
+                        if(sexo == "mujer"){
+                            media = paises.Mujer;
+                        }
+
+                        let anyosRestantes = media - edadActual;
+
+                        if(anyosRestantes > 0){
+                            salidaEj14 = `<p>Edad: ${edadActual}. Te faltan ${anyosRestantes.toFixed(2)} años para la media (${media})</p>`;
+                        }else{
+                            salidaEj14 = `<p>Edad: ${edadActual}. Hace ${Math.abs(anyosRestantes).toFixed(2)} años que pasaste la media (${media})</p>`;
+                        }
+                    }
+                }
+            }
+
+            document.getElementById("Ej14").innerHTML = salidaEj14;
+        }
+
+    </script>
+
+    <h2>
+        15. Agenda con Datejs <br>
+        Pide un número n de días y muestra, con fechas en formato español: <br>
+        Hoy y hoy más n días. Si ese día cae en fin de semana, muestra también el lunes siguiente. <br>
+        El próximo lunes, el último viernes de este mes y el primer lunes del mes que viene. <br>
+        Hoy a las 23:00 (con la hora) y hoy dentro de un año. <br>
+        Responde: ¿hoy es viernes? ¿Hace un mes era noviembre? <br>
+        Pista: estos métodos modifican la fecha sobre la que se aplican, así que parte de una fecha
+        nueva en cada cálculo. Para comprobarlo, sustituye Date.today() por Date.today().set({year:
+        2027, month: 0, day: 15}), que es viernes.
+    </h2>
+
+    <label for="diasEj15">Número de días</label>
+    <input type="number" id="diasEj15">
+    <button onclick="agendaEj15()">Calcular</button>
+
+    <div id="Ej15"></div>
+
+    <script type="text/javascript" src="libreria.minima.datejs/date-es-ES.js"></script>
+
+    <script>
+
+        // Para probar con otra fecha: Date.today().set({year: 2027, month: 0, day: 15})
+        let baseEj15 = () => Date.today();
+        let textoEj15 = (fecha) => fecha.toLocaleDateString("es-ES");
+
+        let agendaEj15 = () => {
+            let entrada = document.getElementById("diasEj15").value;
+            let n = Number(entrada);
+            let salidaEj15 = "";
+
+            if(entrada == "" || n != Math.floor(n)){
+                salidaEj15 = "Valor invalido";
+            }else{
+                salidaEj15 = `<p>Hoy: ${textoEj15(baseEj15())}</p>
+                <p>Hoy más ${n} días: ${textoEj15(baseEj15().addDays(n))}</p>`;
+
+                if(!baseEj15().addDays(n).is().weekday()){
+                    salidaEj15 += `<p>Cae en fin de semana, lunes siguiente: ${textoEj15(baseEj15().addDays(n).next().monday())}</p>`;
+                }
+
+                salidaEj15 += `<p>Próximo lunes: ${textoEj15(baseEj15().next().monday())}</p>
+                <p>Último viernes del mes: ${textoEj15(baseEj15().final().friday())}</p>
+                <p>Primer lunes del mes que viene: ${textoEj15(baseEj15().moveToFirstDayOfMonth().addMonths(1).first().monday())}</p>
+                <p>Hoy a las 23:00: ${baseEj15().at("11:00pm").toLocaleString("es-ES")}</p>
+                <p>Hoy dentro de un año: ${textoEj15(baseEj15().add(1).year())}</p>
+                <p>¿Hoy es viernes?: ${baseEj15().is().friday()}</p>
+                <p>¿Hace un mes era noviembre?: ${baseEj15().addMonths(-1).is().november()}</p>`;
+            }
+
+            document.getElementById("Ej15").innerHTML = salidaEj15;
+        }
+
+    </script>
+
+    <h2>
+        16. Fechas señaladas <br>
+        Pide el día y el mes de tu cumpleaños y construye la fecha de este año con set (ojo con el
+        número que le corresponde a enero). <br>
+        Indica si cae entre semana o en fin de semana y si ya ha pasado. <br>
+        Muestra el último viernes del año y el cuarto domingo de octubre. <br>
+        Muestra la fecha de hace 3 meses, y hoy a las 18:15 pasando un objeto a at.
+    </h2>
+
+    <label for="diaEj16">Día de tu cumpleaños</label>
+    <input type="number" id="diaEj16">
+    <label for="mesEj16">Mes</label>
+    <input type="number" id="mesEj16">
+    <button onclick="cumpleEj16()">Calcular</button>
+
+    <div id="Ej16"></div>
+
+    <script>
+
+        let cumpleEj16 = () => {
+            let dia = Number(document.getElementById("diaEj16").value);
+            let mes = Number(document.getElementById("mesEj16").value);
+            let salidaEj16 = "";
+
+            if(dia < 1 || dia > 31 || mes < 1 || mes > 12 || dia != Math.floor(dia) || mes != Math.floor(mes)){
+                salidaEj16 = "Valor invalido";
+            }else{
+                try{
+                    // En Datejs enero es el mes 0
+                    let cumple = Date.today().set({month: mes - 1, day: dia});
+                    let tipoDia = "";
+                    let pasado = "";
+
+                    if(cumple.is().weekday()){
+                        tipoDia = "entre semana";
+                    }else{
+                        tipoDia = "en fin de semana";
+                    }
+
+                    if(cumple - Date.today() < 0){
+                        pasado = "ya ha pasado";
+                    }else{
+                        pasado = "todavía no ha pasado";
+                    }
+
+                    salidaEj16 = `<p>Cumpleaños: ${cumple.toLocaleDateString("es-ES")}, cae ${tipoDia} y ${pasado}</p>
+                    <p>Último viernes del año: ${Date.december().final().friday().toLocaleDateString("es-ES")}</p>
+                    <p>Cuarto domingo de octubre: ${Date.october().fourth().sunday().toLocaleDateString("es-ES")}</p>
+                    <p>Hace 3 meses: ${Date.today().add(-3).months().toLocaleDateString("es-ES")}</p>
+                    <p>Hoy a las 18:15: ${Date.today().at({hour: 18, minute: 15}).toLocaleString("es-ES")}</p>`;
+                }catch(e){
+                    salidaEj16 = "Esa fecha no existe";
+                }
+            }
+
+            document.getElementById("Ej16").innerHTML = salidaEj16;
+        }
+
+    </script>
+
+    <h2>
+        17. Mando a distancia de una ventana <br>
+        Al cargar, pide ancho y alto (repite hasta que estén entre 200 y 800) y una URL (por defecto
+        hija.html, una página que crearás). <br>
+        Pon tres botones: Abrir, Cerrar y Estado. <br>
+        Abrir: abre la URL con ese tamaño. Si ya hay una ventana abierta, avisa y no abras otra. Justo
+        después de abrirla muestra su length, name y location, y explica en un comentario por qué
+        location aún no muestra tu URL. <br>
+        Cerrar: pide confirmación. Si no hay ventana abierta, avisa. <br>
+        Estado: muestra "abierta" o "cerrada", también si la cerraste a mano.
+    </h2>
+
+    <div>
+        <button onclick="abrirEj17()">Abrir</button>
+        <button onclick="cerrarEj17()">Cerrar</button>
+        <button onclick="estadoEj17()">Estado</button>
+        <p id="Ej17"></p>
+    </div>
+
+    <script>
+
+        let pedirTamanyoEj17 = (mensaje) => {
+            let valor = 0;
+            let valido = false;
+
+            while(!valido){
+                let entrada = prompt(mensaje);
+                if(entrada == null){
+                    alert("Cancelado, se usará 400");
+                    valor = 400;
+                    valido = true;
+                }else{
+                    valor = parseInt(entrada);
+                    if(!isNaN(valor) && valor >= 200 && valor <= 800){
+                        valido = true;
+                    }
+                }
+            }
+
+            return valor;
+        }
+
+        let anchoEj17 = pedirTamanyoEj17("17. Ancho (200-800):");
+        let altoEj17 = pedirTamanyoEj17("17. Alto (200-800):");
+        let urlEj17 = prompt("17. Introduce una URL", "hija.html");
+        let ventanaEj17 = null;
+
+        if(urlEj17 == null || urlEj17.trim() == ""){
+            urlEj17 = "hija.html";
+        }
+
+        let abrirEj17 = () => {
+            if(ventanaEj17 !== null && !ventanaEj17.closed){
+                alert("Ya hay una ventana abierta");
+            }else{
+                ventanaEj17 = window.open(urlEj17, "Mando", "height=" + altoEj17 + ",width=" + anchoEj17);
+
+                if(ventanaEj17 === null){
+                    alert("El navegador ha bloqueado la ventana");
+                }else{
+                    // location es about:blank porque la leo antes de que haya cargado la URL
+                    document.getElementById("Ej17").innerHTML = `Length = ${ventanaEj17.length}<br>
+                    Nombre = ${ventanaEj17.name}<br>Localización = ${ventanaEj17.location}`;
+                }
+            }
+        }
+
+        let cerrarEj17 = () => {
+            if(ventanaEj17 === null || ventanaEj17.closed){
+                alert("No hay ninguna ventana abierta");
+            }else if(confirm("¿Quieres cerrar la ventana?")){
+                ventanaEj17.close();
+                ventanaEj17 = null;
+                document.getElementById("Ej17").innerHTML = "Ventana cerrada";
+            }
+        }
+
+        let estadoEj17 = () => {
+            if(ventanaEj17 === null || ventanaEj17.closed){
+                document.getElementById("Ej17").innerHTML = "La ventana está cerrada";
+            }else{
+                document.getElementById("Ej17").innerHTML = "La ventana está abierta";
+            }
+        }
+
+    </script>
+
+    <h2>
+        18. Cronómetro con historial <br>
+        Botones Iniciar, Parar y Reiniciar. <br>
+        Iniciar: cada segundo muestra la hora actual y los segundos acumulados. Pulsarlo dos veces no
+        debe acelerar el contador. <br>
+        Parar: detiene y añade al historial "Parado a las HH:MM:SS con N segundos". Si ya estaba
+        parado, no añade nada. <br>
+        Reiniciar: pide confirmación y pone el contador a 0.
+    </h2>
+
+    <div>
+        <button onclick="iniciarEj18()">Iniciar</button>
+        <button onclick="pararEj18()">Parar</button>
+        <button onclick="reiniciarEj18()">Reiniciar</button>
+        <p id="Ej18"></p>
+        <p id="Ej18h"></p>
+    </div>
+
+    <script>
+
+        let intervaloEj18 = null;
+        let segundosEj18 = 0;
+
+        let mostrarEj18 = () => {
+            let hora = new Date();
+            document.getElementById("Ej18").innerHTML = `Hora: ${hora.toLocaleTimeString("es-ES")} - Segundos: ${segundosEj18}`;
+        }
+
+        let iniciarEj18 = () => {
+            if(intervaloEj18 === null){
+                intervaloEj18 = setInterval(() => {
+                    segundosEj18++;
+                    mostrarEj18();
+                }, 1000);
+            }
+        }
+
+        let pararEj18 = () => {
+            if(intervaloEj18 !== null){
+                clearInterval(intervaloEj18);
+                intervaloEj18 = null;
+                let hora = new Date();
+                document.getElementById("Ej18h").innerHTML += `Parado a las ${hora.toLocaleTimeString("es-ES")} con ${segundosEj18} segundos<br>`;
+            }
+        }
+
+        let reiniciarEj18 = () => {
+            if(confirm("¿Reiniciar el contador?")){
+                segundosEj18 = 0;
+                mostrarEj18();
+            }
+        }
+
+    </script>
+
+    <h2>
+        19. Fondo parpadeante configurable <br>
+        Botones Iniciar y Parar. <br>
+        Iniciar pide en un único prompt los milisegundos y dos colores separados por comas, por ejemplo
+        500,yellow,pink. <br>
+        Comprueba que llegan tres datos y que el intervalo es un número de 100 o más. <br>
+        Alterna el color de fondo. Si ya había un parpadeo en marcha, deténlo antes de empezar otro. <br>
+        Parar detiene el parpadeo y deja el fondo blanco. <br>
+        Pista: comparar el color actual con el texto escrito puede fallar (prueba con YELLOW); piensa
+        en otra forma de saber qué color toca.
+    </h2>
+
+    <div>
+        <button onclick="iniciarEj19()">Iniciar</button>
+        <button onclick="pararEj19()">Parar</button>
+    </div>
+
+    <script>
+
+        let intervaloEj19 = null;
+
+        let iniciarEj19 = () => {
+            let entrada = prompt("19. Milisegundos y dos colores separados por comas:", "500,yellow,pink");
+
+            if(entrada != null){
+                let partes = entrada.split(",");
+
+                if(partes.length != 3 || isNaN(Number(partes[0])) || Number(partes[0]) < 100
+                    || partes[1].trim() == "" || partes[2].trim() == ""){
+                    alert("Algún valor es invalido.");
+                }else{
+                    if(intervaloEj19 !== null){
+                        clearInterval(intervaloEj19);
+                    }
+
+                    // Booleano para saber qué color toca
+                    let tocaPrimero = true;
+
+                    intervaloEj19 = setInterval(() => {
+                        if(tocaPrimero){
+                            document.body.style.backgroundColor = partes[1].trim();
+                        }else{
+                            document.body.style.backgroundColor = partes[2].trim();
+                        }
+                        tocaPrimero = !tocaPrimero;
+                    }, Number(partes[0]));
+                }
+            }
+        }
+
+        let pararEj19 = () => {
+            clearInterval(intervaloEj19);
+            intervaloEj19 = null;
+            document.body.style.backgroundColor = "white";
+        }
+
+    </script>
+
+    <h2>
+        20. location al detalle <br>
+        Muestra en una tabla hash, host, hostname, href, pathname, port, protocol y search; las que
+        estén vacías, como "(vacío)". <br>
+        Si la dirección lleva ?nombre=Ana, saluda a esa persona. <br>
+        Añade un campo de texto y botones assign y replace que carguen la URL escrita solo si empieza
+        por https://, previa confirmación; y un botón reload. <br>
+        Explica en un comentario la diferencia entre assign y replace.
+    </h2>
+
+    <div id="Ej20"></div>
+    <p id="Ej20s"></p>
+
+    <label for="urlEj20">URL</label>
+    <input type="text" id="urlEj20">
+    <button onclick="asignarEj20()">Assign</button>
+    <button onclick="reemplazarEj20()">Replace</button>
+    <button onclick="refrescarEj20()">Reload</button>
+
+    <script>
+
+        let propiedadesEj20 = [
+            ["hash", location.hash], ["host", location.host], ["hostname", location.hostname],
+            ["href", location.href], ["pathname", location.pathname], ["port", location.port],
+            ["protocol", location.protocol], ["search", location.search]
+        ];
+
+        let filasEj20 = "";
+
+        for(let propiedad of propiedadesEj20){
+            let valor = propiedad[1];
+
+            if(valor == ""){
+                valor = "(vacío)";
+            }
+
+            filasEj20 += `<tr><td>${propiedad[0]}</td><td>${valor}</td></tr>`;
+        }
+
+        document.getElementById("Ej20").innerHTML = `<table border="1">${filasEj20}</table>`;
+
+        if(location.search.includes("?nombre=")){
+            document.getElementById("Ej20s").innerHTML = `Hola, ${location.search.split("=")[1]}`;
+        }
+
+        let validarUrlEj20 = () => {
+            let url = document.getElementById("urlEj20").value.trim();
+
+            if(url.indexOf("https://") != 0){
+                alert("La URL tiene que empezar por https://");
+                return null;
+            }
+
+            if(!confirm(`¿Ir a ${url}?`)){
+                return null;
+            }
+
+            return url;
+        }
+
+        // assign guarda la página actual en el historial y se puede volver atrás
+        // replace sustituye la entrada del historial y no se puede volver
+        let asignarEj20 = () => {
+            let url = validarUrlEj20();
+            if(url != null){
+                location.assign(url);
+            }
+        }
+
+        let reemplazarEj20 = () => {
+            let url = validarUrlEj20();
+            if(url != null){
+                location.replace(url);
+            }
+        }
+
+        let refrescarEj20 = () => {
+            location.reload();
+        }
+
+    </script>
+
+    <h2>
+        21. Tu navegador y tu mapa <br>
+        Muestra appCodeName, appName, appVersion, platform, userAgent y si hay cookies ("Sí" o "No"). <br>
+        Detecta con userAgent si es Firefox, Edge (su texto contiene "Edg"), Chrome o Safari. Piensa en
+        qué orden comprobarlos. <br>
+        Muestra un mapa (la misma URL de iframe de tu práctica) en unas coordenadas por defecto y
+        actualízalo cuando llegue tu posición. <br>
+        Botones para acercar y alejar (zoom entre 1 y 20, mostrando el valor). <br>
+        Dos campos, latitud y longitud, y un botón Ir. Valida antes de mover el mapa: latitud de -90 a
+        90, longitud de -180 a 180, con coma o punto.
+    </h2>
+
+    <div id="Ej21"></div>
+
+    <button onclick="masZoomEj21()">Aumentar zoom</button>
+    <button onclick="menosZoomEj21()">Disminuir zoom</button>
+    <p id="Ej21z"></p>
+
+    <label for="latEj21">Latitud</label>
+    <input type="text" id="latEj21">
+    <label for="lonEj21">Longitud</label>
+    <input type="text" id="lonEj21">
+    <button onclick="irEj21()">Ir</button>
+
+    <div id="Ej21m"></div>
+
+    <script>
+
+        let agente = navigator.userAgent;
+        let navegadorEj21 = "Otro";
+
+        // Edge y Chrome también llevan "Safari" en el texto, por eso este orden
+        if(agente.includes("Firefox")){
+            navegadorEj21 = "Firefox";
+        }else if(agente.includes("Edg")){
+            navegadorEj21 = "Edge";
+        }else if(agente.includes("Chrome")){
+            navegadorEj21 = "Chrome";
+        }else if(agente.includes("Safari")){
+            navegadorEj21 = "Safari";
+        }
+
+        let cookiesEj21 = "No";
+
+        if(navigator.cookieEnabled){
+            cookiesEj21 = "Sí";
+        }
+
+        document.getElementById("Ej21").innerHTML = `
+        AppCodeName: ${navigator.appCodeName}<br>
+        appName: ${navigator.appName}<br>
+        appVersion: ${navigator.appVersion}<br>
+        platform: ${navigator.platform}<br>
+        userAgent: ${navigator.userAgent}<br>
+        Cookies: ${cookiesEj21}<br>
+        Navegador: ${navegadorEj21}`;
+
+        let latitudEj21 = 36.72;
+        let longitudEj21 = -4.42;
+        let zoomEj21 = 15;
+
+        let mapaEj21 = () => {
+            document.getElementById("Ej21z").innerHTML = `Zoom: ${zoomEj21}`;
+            document.getElementById("Ej21m").innerHTML = `
+            <iframe src="https://maps.google.com/maps?q=${latitudEj21},${longitudEj21}&z=${zoomEj21}&output=embed" frameborder="0"></iframe>`;
+        }
+
+        mapaEj21();
+
+        try{
+            navigator.geolocation.getCurrentPosition((position) => {
+                latitudEj21 = position.coords.latitude;
+                longitudEj21 = position.coords.longitude;
+                mapaEj21();
+            });
+        }catch(e){
+            document.getElementById("Ej21z").innerHTML = "Geolocation is not supported by this browser.";
+        }
+
+        let masZoomEj21 = () => {
+            if(zoomEj21 < 20){
+                zoomEj21 += 1;
+                mapaEj21();
+            }
+        }
+
+        let menosZoomEj21 = () => {
+            if(zoomEj21 > 1){
+                zoomEj21 -= 1;
+                mapaEj21();
+            }
+        }
+
+        let irEj21 = () => {
+            let textoLat = document.getElementById("latEj21").value.replace(",", ".");
+            let textoLon = document.getElementById("lonEj21").value.replace(",", ".");
+            let lat = Number(textoLat);
+            let lon = Number(textoLon);
+
+            if(textoLat.trim() == "" || textoLon.trim() == "" || isNaN(lat) || isNaN(lon)
+                || lat < -90 || lat > 90 || lon < -180 || lon > 180){
+                alert("Coordenadas invalidas");
+            }else{
+                latitudEj21 = lat;
+                longitudEj21 = lon;
+                mapaEj21();
+            }
+        }
+
+    </script>
+
+    <h2>
+        22. Inventario del documento <br>
+        Prepara una página con 2 enlaces, 2 imágenes, un formulario con name y un bloque &lt;style&gt;. <br>
+        Muestra cuántos enlaces, imágenes y formularios hay y, recorriéndolos con for, el href, el src
+        y el name respectivamente. <br>
+        Muestra cuántos scripts y hojas de estilo hay. <br>
+        Muestra document.cookie, o "sin cookies" si está vacía. ¿Es una colección como las anteriores?
+        Respóndelo en un comentario. <br>
+        Muestra domain, lastModified, readyState, referrer, title y URL, y anota cuáles salen vacíos al
+        abrir el archivo directamente.
+    </h2>
+
+    <a href="https://www.iesplayamar.es">IES Playamar</a>
+    <a href="#Ej22">Resultado</a><br>
+    <img src="imagen1.jpg" alt="Imagen 1">
+    <img src="imagen2.jpg" alt="Imagen 2">
+    <form name="formularioEj22"></form>
+
+    <div id="Ej22"></div>
+
+    <script>
+
+        let salidaEj22 = `Enlaces: ${document.links.length}<br>`;
+
+        for(let i = 0; i < document.links.length; i++){
+            salidaEj22 += `${document.links[i].href}<br>`;
+        }
+
+        salidaEj22 += `Imagenes: ${document.images.length}<br>`;
+
+        for(let i = 0; i < document.images.length; i++){
+            salidaEj22 += `${document.images[i].src}<br>`;
+        }
+
+        salidaEj22 += `Formularios: ${document.forms.length}<br>`;
+
+        for(let i = 0; i < document.forms.length; i++){
+            salidaEj22 += `${document.forms[i].name}<br>`;
+        }
+
+        salidaEj22 += `Scripts: ${document.scripts.length}<br>Estilos: ${document.styleSheets.length}<br>`;
+
+        // document.cookie no es una colección, es una cadena de texto
+        let cookieEj22 = document.cookie;
+
+        if(cookieEj22 == ""){
+            cookieEj22 = "sin cookies";
+        }
+
+        // Abriendo el archivo directamente salen vacíos domain y referrer
+        salidaEj22 += `Cookies: ${cookieEj22}<br>
+        Dominio: ${document.domain}<br>
+        Last Modified: ${document.lastModified}<br>
+        Ready State: ${document.readyState}<br>
+        Referrer: ${document.referrer}<br>
+        Title: ${document.title}<br>
+        Url: ${document.URL}<br>`;
+
+        document.getElementById("Ej22").innerHTML = salidaEj22;
+
+    </script>
+
+    <h2>
+        23. Acceso por name y por etiqueta <br>
+        Botón "Por nombre": pide un número y muestra el valor de ese campo; si no existe, avisa. <br>
+        Botón "Por etiqueta": pide una etiqueta y una posición (la primera es la 1) y muestra su
+        contenido. Si no existe, avisa sin que salte ningún error en consola. <br>
+        Botón "Título": pide un título nuevo, cámbialo y muestra en la página el anterior y el actual.
+        Si se cancela o queda vacío, no cambia nada.
+    </h2>
+
+    <div id="zonaEj23">
+        <input type="text" name="etiqueta1" value="Guadalajara">
+        <input type="text" name="etiqueta2" value="Toledo">
+        <input type="text" name="etiqueta3" value="Cuenca">
+        <ol>
+            <li>Torremolinos</li>
+            <li>Málaga</li>
+            <li>Granada</li>
+            <li>Sevilla</li>
+        </ol>
+    </div>
+
+    <label for="numEj23">Número</label>
+    <input type="number" id="numEj23">
+    <button onclick="porNombreEj23()">Por nombre</button><br>
+
+    <label for="etiqEj23">Etiqueta</label>
+    <input type="text" id="etiqEj23">
+    <label for="posEj23">Posición</label>
+    <input type="number" id="posEj23">
+    <button onclick="porEtiquetaEj23()">Por etiqueta</button><br>
+
+    <button onclick="tituloEj23()">Título</button>
+
+    <div id="Ej23"></div>
+
+    <script>
+
+        let porNombreEj23 = () => {
+            let numero = document.getElementById("numEj23").value;
+            let elementos = document.getElementsByName("etiqueta" + numero);
+            let salidaEj23 = "No existe";
+
+            if(elementos.length > 0){
+                salidaEj23 = elementos[0].value;
+            }
+
+            document.getElementById("Ej23").innerHTML = salidaEj23;
+        }
+
+        let porEtiquetaEj23 = () => {
+            let etiqueta = document.getElementById("etiqEj23").value.trim();
+            let posicion = parseInt(document.getElementById("posEj23").value);
+            // Busco solo dentro de este ejercicio para no contar los de otros
+            let elementos = document.getElementById("zonaEj23").getElementsByTagName(etiqueta);
+            let salidaEj23 = "No existe";
+
+            if(!isNaN(posicion) && posicion >= 1 && posicion <= elementos.length){
+                salidaEj23 = elementos[posicion - 1].innerHTML;
+            }
+
+            document.getElementById("Ej23").innerHTML = salidaEj23;
+        }
+
+        let tituloEj23 = () => {
+            let nuevo = prompt("23. Introduce un título nuevo:");
+
+            if(nuevo != null && nuevo.trim() != ""){
+                let salidaEj23 = `Título anterior: ${document.title}<br>`;
+                document.title = nuevo;
+                salidaEj23 += `Título actual: ${document.title}`;
+                document.getElementById("Ej23").innerHTML = salidaEj23;
+            }
+        }
+
+    </script>
+
+    <h2>
+        24. Frutería con selectores <br>
+        Selecciona el botón por su atributo data-accion. Al hacer clic: <br>
+        Cambia el título a "Frutería (N productos)", contando los .item de #lista. <br>
+        Subraya el .subtitulo y pon en rojo solo el primer párrafo. <br>
+        Pinta los productos impares de azul y los pares de verde, y escribe cada uno en consola. <br>
+        En #informe muestra el primer .importante, todos los .importante y la lista completa en
+        mayúsculas separada por comas. <br>
+        Cambia la imagen a imagen2.jpg y el texto del botón a "Enviado".
+    </h2>
+
+    <div id="zonaEj24">
+        <h1 id="titulo">Frutería</h1>
+        <h2 class="subtitulo">Ofertas</h2>
+        <p>Abierto de lunes a viernes</p>
+        <p>Sábados solo por la mañana</p>
+        <ul id="lista">
+            <li class="item importante">Manzana</li>
+            <li class="item">Pera</li>
+            <li class="item importante">Uva</li>
+            <li class="item">Kiwi</li>
+        </ul>
+        <img id="foto" src="imagen1.jpg" alt="Foto de prueba">
+        <button data-accion="enviar">Enviar</button>
+        <div id="informe"></div>
+    </div>
+
+    <script>
+
+        const botonEj24 = document.querySelector("[data-accion='enviar']");
+
+        botonEj24.addEventListener("click", () => {
+            const items = document.querySelectorAll("#lista .item");
+
+            document.getElementById("titulo").textContent = `Frutería (${items.length} productos)`;
+            document.querySelector("#zonaEj24 .subtitulo").style.textDecoration = "underline";
+            document.querySelector("#zonaEj24 p").style.color = "red";
+
+            let posicion = 1;
+
+            items.forEach(item => {
+                if(posicion % 2 == 0){
+                    item.style.color = "green";
+                }else{
+                    item.style.color = "blue";
+                }
+                console.log(item.textContent);
+                posicion++;
+            });
+
+            const importantes = document.querySelectorAll("#lista .importante");
+
+            document.getElementById("informe").innerHTML = `
+            Primer importante: ${document.querySelector("#lista .importante").textContent}<br>
+            Importantes: ${[...importantes].map(item => item.textContent).join(", ")}<br>
+            ${[...items].map(item => item.textContent.toUpperCase()).join(", ")}`;
+
+            document.getElementById("foto").src = "imagen2.jpg";
+            botonEj24.textContent = "Enviado";
+        });
+
+    </script>
+
+    <h2>
+        25. Paneles que se muestran y ocultan <br>
+        Cada clic alterna la clase oculto en todos los paneles. <br>
+        El texto del botón alterna entre "Mostrar" y "Ocultar". <br>
+        Muestra cuántas veces se ha pulsado.
+    </h2>
+
+    <div class="panel oculto">Contenido secreto 1</div>
+    <div class="panel oculto">Contenido secreto 2</div>
+    <button id="toggle">Mostrar</button>
+    <p id="contador"></p>
+
+    <script>
+
+        let pulsacionesEj25 = 0;
+        const botonEj25 = document.getElementById("toggle");
+
+        botonEj25.addEventListener("click", () => {
+            document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("oculto"));
+
+            if(botonEj25.textContent == "Mostrar"){
+                botonEj25.textContent = "Ocultar";
+            }else{
+                botonEj25.textContent = "Mostrar";
+            }
+
+            pulsacionesEj25++;
+            document.getElementById("contador").textContent = `Pulsaciones: ${pulsacionesEj25}`;
+        });
+
+    </script>
+
+</body>
+
+</html>

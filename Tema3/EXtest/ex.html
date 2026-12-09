@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=Ç, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>
+        Ej2
+    </h2>
+
+    <label for="texto">Introduce un texto</label>
+    <input type="text" name="texto" id="texto"><br>
+
+    <label for="texto2">Introduce un segundo texto</label>
+    <input type="text" name="texto2" id="texto2"><br>
+
+    <label for="num">Número entre 33 y 126</label>
+    <input type="number" step="1" name="num" id="num">
+
+    <button type="submit" onclick="resultadoEj2()">Enviar</button>
+
+    <div id="Ej2"></div>
+
+    <script>
+        let resultadoEj2 = () => {
+            let txt1 = document.getElementById("texto").value;
+            let txt2 = document.getElementById("texto2").value;
+            let num = document.getElementById("num").value;
+
+            let validosEj1 = true;
+
+            if (txt1 == null || txt1.trim().length == 0) {
+                validosEj1 = false
+            }
+
+            if (txt2 == null || txt2.trim().length == 0) {
+                validosEj1 = false;
+            }
+
+            if (num.trim().length != 0) {
+                let numValor = Number(num);
+                if (isNaN(numValor) && (numValor < 33 || numValor > 126)) {
+                    validosEj1 = false
+                }
+            } else {
+                validosEj1 = false;
+            }
+
+            if (validosEj1) {
+
+                let longitudTxt = txt1.length;
+                let primerChar = [txt1.charAt(0), txt1.charCodeAt(0)];
+                let charMedio = [txt1.charAt(txt1.length / 2), txt1.charCodeAt(txt1.length / 2)];
+                let ultChar = [txt1.charAt(txt1[txt1.length - 1]), txt1.charCodeAt(txt1[txt1.length - 1])];
+
+                let mitad1 = txt1.slice(0, (txt1.length / 2));
+                let mitad2 = txt1.slice((txt1.length / 2), txt1.length - 1);
+
+                let concatenacion = txt1.concat(txt2);
+                let centralConcat = [concatenacion.charAt(txt1.length / 2), concatenacion.charCodeAt(txt1.length / 2)];
+
+                let caracterNum = String.fromCharCode(num);
+
+                document.getElementById("Ej2").innerHTML = `
+                <p>Texto "${txt1}": longitud ${longitudTxt} - ${primerChar[0]} (${primerChar[1]}) ${charMedio[0]} (${charMedio[1]}) - ${ultChar[0]} (${ultChar[1]}) - mitades "${mitad1}" y ${mitad2}</p> 
+                <p>Segundo texto "${txt2}": el central de "${concatenacion}" es ${centralConcat[0]} (${centralConcat[1]})
+                `;
+
+            } else {
+                alert("Algún valor es invalido.");
+            }
+        }
+    </script>
+
+    <h2>Ejercicio 3</h2>
+    
+        <label for="frase">Introduce una frase</label>
+        <input type="text" name="frase" id="frase"><br>
+
+        <label for="palabra">Introduce una palabra</label>
+        <input type="text" name="palabra" id="palabra"><br>
+
+        <label for="reemplazo">Introduce una frase para sustituir la palabra</label>
+        <input type="text" name="reemplazo" id="reemplazo"><br>
+
+        <button type="submit" onclick="resultadoEj3()">Enviar</button>
+        
+    <div id="Ej3"></div>
+
+    <script>
+        let resultadoEj3 = () => {
+            let frase1 = document.getElementById("frase").value;
+            let palabra = document.getElementById("palabra").value;
+            let frase2 = document.getElementById("reemplazo").value;
+
+            let validosEj3 = true;
+
+            if (frase1 == null || frase1.trim().length == 0) {
+                validosEj3 = false
+            }
+
+            if (palabra == null || palabra.trim().length == 0) {
+                validosEj3 = false;
+            }
+            
+            if (frase2 == null || frase2.trim().length == 0) {
+                validosEj3 = false;
+            }
+
+            if(validosEj3){
+                let palabrasArr = frase1.split(" ");
+                let posicionesPalabras = [];
+                let palabraExiste = false;
+
+                for(let i = 0; i < palabrasArr.length; i++){
+                    if(palabrasArr[i] == palabra){
+                        palabraExiste = true;
+                        posicionesPalabras.push(i);
+                    }
+                }
+
+                if(!palabraExiste){
+                    alert("La palabra no se encuentra en la primera frase.");
+                }else{
+                    let cadenaSalida = ``;
+
+                    if(posicionesPalabras.length ==  1){
+                        palabrasArr[posicionesPalabras[0]] = `<b>${frase2}</b>`;
+                        let cadenaReemplazada = palabrasArr.join(" ");
+
+                        cadenaSalida = `
+                        <p>La palabra solo sale una vez, en la posición ${posicionesPalabras[0]}</p>
+                        <h3>Cambiando en la primera frase la palabra:</h3>
+                        <p>${cadenaReemplazada}</p>`;
+
+                        
+                    }
+
+                    document.getElementById("Ej3").innerHTML = cadenaSalida;
+                }
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>
