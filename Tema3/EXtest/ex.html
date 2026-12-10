@@ -146,7 +146,68 @@
             }
 
         }
+    </script><br>
+
+    <h2>Ejercicio4</h2>
+
+    <label for="cod">Código:</label>
+    <input type="text" name="cod" id="cod"><br>
+
+    <label for="frase">Frase:</label>
+    <input type="text" name="frase4" id="frase4"><br>
+
+    <button onclick="calcularEj4()">Mostrar</button>
+
+    <div id="Ej4"></div>
+
+    <script>
+
+        let calcularEj4 = () =>{
+            let salidaEj4 = "";
+            let cod = document.getElementById("cod").value;
+            let frase  = document.getElementById("frase4").value;
+            let validoEj4 = true;
+
+
+            // Divir valores en 3 posiciones
+            let valores = cod.split("-");
+
+            // Si tiene menos de 3 posiciones invalido
+            if(valores.length != 3){
+                validoEj4 = false;
+            }
+            
+            if(isNaN(valores[0]) || (valores[0] < 1000 || valores[0] > 9999)){
+                validoEj4 = false;
+            }
+
+            if(validoEj4){
+                let anyo = Number(valores[0].substring(0,valores[0].length));
+                let ciclo = valores[1].substr(0,valores[1].length);
+                let mod = valores[2].substring(0,valores[2].length);
+
+                let partesUnidas = valores.join(" | ");
+
+                let aparicionesTemaX = frase.match(/(tema \d+)/i);
+
+                salidaEj4 = `
+                <p>${cod}: ${anyo}, ${ciclo}, ${mod} ; ${partesUnidas}</p>`;
+
+                if(aparicionesTemaX == null){
+                    salidaEj4 += `
+                    <p>${frase} : No hay concordancia</p>`;
+                }else{
+                    salidaEj4 += `
+                    <p>${frase} : ${aparicionesTemaX[0]}</p>`;
+                }
+
+                document.getElementById("Ej4").innerHTML = salidaEj4;
+            }
+            
+        }
+
     </script>
+
 
 </body>
 
