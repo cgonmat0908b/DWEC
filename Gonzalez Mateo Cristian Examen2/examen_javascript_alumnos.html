@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examen práctico de JavaScript - Resuelto</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f2f5f9;
+      color: #202938;
+      font: 16px/1.5 system-ui, Arial, sans-serif;
+    }
+
+    header,
+    main {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      padding: 28px 22px 10px;
+    }
+
+    main {
+      padding: 0 22px 50px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+    }
+
+    .intro,
+    .exercise {
+      background: white;
+      border: 1px solid #dce3ec;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+
+    .exercise {
+      scroll-margin-top: 15px;
+    }
+
+    .workspace {
+      background: #f8fafc;
+      border: 1px dashed #9aa8b8;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    .output {
+      margin-top: 10px;
+      padding: 12px;
+      background: white;
+      border: 1px solid #dce3ec;
+      border-radius: 7px;
+      min-height: 42px;
+      overflow-wrap: anywhere;
+    }
+
+    label {
+      display: inline-block;
+      margin: 7px 12px 7px 0;
+    }
+
+    input,
+    button {
+      font: inherit;
+      padding: 7px 10px;
+      border: 1px solid #aeb9c8;
+      border-radius: 6px;
+    }
+
+    input[type=number] {
+      width: 115px;
+    }
+
+    button {
+      background: #244f82;
+      color: white;
+      border: 0;
+      cursor: pointer;
+      margin: 5px 5px 5px 0;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: #64748b;
+    }
+
+    .cards,
+    .images {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .playing-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      min-height: 58px;
+      border: 1px solid #aeb9c8;
+      border-radius: 7px;
+      background: white;
+      font-weight: 700;
+    }
+
+    .number-img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      border: 1px solid #dce3ec;
+      background: white;
+      border-radius: 6px;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 44px;
+      height: 30px;
+      border: 1px solid #777;
+      vertical-align: middle;
+      border-radius: 4px;
+    }
+
+    .small {
+      color: #596779;
+      font-size: .92rem;
+    }
+
+    code {
+      background: #eef2f7;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #172033;
+      color: #e6edf7;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    details {
+      margin-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      button {
+        display: none;
+      }
+
+      .exercise {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Examen práctico de JavaScript – Solución</h1>
+    <p><strong>Nombre y apellidos:</strong> Solución de referencia</p>
+    <p class="small">Documento interactivo: los ejercicios se pueden probar directamente en el navegador. En los
+      ejercicios 5 y 7 se utilizan imágenes locales de la carpeta <code>numbers</code>; si no están disponibles, se
+      muestra una alternativa textual.</p>
+  </header>
+  <main>
+    <section class="intro">
+      <h2>Notas para el profesor</h2>
+      <ul>
+        <li>Las salidas de los ejercicios se insertan mediante <code>innerHTML</code>.</li>
+        <li>Las fórmulas y las decisiones de implementación están comentadas en el código.</li>
+        <li>La geolocalización necesita HTTPS o localhost y autorización del usuario.</li>
+        <li>Los recursos de imágenes se esperan en <code>numeros/1.jpg</code> hasta <code>numeros/10.jpg</code>.</li>
+      </ul>
+    </section>
+
+    <section class="exercise">
+
+      <h2>Ejercicio 1. Fechas y validación (1,1 puntos)</h2>
+      <p>Crea un formulario con tres controles numéricos para introducir año, mes y día. Al enviarlo, el programa debe:
+      </p>
+      <ol>
+        <li>Comprobar que los valores forman una fecha real (por ejemplo, no debe aceptar el 31 de febrero).</li>
+        <li>Calcular cuántos días han transcurrido desde el 1 de enero de 1990 hasta la fecha introducida.</li>
+        <li>Indicar también si la fecha introducida cae en fin de semana.</li>
+        <li>Mostrar el resultado con un mensaje diferente si la fecha es anterior al 1 de enero de 1990.</li>
+      </ol>
+      <div class="workspace">
+        <form id="form1">
+          <label>Año <input type="number" id="anio1" min="1" value="2026" required></label>
+          <label>Mes <input type="number" id="mes1" min="1" max="12" value="12" required></label>
+          <label>Día <input type="number" id="dia1" min="1" max="31" value="9" required></label>
+          <button id="calcular1" type="button">Calcular</button>
+        </form>
+        <div id="salida1" class="output">Introduce una fecha.</div>
+      </div>
+
+    </section>
+    <script>
+      /////////////////////// Ejercicio 1 //////////////////////////////////////////////////
+
+      document.getElementById("calcular1").addEventListener("click", ejercicio1);
+      function ejercicio1(event) {
+        event.preventDefault()
+        mensaje = "ejercicio1";
+
+        let anio = document.getElementById("anio1").value;
+        let mes = document.getElementById("mes1").value;
+        let dia = document.getElementById("dia1").value;
+
+
+        if (anio != null && anio.trim().length > 0 &&
+          mes != null && mes.trim().length > 0 && mes >= 1 && mes <= 12 &&
+          dia != null && dia.trim().length > 0 && dia >= 1 && dia <= 31) {
+
+          let fecha = new Date(anio, mes - 1, dia);
+          let base = new Date(1990, 0, 1);
+
+          if (fecha < base) {
+            mensaje = `La fecha introducida es anterior al 1 de Enero de 1990`;
+          } else {
+            let dias = (fecha - base) / (1000 * 60 * 60 * 24);
+            mensaje = `Desde el 01/01/1990 hasta el ${fecha.toLocaleDateString("es-ES")} han pasado ${dias} días.`;
+          }
+
+        } else {
+          mensaje = "Rellena el año, el mes (1-12) y el día (1-31).";
+        }
+
+        document.getElementById("salida1").innerHTML = mensaje;
+      }
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+    </script>
+
+
+
+
+    <section class="exercise">
+      <h2>Ejercicio 2. Cronómetro con vueltas (1,2 puntos)</h2>
+      <p>Construye un cronómetro con dos botones: «Iniciar / detener» y «Registrar vuelta».</p>
+      <ul>
+        <li>Al iniciar, muestra el tiempo transcurrido con décimas de segundo.</li>
+        <li>Al detener, el cronómetro debe dejar de actualizarse y mostrar el tiempo total en el formato
+          minutos:segundos:milisegundos.</li>
+        <li>Al registrar una vuelta, añade a una lista el tiempo transcurrido desde el inicio y el tiempo desde la
+          vuelta anterior.</li>
+        <li>Si se vuelve a iniciar después de detenerlo, debe comenzar desde cero y borrar las vueltas anteriores.</li>
+        <li>El botón de vuelta debe estar deshabilitado cuando el cronómetro esté detenido.</li>
+      </ul>
+      <div class="workspace">
+        <div id="reloj2" class="output">00:00.0</div>
+        <button id="iniciar2">Iniciar</button>
+        <button id="vuelta2">Registrar vuelta</button>
+        <div id="salida2" class="output">Las vueltas aparecerán aquí.</div>
+
+
+
+    </section>
+
+
+    <script>
+      /////////////////////// Ejercicio 2 ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+      document.getElementById("iniciar2").addEventListener("click", iniciar2)
+      let inicio2 = 0;
+      let intervalo2 = null;
+      let ms = 0;
+      let tiempoCalculado = 0;
+
+
+      function iniciar2(event) {
+        event.preventDefault();
+
+        if (intervalo2 == null) {
+          // Empezar: se actualiza cada 100 ms para ver las décimas
+          inicio2 = Date.now();
+          intervalo2 = setInterval(function () {
+            ms = Date.now() - inicio2;
+            tiempoCalculado = (Math.floor(ms / 100) / 10).toFixed(1) + " s";
+            document.getElementById("reloj2").innerHTML = tiempoCalculado;
+          }, 100);
+          document.getElementById("iniciar2").innerHTML = "Parar";
+          document.getElementById("salida2").innerHTML = "";
+        } else {
+          // Parar
+          clearInterval(intervalo2);
+          intervalo2 = null;
+          let ms = Date.now() - inicio2;
+          document.getElementById("reloj2").innerHTML = `Han pasado ${Math.floor(ms / 1000)} segundos y ${ms % 1000} milisegundos.`;
+          document.getElementById("iniciar2").innerHTML = "Iniciar";
+        }
+      };
+
+
+      document.getElementById("vuelta2").addEventListener("click", vuelta2);
+
+      function vuelta2() {
+        document.getElementById("salida2").innerHTML += `${tiempoCalculado}<br>`;
+
+      };
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+    </script>
+
+    <section class="exercise">
+      <h2>Ejercicio 3. Geolocalización y distancia (1,2 puntos)</h2>
+      <p>Crea un formulario para introducir la latitud y longitud de un destino. Al pulsar un botón, solicita la
+        posición actual del dispositivo mediante la API <code>navigator.geolocation</code> y calcula la distancia
+        aproximada en kilómetros entre ambos puntos.</p>
+      <ul>
+        <li>La geolocalización es asíncrona: utiliza <code>getCurrentPosition()</code> y sus funciones de éxito y error.
+        </li>
+        <li>Para este ejercicio, aproxima la distancia usando la fórmula indicada:
+          <code>distancia = √((latitud2 - latitud1)² + (longitud2 - longitud1)²) × 111</code>.
+        </li>
+        <li>Comprueba que las coordenadas introducidas son números válidos y que la latitud está entre -90 y 90 y la
+          longitud entre -180 y 180.</li>
+        <li>Muestra la posición actual obtenida, la distancia calculada y un mensaje adecuado si el usuario deniega el
+          permiso o el navegador no ofrece geolocalización.</li>
+      </ul>
+      <div class="workspace">
+        <form id="form3">
+          <label>Latitud destino <input type="number" id="lat3" step="any" min="-90" max="90"
+              required></label>
+          <label>Longitud destino <input type="number" id="lon3" step="any" min="-180" max="180"
+              required></label>
+          <button type="submit">Calcular distancia desde mi posición</button>
+        </form>
+        <div id="salida3" class="output">Esperando coordenadas.</div>
+      </div>
+    </section>
+
+
+    <script>
+      /////////////////////// Ejercicio 3 ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      document.getElementById("form3").addEventListener("submit", calcularDistancia3)
+      function calcularDistancia3(event) {
+        event.preventDefault();
+        document.getElementById("salida3").innerHTML = "calcularDistancia3";
+
+        let lat = document.getElementById("lat3").value;
+        let lon = document.getElementById("lon3").value;
+
+        if (lat != null && lat.trim().length > 0 && lat >= -90 && lat <= 90 &&
+          lon != null && lon.trim().length > 0 && lon >= -180 && lon <= 180) {
+
+          navigator.geolocation.getCurrentPosition(function (posicion) {
+            let latNav = posicion.coords.latitude;
+            let lonNav = posicion.coords.longitude;
+
+            let grados = Math.sqrt(Math.pow(lat - latNav, 2) + Math.pow(lon - lonNav, 2));
+
+            let km = grados * 111;
+
+            document.getElementById("salida3").innerHTML = `Tu posición: ${latNav}, ${lonNav}<br>Distancia: ${km} km`;
+          });
+        } else {
+          document.getElementById("salida3").innerHTML = "Escribe la latitud (-90 a 90) y la longitud (-180 a 180).";
+        }
+
+      };
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+    </script>
+
+    <section class="exercise">
+      <h2>Ejercicio 4. Cálculo de fechas (1,1 puntos)</h2>
+      <p>Utilizando objetos <code>Date</code> y funciones propias, calcula y muestra las siguientes fechas tomando como
+        referencia el día en que se ejecuta el programa:</p>
+      <ol>
+        <li>El tercer lunes del mes pasado.</li>
+        <li>El cuarto domingo de octubre del año actual. Si octubre ya ha pasado, sigue refiriéndote al año actual.</li>
+        <li>El primer lunes del año pasado.</li>
+        <li>El último viernes del año actual.</li>
+        <li>El segundo jueves de abril del año pasado.</li>
+        <li>La fecha de ayer a las 16:15.</li>
+      </ol>
+
+      <div class="workspace">
+        <button id="calcular4">Calcular fechas</button>
+        <div id="salida4" class="output">Pulsa el botón para calcular las fechas.</div>
+      </div>
+
+
+
+    </section>
+
+    <script src="date-es-ES.js"></script>
+    <script src="date.js"></script>
+    
+    <script>
+      /////////////////////// Ejercicio 4 ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      document.getElementById("calcular4").addEventListener("click", calcularFechas4)
+      
+      function calcularFechas4(event) {
+        event.preventDefault();
+        document.getElementById("salida4").innerHTML = "calcularFechas4";
+
+        let tercerLunesMesPasado = Date.today().addMonths(-1).third().monday();
+        let cuartoDomingoOctubre = Date.october().fourth().sunday();
+        let primerLunesAnioPasado = Date.january().addYears(-1).first().monday();
+        let ultimoViernesActual = Date.december().last().friday();
+        let segundoJuevesAbrilAnyoPasado = Date.april().addYears(-1).second().thursday();
+        let ayerCuatroYCuarto = Date.today().addDays(-1).at("4:15pm");
+
+        document.getElementById("salida4").innerHTML = `
+                <ol>
+                    <li>Tercer lunes del mes pasado: ${tercerLunesMesPasado.toLocaleDateString("es-ES")}</li>
+                    <li>Cuarto domingo de octubre: ${cuartoDomingoOctubre.toLocaleDateString("es-ES")}</li>
+                    <li>Primer lunes del año pasado: ${primerLunesAnioPasado.toLocaleDateString("es-ES")}</li>
+                    <li>Ultimo viernes de este año: ${ultimoViernesActual.toLocaleDateString("es-ES")}</li>
+                    <li>Segundo jueves de abril del año pasado: ${segundoJuevesAbrilAnyoPasado.toLocaleDateString("es-ES")}</li>
+                    <li>Ayer a las 16:15: ${ayerCuatroYCuarto.toLocaleString("es-ES")}</li>
+                </ol>`;
+      };
+
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+    </script>
+
+    <section class="exercise">
+      <h2>Ejercicio 5. Cadenas, arrays e imágenes (1,2 puntos)</h2>
+      <p>Crea un formulario que solicite una lista de números separados por comas. El programa debe:</p>
+      <ol>
+        <li>Eliminar espacios sobrantes y convertir la cadena en un array de números.</li>
+        <li>Descartar los elementos vacíos o que no sean números enteros entre 1 y 10.</li>
+        <li>Mostrar las imágenes correspondientes de la carpeta <code>numbers</code>, una detrás de otra.</li>
+        <li>Indicar cuántos valores válidos se han encontrado, su suma y su media.</li>
+        <li>Si no queda ningún valor válido, mostrar un mensaje y no calcular la media.</li>
+      </ol>
+      <div class="workspace">
+        <form id="form5">
+          <label>Números <input type="text" id="numeros5" size="35"></label>
+          <button type="submit">Procesar</button>
+        </form>
+        <div id="salida5" class="output">Introduce una lista de números.</div>
+      </div>
+
+    </section>
+
+
+
+    <script>
+      /////////////////////// Ejercicio 5
+
+      document.getElementById("form5").addEventListener("submit", crearListaNumeros5)
+      function crearListaNumeros5(event) {
+        event.preventDefault();
+        document.getElementById("salida5").innerHTML = "crearListaNumeros5";
+
+        const CARPETA5 = "./numeros/";
+            const EXTENSION5 = ".jpg";
+
+            let texto = document.getElementById("numeros5").value;
+            let html = "";
+            let correcto = true;
+
+            let valoresValidos = [];
+            let media = 0;
+
+            if (texto != null && texto.trim().length > 0) {
+                let numeros = texto.split(",");
+
+                for (let i = 0; i < numeros.length; i++) {
+                    let numero = numeros[i].trim();
+                    if (numero.length > 0 && !isNaN(numero) && Number.isInteger(Number(numero)) && Number(numero) >= 0 && Number(numero) <= 10) {
+                        html += `<img src="${CARPETA5}${numero}${EXTENSION5}"> `;
+                        valoresValidos.push(Number(numero));
+                        media += Number(numero);
+                    } else {
+                        correcto = false;
+                    }
+                }
+
+                html += `
+                <p>Número de valores válidos: ${valoresValidos.length}</p>
+                <p>Suma de los valores = ${media}</p>
+                <p>Media de los valores = ${media / valoresValidos.length}`;
+                
+            } else {
+                correcto = false;
+            }
+
+            if (correcto) {
+                document.getElementById("salida5").innerHTML = html;
+            } else {
+                document.getElementById("salida5").innerHTML = "Escribe números enteros positivos separados por comas.";
+            }
+      };
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    </script>
+
+    <section class="exercise">
+      <h2>Ejercicio 6. Conversión RGB a CMYK (1,2 puntos)</h2>
+      <p>Crea un formulario con un control de tipo <code>color</code>. Cada vez que cambie el color, convierte su valor
+        hexadecimal RGB a CMYK y muestra los cuatro porcentajes, redondeados a dos decimales. Añade también una muestra
+        visual del color original.</p>
+      <p>El control devuelve una cadena hexadecimal como <code>#rrggbb</code>. Debes separar los componentes rojo, verde
+        y azul, convertirlos a valores numéricos y aplicar estas fórmulas:</p>
+      <ul>
+        <li><code>R' = R / 255</code>, <code>G' = G / 255</code>, <code>B' = B / 255</code></li>
+        <li><code>K = 1 - max(R', G', B')</code></li>
+        <li><code>C = (1 - R' - K) / (1 - K)</code></li>
+        <li><code>M = (1 - G' - K) / (1 - K)</code></li>
+        <li><code>Y = (1 - B' - K) / (1 - K)</code></li>
+      </ul>
+      <p class="note">Caso especial: si el color es negro y el denominador es cero, evita dividir entre cero y asigna C,
+        M e Y a cero.</p>
+      <div class="workspace">
+        <label>Color <input type="color" id="color6"></label>
+        <div id="salida6" class="output"></div>
+      </div>
+
+    </section>
+
+
+    <script>
+      /////////////////////// Ejercicio 6
+
+      document.getElementById("color6").addEventListener("input", convertirColores6);
+
+      function convertirColores6(event) {
+        event.preventDefault();
+        document.getElementById("salida6").innerHTML = "convertirColores6";
+
+        let color = document.getElementById("color6").value;
+        let R = parseInt(color.substring(1, 3), 16) / 255;
+        let G = parseInt(color.substring(3, 5), 16) / 255;
+        let B = parseInt(color.substring(5, 7), 16) / 255;
+
+        document.getElementById("salida6").innerHTML = R + " " + G + " " + B;
+        
+      
+        let K = 1 - Math.max(R,G,B);
+        let C = (1 - R - K) / (1 - K) * 100;
+        let M = (1 - G - K) / (1 - K) * 100;
+        let Y = (1 - B - K) / (1 - K) * 100;
+        K *= 100;
+
+        document.getElementById("salida6").innerHTML = `
+        <p>Color C: ${C.toFixed(2)}%</p>
+        <p>Color M: ${M.toFixed(2)}%</p>
+        <p>Color Y: ${Y.toFixed(2)}%</p>
+        <p>Color K: ${K.toFixed(2)}%</p>`; 
+
+      };
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+    </script>
+
+    <section class="exercise">
+      <h2>Ejercicio 7. Manipulación del DOM e imágenes (1,4 puntos)</h2>
+      <p>Genera al cargar la página un conjunto de entre 6 y 10 imágenes aleatorias de la carpeta <code>numbers</code>.
+        Después, incorpora dos botones:</p>
+      <ul>
+        <li><strong>Rotar:</strong> desplaza todas las imágenes una posición a la izquierda; la primera pasa a ocupar la
+          última posición.</li>
+        <li><strong>Mezclar:</strong> reorganiza las imágenes aleatoriamente.</li>
+      </ul>
+      <p>Requisitos:</p>
+      <ol>
+        <li>Las imágenes deben crearse dinámicamente mediante JavaScript.</li>
+        <li>La rotación debe realizarse utilizando la colección <code>document.images</code> y modificando sus
+          propiedades <code>src</code>, sin volver a crear los elementos.</li>
+        <li>La mezcla debe cambiar el orden de las imágenes sin duplicar ni eliminar elementos.</li>
+        <li>Añade a cada imagen un texto alternativo descriptivo.</li>
+      </ol>
+      <div class="workspace">
+        <button id="rotar7">Rotar a la izquierda</button>
+        <button id="mezclar7" class="secondary">Mezclar</button>
+        <div id="salida7" class="output"></div>
+      </div>
+
+    </section>
+
+
+
+    <script>
+      /////////////////////// Ejercicio 7
+
+      document.getElementById("rotar7").addEventListener("click", rotarNumeros7);
+
+      const CARPETA7 = "./numeros/";
+        const EXTENSION7 = ".jpg";
+
+        // Entre 4 y 10 imágenes al azar de la carpeta numbers (del 0 al 9)
+        let cantidad7 = Math.floor(Math.random() * 7) + 4;
+        let html7 = "";
+        for (let i = 0; i < cantidad7; i++) {
+            let numero = Math.floor(Math.random() * 10);
+            html7 += `<img class="img7" src="${CARPETA7}${numero}${EXTENSION7}" width="150px" height="150px"> `;
+        }
+        document.getElementById("salida7").innerHTML = html7;
+
+        function imagenes7() {
+            let lista = [];
+            for (let i = 0; i < document.images.length; i++) {
+                if (document.images[i].className == "img7") {
+                    lista.push(document.images[i]);
+                }
+            }
+            return lista;
+        }
+
+      function rotarNumeros7(event) {
+        event.preventDefault();
+        let img = imagenes7();
+            let primera = img[0].src;
+            for (let i = 0; i < img.length - 1; i++) {
+                img[i].src = img[i + 1].src;
+            }
+            img[img.length - 1].src = primera;
+      };
+
+
+      document.getElementById("mezclar7").addEventListener("click", mezclarNumeros7);
+
+      function mezclarNumeros7(event) {
+        event.preventDefault();
+        document.getElementById("salida7").innerHTML = "mezclarNumeros7";
+
+        let cantidad7 = Math.floor(Math.random() * 7) + 4;
+        let html7 = "";
+        for (let i = 0; i < cantidad7; i++) {
+            let numero = Math.floor(Math.random() * 10);
+            html7 += `<img class="img7" src="${CARPETA7}${numero}${EXTENSION7}" width="150px" heigth="150px"> `;
+        }
+        document.getElementById("salida7").innerHTML = html7;
+      };
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 8. Juego de las siete y media (1,6 puntos)</h2>
+      <p>Programa el juego de las siete y media con dos botones: «Pedir carta» y «Plantarse». El objetivo es conseguir
+        una puntuación lo más cercana posible a 7,5 sin pasarse.</p>
+      <ul>
+        <li>Cada carta generada será un número aleatorio del 1 al 10. Los valores del 1 al 7 puntúan por su valor y los
+          valores 8, 9 y 10 puntúan 0,5.</li>
+        <li>Al pedir carta, muestra la carta obtenida, actualiza la puntuación y añade la carta al historial de la
+          partida.</li>
+        <li>Si la puntuación supera 7,5, el jugador pierde automáticamente y los botones quedan deshabilitados.</li>
+        <li>Al pulsar «Plantarse», la banca juega automáticamente: genera cartas con las mismas reglas hasta alcanzar al
+          menos 5 puntos o superar 7,5.</li>
+        <li>Gana el jugador si no se ha pasado y la banca se pasa o termina con una puntuación inferior. En caso
+          contrario, gana la banca; si ambos tienen la misma puntuación, hay empate.</li>
+        <li>Al finalizar, muestra las cartas del jugador, las de la banca, ambas puntuaciones y el resultado. Incluye un
+          botón «Nueva partida» para reiniciar todo.</li>
+      </ul>
+      <div class="workspace">
+        <div id="estado8" class="output">Pulsa «Nueva partida» para comenzar.</div>
+        <p><strong>Tus cartas:</strong></p>
+        <div id="jugador8" class="cards"></div>
+        <p><strong>Cartas de la banca:</strong></p>
+        <div id="banca8" class="cards"></div>
+        <button id="pedir8">Pedir carta</button>
+        <button id="plantar8">Plantarse</button>
+        <button id="nueva8" class="secondary">Nueva partida</button>
+      </div>
+
+    </section>
+
+
+
+    <script>
+      /////////////////////// Ejercicio 8
+
+      document.getElementById("nueva8").addEventListener("click", nuevaPartida8);
+
+      function nuevaPartida8(event) {
+        event.preventDefault();
+        document.getElementById("salida8").innerHTML = "nuevaPartida8";
+      };
+
+
+      document.getElementById("pedir8").addEventListener("click", pedirCarta8);
+      function pedirCarta8(event) {
+        event.preventDefault();
+        document.getElementById("salida8").innerHTML = "pedirCarta8";
+      };
+
+
+      document.getElementById("plantar8").addEventListener("click", plantarJugada8);
+      function plantarJugada8(event) {
+        event.preventDefault();
+        document.getElementById("salida8").innerHTML = "plantarJugada8";
+      };
+
+
+
+
+
+
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+    </script>
+
+
+
+  </main>
+
+
+
+</body>
+
+</html>
