@@ -6,11 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Examen DWEC Tema 3</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        h2 { margin-top: 40px; border-top: 1px solid #999; padding-top: 15px; }
-        form { margin-bottom: 10px; }
-        input, button { margin: 2px; }
-        img { height: 70px; margin: 2px; }
+        img { height: 70px; }
     </style>
 </head>
 
@@ -19,349 +15,221 @@
     <h1>González Mateo Cristian</h1>
 
 
-    <!-- ===================================================================== -->
     <h2>Ejercicio 1</h2>
-    <!-- Fechas: días transcurridos desde el 01/02/1970 hasta la fecha del formulario -->
 
-    <form onsubmit="return false">
-        <label for="anio1">Año</label>
-        <input type="number" id="anio1" placeholder="2026">
-        <label for="mes1">Mes</label>
-        <input type="number" id="mes1" min="1" max="12" placeholder="12">
-        <label for="dia1">Día</label>
-        <input type="number" id="dia1" min="1" max="31" placeholder="9">
-        <button type="button" id="Boton1">Calcular</button>
-    </form>
+    <label for="anio1">Año</label>
+    <input type="number" id="anio1">
+    <label for="mes1">Mes</label>
+    <input type="number" id="mes1">
+    <label for="dia1">Día</label>
+    <input type="number" id="dia1">
+    <button id="Boton1">Calcular</button>
     <div id="Ej1"></div>
 
     <script>
         document.getElementById("Boton1").addEventListener("click", ejercicio1);
 
         function ejercicio1() {
-            let anioTxt = document.getElementById("anio1").value;
-            let mesTxt = document.getElementById("mes1").value;
-            let diaTxt = document.getElementById("dia1").value;
-            let salida = document.getElementById("Ej1");
+            let anio = document.getElementById("anio1").value;
+            let mes = document.getElementById("mes1").value;
+            let dia = document.getElementById("dia1").value;
 
-            // Los tres campos tienen que estar rellenos
-            if (anioTxt.trim() === "" || mesTxt.trim() === "" || diaTxt.trim() === "") {
-                salida.innerHTML = "<p>Rellena el año, el mes y el día.</p>";
-                return;
-            }
+            if (anio != null && anio.trim().length > 0 &&
+                mes != null && mes.trim().length > 0 && mes >= 1 && mes <= 12 &&
+                dia != null && dia.trim().length > 0 && dia >= 1 && dia <= 31) {
 
-            // El value siempre es texto: lo pasamos a número
-            let anio = Number(anioTxt);
-            let mes = Number(mesTxt);
-            let dia = Number(diaTxt);
-            if (!Number.isInteger(anio) || !Number.isInteger(mes) || !Number.isInteger(dia)) {
-                salida.innerHTML = "<p>El año, el mes y el día deben ser números enteros.</p>";
-                return;
-            }
+                // Los meses empiezan en 0, por eso mes - 1
+                let fecha = new Date(anio, mes - 1, dia);
+                let base = new Date(1970, 1, 1);   // 01/02/1970
 
-            // Creamos la fecha (en JavaScript los meses empiezan en 0: enero = 0)
-            let fecha = new Date(anio, mes - 1, dia);
+                // Diferencia en milisegundos entre 1000*60*60*24 = ms de un día
+                let dias = (fecha - base) / (1000 * 60 * 60 * 24);
 
-            // Si el día no existe (31/02) JavaScript lo "desborda" al mes siguiente: lo detectamos
-            if (fecha.getFullYear() !== anio || fecha.getMonth() !== mes - 1 || fecha.getDate() !== dia) {
-                salida.innerHTML = "<p>Esa fecha no existe.</p>";
-                return;
-            }
-
-            // 01/02/1970 = 1 de febrero de 1970 (mes 1 = febrero)
-            let base = new Date(1970, 1, 1);
-
-            // Restamos las fechas (milisegundos) y dividimos entre los ms que tiene un día.
-            // Math.round porque con el cambio de hora verano/invierno un día puede durar 23 o 25 horas.
-            let dias = Math.round((fecha - base) / (1000 * 60 * 60 * 24));
-
-            let formato = { day: "2-digit", month: "2-digit", year: "numeric" };
-            let fechaTxt = fecha.toLocaleDateString("es-ES", formato);
-            let baseTxt = base.toLocaleDateString("es-ES", formato);
-            let cantidad = Math.abs(dias).toLocaleString("es-ES");
-            let palabra = Math.abs(dias) === 1 ? "día" : "días";
-
-            if (dias > 0) {
-                salida.innerHTML = `<p>Entre el ${baseTxt} y el ${fechaTxt} han pasado <strong>${cantidad}</strong> ${palabra}.</p>`;
-            } else if (dias === 0) {
-                salida.innerHTML = `<p>El ${fechaTxt} es el propio día de partida: han pasado <strong>0</strong> días.</p>`;
+                document.getElementById("Ej1").innerHTML = `Desde el 01/02/1970 hasta el ${fecha.toLocaleDateString("es-ES")} han pasado ${dias} días.`;
             } else {
-                salida.innerHTML = `<p>El ${fechaTxt} es anterior al ${baseTxt}: faltaban <strong>${cantidad}</strong> ${palabra}.</p>`;
+                document.getElementById("Ej1").innerHTML = "Rellena el año, el mes (1-12) y el día (1-31).";
             }
         }
     </script>
 
 
-    <!-- ===================================================================== -->
     <h2>Ejercicio 2</h2>
-    <!-- Horas: cronómetro con un único botón (empieza / para) -->
 
-    <form onsubmit="return false">
-        <button type="button" id="Boton2">Iniciar</button>
-    </form>
-    <div id="Ej2"><p>0.0 s</p></div>
+    <button id="Boton2">Iniciar/Parar</button>
+    <div id="Ej2">0.0 s</div>
 
     <script>
         document.getElementById("Boton2").addEventListener("click", ejercicio2);
 
-        let inicio2 = 0;         // instante (en ms) en el que se pulsó "Iniciar"
-        let intervalo2 = null;   // id del setInterval; null = cronómetro parado
+        let inicio2 = 0;
+        let intervalo2 = null;   // null = parado
 
         function ejercicio2() {
-            let boton = document.getElementById("Boton2");
-            let salida = document.getElementById("Ej2");
-
-            if (intervalo2 === null) {
-                // Primera pulsación: arrancamos
+            if (intervalo2 == null) {
+                // Empezar: se actualiza cada 100 ms para ver las décimas
                 inicio2 = Date.now();
-                salida.innerHTML = "<p>0.0 s</p>";
-
-                // Cada 100 ms (una décima) recalculamos el tiempo desde el inicio.
-                // Se calcula con Date.now() y no sumando 100 para no acumular retrasos.
                 intervalo2 = setInterval(function () {
                     let ms = Date.now() - inicio2;
-                    let decimas = Math.floor(ms / 100);
-                    salida.innerHTML = `<p>${Math.floor(decimas / 10)}.${decimas % 10} s</p>`;
+                    document.getElementById("Ej2").innerHTML = (Math.floor(ms / 100) / 10).toFixed(1) + " s";
                 }, 100);
-
-                boton.innerHTML = "Parar";
+                document.getElementById("Boton2").innerHTML = "Parar";
             } else {
-                // Segunda pulsación: paramos y mostramos el tiempo exacto
+                // Parar
                 clearInterval(intervalo2);
                 intervalo2 = null;
-
                 let ms = Date.now() - inicio2;
-                let segundos = Math.floor(ms / 1000);
-                let milisegundos = ms % 1000;
-
-                salida.innerHTML = `<p>Tiempo transcurrido: <strong>${segundos} segundos y ${milisegundos} milisegundos</strong> (${ms} ms en total).</p>`;
-                boton.innerHTML = "Iniciar";
+                document.getElementById("Ej2").innerHTML = `Han pasado ${Math.floor(ms / 1000)} segundos y ${ms % 1000} milisegundos.`;
+                document.getElementById("Boton2").innerHTML = "Iniciar";
             }
         }
     </script>
 
 
-    <!-- ===================================================================== -->
     <h2>Ejercicio 3</h2>
-    <!-- Number, Location y Navigator: distancia entre el lugar del formulario y navigator.geolocation -->
 
-    <form onsubmit="return false">
-        <label for="lat3">Latitud</label>
-        <input type="number" id="lat3" step="any" placeholder="41.3851">
-        <label for="lon3">Longitud</label>
-        <input type="number" id="lon3" step="any" placeholder="2.1734">
-        <button type="button" id="Boton3">Calcular distancia</button>
-    </form>
+    <label for="lat3">Latitud</label>
+    <input type="number" id="lat3" step="any">
+    <label for="lon3">Longitud</label>
+    <input type="number" id="lon3" step="any">
+    <button id="Boton3">Calcular distancia</button>
     <div id="Ej3"></div>
 
     <script>
         document.getElementById("Boton3").addEventListener("click", ejercicio3);
 
         function ejercicio3() {
-            let salida = document.getElementById("Ej3");
-            let latTxt = document.getElementById("lat3").value;
-            let lonTxt = document.getElementById("lon3").value;
+            let lat = document.getElementById("lat3").value;
+            let lon = document.getElementById("lon3").value;
 
-            if (latTxt.trim() === "" || lonTxt.trim() === "") {
-                salida.innerHTML = "<p>Escribe la latitud y la longitud.</p>";
-                return;
+            if (lat != null && lat.trim().length > 0 && lat >= -90 && lat <= 90 &&
+                lon != null && lon.trim().length > 0 && lon >= -180 && lon <= 180) {
+
+                navigator.geolocation.getCurrentPosition(function (posicion) {
+                    let latNav = posicion.coords.latitude;
+                    let lonNav = posicion.coords.longitude;
+
+                    let grados = Math.sqrt(Math.pow(lat - latNav, 2) + Math.pow(lon - lonNav, 2));
+
+                    // 1 grado ≈ 111 km
+                    let km = grados * 111;
+
+                    document.getElementById("Ej3").innerHTML = `Tu posición: ${latNav}, ${lonNav}<br>Distancia: ${km} km`;
+                });
+            } else {
+                document.getElementById("Ej3").innerHTML = "Escribe la latitud (-90 a 90) y la longitud (-180 a 180).";
             }
-            let lat = Number(latTxt);
-            let lon = Number(lonTxt);
-            if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-                salida.innerHTML = "<p>La latitud va de -90 a 90 y la longitud de -180 a 180.</p>";
-                return;
-            }
-
-            if (!navigator.geolocation) {
-                salida.innerHTML = "<p>Este navegador no permite obtener la ubicación.</p>";
-                return;
-            }
-            salida.innerHTML = "<p>Obteniendo tu ubicación...</p>";
-
-            // getCurrentPosition es asíncrona: el cálculo va dentro de la función que recibe la posición
-            navigator.geolocation.getCurrentPosition(function (posicion) {
-                let latNavegador = posicion.coords.latitude;
-                let lonNavegador = posicion.coords.longitude;
-
-                // Pitágoras con las diferencias de latitud y de longitud: raíz(Lat² + Long²)
-                let difLat = lat - latNavegador;
-                let difLon = lon - lonNavegador;
-                let grados = Math.sqrt(Math.pow(difLat, 2) + Math.pow(difLon, 2));
-
-                // Un grado terrestre ≈ 111 km
-                let km = grados * 111;
-
-                salida.innerHTML = `
-                    <p>Tu ubicación (navigator): ${latNavegador.toFixed(4)}, ${lonNavegador.toFixed(4)}</p>
-                    <p>Lugar del formulario: ${lat}, ${lon}</p>
-                    <p>Diferencia: ${grados.toFixed(4)} grados</p>
-                    <p>Distancia aproximada: <strong>${km.toLocaleString("es-ES", { maximumFractionDigits: 2 })} km</strong></p>`;
-            }, function (error) {
-                salida.innerHTML = `<p>No se ha podido obtener tu ubicación: ${error.message}</p>`;
-            });
         }
     </script>
 
 
-    <!-- ===================================================================== -->
     <h2>Ejercicio 4</h2>
-    <!-- Fechas con la librería Datejs (hay que dejar la carpeta libreria.minima.datejs junto a este HTML) -->
 
-    <form onsubmit="return false">
-        <button type="button" id="Boton4">Calcular fechas</button>
-    </form>
+    <button id="Boton4">Calcular fechas</button>
     <div id="Ej4"></div>
 
-    <script src="libreria.minima.datejs/date-es-ES.js"></script>
+    <script src="./libreria.minima.datejs/date-es-ES.js"></script>
     <script>
         document.getElementById("Boton4").addEventListener("click", ejercicio4);
 
         function ejercicio4() {
-            // 1. Ayer
             let ayer = Date.today().addDays(-1);
-
-            // 2. El segundo martes del mes pasado
             let segundoMartes = Date.today().addMonths(-1).second().tuesday();
-
-            // 3. El primer domingo de octubre (del año actual)
             let primerDomingoOctubre = Date.october().first().sunday();
-
-            // 4. El primer lunes del año pasado
             let primerLunesAnioPasado = Date.january().addYears(-1).first().monday();
-
-            // 5. La fecha dentro de dos años
             let dentroDeDosAnios = Date.today().addYears(2);
-
-            // 6. Mañana a las 18:30 (6:30 p. m.)
             let mananaTarde = Date.today().addDays(1).at("6:30pm");
-
-            let soloFecha = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
-            let fechaHora = { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" };
 
             document.getElementById("Ej4").innerHTML = `
                 <ol>
-                    <li>Ayer: ${ayer.toLocaleDateString("es-ES", soloFecha)}</li>
-                    <li>El segundo martes del mes pasado: ${segundoMartes.toLocaleDateString("es-ES", soloFecha)}</li>
-                    <li>El primer domingo de octubre: ${primerDomingoOctubre.toLocaleDateString("es-ES", soloFecha)}</li>
-                    <li>El primer lunes del año pasado: ${primerLunesAnioPasado.toLocaleDateString("es-ES", soloFecha)}</li>
-                    <li>La fecha dentro de dos años: ${dentroDeDosAnios.toLocaleDateString("es-ES", soloFecha)}</li>
-                    <li>Mañana a las 18:30: ${mananaTarde.toLocaleString("es-ES", fechaHora)}</li>
+                    <li>Ayer: ${ayer.toLocaleDateString("es-ES")}</li>
+                    <li>El segundo martes del mes pasado: ${segundoMartes.toLocaleDateString("es-ES")}</li>
+                    <li>El primer domingo de octubre: ${primerDomingoOctubre.toLocaleDateString("es-ES")}</li>
+                    <li>El primer lunes del año pasado: ${primerLunesAnioPasado.toLocaleDateString("es-ES")}</li>
+                    <li>La fecha dentro de dos años: ${dentroDeDosAnios.toLocaleDateString("es-ES")}</li>
+                    <li>Mañana a las 18:30: ${mananaTarde.toLocaleString("es-ES")}</li>
                 </ol>`;
         }
     </script>
 
 
-    <!-- ===================================================================== -->
     <h2>Ejercicio 5</h2>
-    <!-- Strings: "3,1,4" -> array -> una imagen por cada número -->
 
-    <form onsubmit="return false">
-        <label for="texto5">Números separados por comas</label>
-        <input type="text" id="texto5" placeholder="3,1,4,1,5">
-        <button type="button" id="Boton5">Pintar</button>
-    </form>
+    <label for="texto5">Números separados por comas</label>
+    <input type="text" id="texto5">
+    <button id="Boton5">Pintar</button>
     <div id="Ej5"></div>
 
     <script>
         document.getElementById("Boton5").addEventListener("click", ejercicio5);
 
         function ejercicio5() {
-            // Si tus imágenes se llaman distinto, cambia estas dos líneas
-            const CARPETA5 = "numbers/";
+            const CARPETA5 = "./numbers/";
             const EXTENSION5 = ".png";
 
-            let salida = document.getElementById("Ej5");
             let texto = document.getElementById("texto5").value;
-
-            if (texto.trim() === "") {
-                salida.innerHTML = "<p>Escribe unos números separados por comas.</p>";
-                return;
-            }
-
-            // split(",") convierte el texto en un array: "3,1,4" -> ["3", "1", "4"]
-            let lista = texto.split(",");
-
-            // Comprobamos que cada elemento es un número entero sin signo
-            for (let i = 0; i < lista.length; i++) {
-                if (!/^[0-9]+$/.test(lista[i].trim())) {
-                    salida.innerHTML = `<p>El elemento ${i + 1} ("${lista[i].trim()}") no es un número entero positivo.</p>`;
-                    return;
-                }
-            }
-
-            // Recorremos el array y pintamos una imagen por cada cifra
-            // (un número de varias cifras, como 12, se pinta con las imágenes del 1 y del 2)
             let html = "";
-            for (let i = 0; i < lista.length; i++) {
-                let numero = lista[i].trim();
-                html += '<span style="margin-right: 25px">';
-                for (let j = 0; j < numero.length; j++) {
-                    html += `<img src="${CARPETA5}${numero.charAt(j)}${EXTENSION5}" alt="${numero.charAt(j)}">`;
+            let correcto = true;
+
+            if (texto != null && texto.trim().length > 0) {
+                let numeros = texto.split(",");
+
+                for (let i = 0; i < numeros.length; i++) {
+                    let numero = numeros[i].trim();
+                    if (numero.length > 0 && !isNaN(numero) && Number.isInteger(Number(numero)) && Number(numero) >= 0) {
+                        html += `<img src="${CARPETA5}${numero}${EXTENSION5}"> `;
+                    } else {
+                        correcto = false;
+                    }
                 }
-                html += "</span>";
+            } else {
+                correcto = false;
             }
-            salida.innerHTML = html;
+
+            if (correcto) {
+                document.getElementById("Ej5").innerHTML = html;
+            } else {
+                document.getElementById("Ej5").innerHTML = "Escribe números enteros positivos separados por comas.";
+            }
         }
     </script>
 
 
-    <!-- ===================================================================== -->
     <h2>Ejercicio 6</h2>
-    <!-- Number y String: de RGB (color picker) a HSL -->
 
-    <form onsubmit="return false">
-        <label for="color6">Elige un color</label>
-        <input type="color" id="color6" value="#3366cc">
-        <button type="button" id="Boton6">Convertir a HSL</button>
-    </form>
+    <label for="color6">Color</label>
+    <input type="color" id="color6" value="#3366cc">
+    <button id="Boton6">Convertir a HSL</button>
     <div id="Ej6"></div>
 
     <script>
         document.getElementById("Boton6").addEventListener("click", ejercicio6);
 
         function ejercicio6() {
-            let salida = document.getElementById("Ej6");
-
-            // El color picker devuelve un texto "#rrggbb"
+            // Llega como "#rrggbb": cortamos con substring y pasamos de hexadecimal a número
             let color = document.getElementById("color6").value;
-            if (!/^#[0-9a-fA-F]{6}$/.test(color)) {
-                salida.innerHTML = "<p>El color no tiene el formato #rrggbb.</p>";
-                return;
-            }
-
-            // Cortamos con substring y pasamos de hexadecimal a número con parseInt(..., 16)
-            let rojo = parseInt(color.substring(1, 3), 16);
-            let verde = parseInt(color.substring(3, 5), 16);
-            let azul = parseInt(color.substring(5, 7), 16);
-
-            // La fórmula trabaja con R, G y B entre 0 y 1
-            let R = rojo / 255;
-            let G = verde / 255;
-            let B = azul / 255;
+            let R = parseInt(color.substring(1, 3), 16) / 255;
+            let G = parseInt(color.substring(3, 5), 16) / 255;
+            let B = parseInt(color.substring(5, 7), 16) / 255;
 
             let MAX = Math.max(R, G, B);
             let MIN = Math.min(R, G, B);
 
-            // L = (MAX + MIN) / 2
             let L = (MAX + MIN) / 2;
 
             let H;
             let S;
-            if (MAX === MIN) {
-                // Es un gris: no hay tono ni saturación
+            if (MAX == MIN) {
                 H = 0;
                 S = 0;
             } else {
-                // H según cuál sea el componente mayor
-                if (MAX === R) {
-                    H = (60 * ((G - B) / (MAX - MIN)) + 360) % 360;
-                } else if (MAX === G) {
-                    H = 60 * ((B - R) / (MAX - MIN)) + 120;
+                if (MAX == R) {
+                    H = (60 * (G - B) / (MAX - MIN) + 360) % 360;
+                } else if (MAX == G) {
+                    H = 60 * (B - R) / (MAX - MIN) + 120;
                 } else {
-                    H = 60 * ((R - G) / (MAX - MIN)) + 240;
+                    H = 60 * (R - G) / (MAX - MIN) + 240;
                 }
 
-                // S según L sea menor o igual / mayor que 1/2
                 if (L <= 0.5) {
                     S = (MAX - MIN) / (MAX + MIN);
                 } else {
@@ -369,215 +237,127 @@
                 }
             }
 
-            salida.innerHTML = `
-                <div style="width: 120px; height: 40px; background-color: ${color}; border: 1px solid #000"></div>
-                <p>RGB: (${rojo}, ${verde}, ${azul})</p>
-                <p>H = ${H.toFixed(1)}°</p>
-                <p>S = ${(S * 100).toFixed(1)} %</p>
-                <p>L = ${(L * 100).toFixed(1)} %</p>
-                <p><strong>hsl(${H.toFixed(1)}, ${(S * 100).toFixed(1)}%, ${(L * 100).toFixed(1)}%)</strong></p>`;
+            document.getElementById("Ej6").innerHTML = `${color}: H = ${H}º, S = ${S * 100} %, L = ${L * 100} %`;
         }
     </script>
 
 
-    <!-- ===================================================================== -->
     <h2>Ejercicio 7</h2>
-    <!-- Document: entre 4 y 10 imágenes aleatorias y botones para rotarlas -->
 
-    <form onsubmit="return false">
-        <button type="button" id="Boton7a">Generar imágenes</button>
-        <button type="button" id="Boton7b">Rotar a la derecha</button>
-        <button type="button" id="Boton7c">Rotar a la izquierda</button>
-    </form>
+    <button id="Boton7a">Rotar a la derecha</button>
+    <button id="Boton7b">Rotar a la izquierda</button>
     <div id="Ej7"></div>
 
     <script>
-        document.getElementById("Boton7a").addEventListener("click", ejercicio7);
-        document.getElementById("Boton7b").addEventListener("click", rotarDerecha7);
-        document.getElementById("Boton7c").addEventListener("click", rotarIzquierda7);
+        document.getElementById("Boton7a").addEventListener("click", rotarDerecha7);
+        document.getElementById("Boton7b").addEventListener("click", rotarIzquierda7);
 
-        // Si tus imágenes se llaman distinto, cambia estas líneas
-        const CARPETA7 = "numbers/";
+        const CARPETA7 = "./numbers/";
         const EXTENSION7 = ".png";
-        const PRIMERA7 = 0;   // primera imagen de la carpeta
-        const ULTIMA7 = 9;    // última imagen de la carpeta
 
-        // Genera entre 4 y 10 imágenes al azar de la carpeta numbers
-        function ejercicio7() {
-            let cantidad = Math.floor(Math.random() * (10 - 4 + 1)) + 4;   // entre 4 y 10, ambos incluidos
-
-            let html = `<p>Se han generado ${cantidad} imágenes.</p>`;
-            for (let i = 0; i < cantidad; i++) {
-                let numero = Math.floor(Math.random() * (ULTIMA7 - PRIMERA7 + 1)) + PRIMERA7;
-                html += `<img class="img7" src="${CARPETA7}${numero}${EXTENSION7}" alt="${numero}">`;
-            }
-            document.getElementById("Ej7").innerHTML = html;
+        // Entre 4 y 10 imágenes al azar de la carpeta numbers (del 0 al 9)
+        let cantidad7 = Math.floor(Math.random() * 7) + 4;
+        let html7 = "";
+        for (let i = 0; i < cantidad7; i++) {
+            let numero = Math.floor(Math.random() * 10);
+            html7 += `<img class="img7" src="${CARPETA7}${numero}${EXTENSION7}"> `;
         }
+        document.getElementById("Ej7").innerHTML = html7;
 
-        // document.images contiene TODAS las imágenes de la página (también las de otros
-        // ejercicios), así que nos quedamos solo con las de este ejercicio (class="img7")
+        // document.images tiene todas las imágenes de la página: nos quedamos con las de este ejercicio
         function imagenes7() {
             let lista = [];
             for (let i = 0; i < document.images.length; i++) {
-                if (document.images[i].className === "img7") {
+                if (document.images[i].className == "img7") {
                     lista.push(document.images[i]);
                 }
             }
             return lista;
         }
 
-        // imagen2 = imagen1; imagen3 = imagen2; ... y la primera recibe la última
         function rotarDerecha7() {
-            let imgs = imagenes7();
-            if (imgs.length === 0) {
-                document.getElementById("Ej7").innerHTML = "<p>Primero pulsa «Generar imágenes».</p>";
-                return;
+            let img = imagenes7();
+            let ultima = img[img.length - 1].src;
+            for (let i = img.length - 1; i > 0; i--) {
+                img[i].src = img[i - 1].src;   // imagen2 = imagen1, imagen3 = imagen2...
             }
-            let ultimaSrc = imgs[imgs.length - 1].src;
-            let ultimaAlt = imgs[imgs.length - 1].alt;
-            for (let i = imgs.length - 1; i > 0; i--) {
-                imgs[i].src = imgs[i - 1].src;
-                imgs[i].alt = imgs[i - 1].alt;
-            }
-            imgs[0].src = ultimaSrc;
-            imgs[0].alt = ultimaAlt;
+            img[0].src = ultima;
         }
 
-        // imagen1 = imagen2; imagen2 = imagen3; ... y la última recibe la primera
         function rotarIzquierda7() {
-            let imgs = imagenes7();
-            if (imgs.length === 0) {
-                document.getElementById("Ej7").innerHTML = "<p>Primero pulsa «Generar imágenes».</p>";
-                return;
+            let img = imagenes7();
+            let primera = img[0].src;
+            for (let i = 0; i < img.length - 1; i++) {
+                img[i].src = img[i + 1].src;   // imagen1 = imagen2, imagen2 = imagen3...
             }
-            let primeraSrc = imgs[0].src;
-            let primeraAlt = imgs[0].alt;
-            for (let i = 0; i < imgs.length - 1; i++) {
-                imgs[i].src = imgs[i + 1].src;
-                imgs[i].alt = imgs[i + 1].alt;
-            }
-            imgs[imgs.length - 1].src = primeraSrc;
-            imgs[imgs.length - 1].alt = primeraAlt;
+            img[img.length - 1].src = primera;
         }
     </script>
 
 
-    <!-- ===================================================================== -->
     <h2>Ejercicio 8</h2>
-    <!-- Number y Random: la 7 y media -->
 
-    <form onsubmit="return false">
-        <button type="button" id="Boton8a">Pedir carta</button>
-        <button type="button" id="Boton8b">Parar</button>
-        <button type="button" id="Boton8c" style="display: none">Reiniciar</button>
-    </form>
+    <button id="Boton8a">Pedir carta</button>
+    <button id="Boton8b">Parar</button>
+    <button id="Boton8c">Reiniciar</button>
     <div id="Ej8"></div>
 
     <script>
-        document.getElementById("Boton8a").addEventListener("click", ejercicio8);
+        document.getElementById("Boton8a").addEventListener("click", pedirCarta8);
         document.getElementById("Boton8b").addEventListener("click", parar8);
         document.getElementById("Boton8c").addEventListener("click", reiniciar8);
 
-        // Si tus imágenes se llaman distinto, cambia estas dos líneas
-        const CARPETA8 = "cartas/";
-        const EXTENSION8 = ".png";
+        // Imagen de cada carta: la carta 1 es la posición 0, la carta 12 la posición 11
+        let cartas8 = ["./cartas/1.png", "./cartas/2.png", "./cartas/3.png", "./cartas/4.png", "./cartas/5.png", "./cartas/6.png",
+            "./cartas/7.png", "./cartas/8.png", "./cartas/9.png", "./cartas/10.png", "./cartas/11.png", "./cartas/12.png"];
 
-        // Array con la imagen de cada carta: la carta 1 está en la posición 0, la 10 en la 9...
-        let imagenesCartas8 = [];
-        for (let n = 1; n <= 10; n++) {
-            imagenesCartas8.push(CARPETA8 + n + EXTENSION8);
-        }
+        let puntos8 = 0;
+        let sacadas8 = "";        // HTML con las cartas que lleva el jugador
+        let terminada8 = false;   // true cuando ya se ha pulsado "Parar"
 
-        let cartasJugador8 = [];   // cartas que ha sacado el jugador
-        let puntos8 = 0;           // puntos del jugador
-        let terminado8 = false;    // true cuando ya se ha pulsado "Parar"
+        function pedirCarta8() {
+            if (!terminada8) {
+                let carta = Math.floor(Math.random() * 12) + 1;   // entre 1 y 12
 
-        document.getElementById("Ej8").innerHTML = "<p>Pulsa «Pedir carta» para empezar.</p>";
-
-        // Valor de una carta: 1 a 9 valen lo que ponen; las figuras (10, 11 y 12) valen medio punto
-        function valorCarta8(carta) {
-            if (carta >= 10) {
-                return 0.5;
-            }
-            return carta;
-        }
-
-        // Dibuja las cartas del jugador, sus puntos y un mensaje al final
-        function mostrar8(mensaje) {
-            let html = "";
-            if (cartasJugador8.length === 0) {
-                html += "<p>Todavía no has sacado ninguna carta.</p>";
-            } else {
-                html += "<p>Tus cartas:</p><p>";
-                for (let i = 0; i < cartasJugador8.length; i++) {
-                    html += `<img src="${imagenesCartas8[cartasJugador8[i] - 1]}" alt="${cartasJugador8[i]}">`;
+                // 1 a 9 valen su número; las figuras (10, 11 y 12) valen medio punto
+                if (carta >= 10) {
+                    puntos8 = puntos8 + 0.5;
+                } else {
+                    puntos8 = puntos8 + carta;
                 }
-                html += "</p>";
+
+                sacadas8 += `<img src="${cartas8[carta - 1]}"> `;
+                document.getElementById("Ej8").innerHTML = `<p>Has sacado el ${carta}</p><p>${sacadas8}</p><p>Puntos: ${puntos8}</p>`;
             }
-            html += `<p>Puntos: <strong>${puntos8.toLocaleString("es-ES")}</strong></p>`;
-            html += mensaje;
-            document.getElementById("Ej8").innerHTML = html;
         }
 
-        // Botón "Pedir carta"
-        function ejercicio8() {
-            if (terminado8 || puntos8 > 7.5) {
-                return;
-            }
-
-            let carta = Math.floor(Math.random() * 10) + 1;   // número aleatorio entre 1 y 10
-            cartasJugador8.push(carta);
-            puntos8 = puntos8 + valorCarta8(carta);
-
-            let mensaje = `<p>Has sacado el ${carta}${carta >= 10 ? " (figura: vale 0,5)" : ""}.</p>`;
-            if (puntos8 > 7.5) {
-                mensaje += '<p style="color: red">Te has pasado de 7,5. Pulsa «Parar» para ver el resultado.</p>';
-                document.getElementById("Boton8a").disabled = true;
-            }
-            mostrar8(mensaje);
-        }
-
-        // Botón "Parar": el sistema saca un número entre 3 y 10 y se decide quién gana
         function parar8() {
-            if (terminado8) {
-                return;
+            if (!terminada8) {
+                terminada8 = true;
+                let sistema = Math.floor(Math.random() * 8) + 3;   // entre 3 y 10
+
+                let resultado;
+                if (puntos8 > 7.5) {
+                    resultado = "Has perdido";
+                } else if (puntos8 > sistema || sistema > 7.5) {
+                    resultado = "Has ganado";
+                } else {
+                    resultado = "Has perdido";
+                }
+
+                document.getElementById("Ej8").innerHTML = `
+                    <p>${sacadas8}</p>
+                    <p>Puntos: ${puntos8}</p>
+                    <p>El sistema ha sacado el ${sistema}: <img src="${cartas8[sistema - 1]}"></p>
+                    <p><strong>${resultado}</strong></p>`;
             }
-            terminado8 = true;
-
-            let sistema = Math.floor(Math.random() * (10 - 3 + 1)) + 3;   // entre 3 y 10
-
-            let gana;
-            if (puntos8 > 7.5) {
-                gana = false;                                  // te has pasado
-            } else if (puntos8 > sistema || sistema > 7.5) {
-                gana = true;                                   // tienes más que el sistema, o él se ha pasado
-            } else {
-                gana = false;                                  // en cualquier otro caso (también el empate)
-            }
-
-            let mensaje = `<p>El sistema ha sacado el <strong>${sistema}</strong>: <img src="${imagenesCartas8[sistema - 1]}" alt="${sistema}"></p>`;
-            if (gana) {
-                mensaje += '<p style="color: green"><strong>¡Has ganado!</strong></p>';
-            } else {
-                mensaje += '<p style="color: red"><strong>Has perdido.</strong></p>';
-            }
-            mostrar8(mensaje);
-
-            document.getElementById("Boton8a").disabled = true;
-            document.getElementById("Boton8b").disabled = true;
-            document.getElementById("Boton8c").style.display = "inline";
         }
 
-        // Botón "Reiniciar": todo vuelve al principio
         function reiniciar8() {
-            cartasJugador8 = [];
             puntos8 = 0;
-            terminado8 = false;
-
-            document.getElementById("Boton8a").disabled = false;
-            document.getElementById("Boton8b").disabled = false;
-            document.getElementById("Boton8c").style.display = "none";
-            document.getElementById("Ej8").innerHTML = "<p>Pulsa «Pedir carta» para empezar.</p>";
+            sacadas8 = "";
+            terminada8 = false;
+            document.getElementById("Ej8").innerHTML = "";
         }
     </script>
 
