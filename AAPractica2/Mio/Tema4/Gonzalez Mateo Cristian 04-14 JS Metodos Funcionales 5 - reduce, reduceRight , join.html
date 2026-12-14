@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Nombre: Cristian González Mateo</h2>
+    <h2>Práctica: 04-14 JS Metodos Funcionales 5 - reduce, reduceRight , join</h2>
+
+    <h2>Ejercicio 1: Sumar el total de ventas de un día</h2>
+    <div id="Ej1"></div>
+    
+    <script>
+
+        let montoVentas = [100,200,300,400];
+        let total = montoVentas.reduce((acum, monto) => acum + monto,0);
+
+        document.getElementById("Ej1").innerHTML = `
+        <p>Total de ventas: ${total}
+        `;
+    </script>
+    
+    <h2>Ejercicio 2: Concatenar nombres de empleados en orden inverso</h2>
+    <div id="Ej2"></div>
+    
+    <script>
+
+        let arrNombres = ["Juan","María","Pedro","Luis"];
+        let strNombres = arrNombres.reduceRight((acum, nombre) => acum + " " + nombre);
+
+        document.getElementById("Ej2").innerHTML = `
+        <p>Cadena de nombres invertidos: ${strNombres}</p>
+        `;
+    </script>
+    
+    <h2>Ejercicio 3: Contar la cantidad de productos en un inventario</h2>
+    <div id="Ej3"></div>
+    
+    <script>
+
+        let arrCantidades = [5,10,20,15];
+        let totalCantidades = arrCantidades.reduce((acum,cant) => acum + cant,0);
+
+        document.getElementById("Ej3").innerHTML = `
+        <p>Total: ${totalCantidades}</p>
+        `;
+    </script>
+    
+    <h2>Ejercicio 4: Convertir una lista de palabras en una oración</h2>
+    <div id="Ej4"></div>
+    
+    <script>
+
+        let palabras = ["JavaScript","es","increible"];
+        let cadenaPalabras = palabras.join(" ");
+
+        document.getElementById("Ej4").innerHTML = `
+        <p>Concatenación de palabras de un array con join: ${cadenaPalabras}
+        `;
+    </script>
+    
+    <h2>Ejercicio 5: Convertir un array de números a una cadena</h2>
+    <div id="Ej5"></div>
+    
+    <script>
+
+        let arrNums = [1,2,3,4,5];
+        let cadenaNums = arrNums.toString();
+
+        document.getElementById("Ej5").innerHTML = `
+        <p>Array de números a cadena: ${cadenaNums}
+        `;
+    </script>
+    
+    <h2>Ejercicio 6: Mostrar una lista de precios en formato local</h2>
+    <div id="Ej6"></div>
+    
+    <script>
+
+        let precios = [1000,2000,3000];
+        let cadenaPreciosLocales = precios.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+        document.getElementById("Ej6").innerHTML = `
+        <p>Precios a cadena de precios de moneda US: ${cadenaPreciosLocales}
+        `;
+    </script>
+    
+    <h2>Ejercicio 7: Calcular el total de ingresos de un mes</h2>
+    <div id="Ej7"></div>
+    
+    <script>
+
+        let ingresos = [500,1000,1500,2000];
+        let totalIngresos = ingresos.reduce((acum,ingreso) => acum + ingreso,0);
+
+        document.getElementById("Ej7").innerHTML = `
+        <p>Total de ingresos: ${totalIngresos}
+        `;
+    </script>
+    
+    <h2>Ejercicio 8: Crear un resumen de compras en orden inverso</h2>
+    <div id="Ej8"></div>
+    
+    <script>
+
+        let arrFrutas = ["Manzana","Naranja","Plátano"];
+        let resumen = arrFrutas.reduceRight((acum,fruta) => acum + " " + fruta);
+
+        document.getElementById("Ej8").innerHTML = `
+        <p>Resumen de la compra: ${resumen}
+        `;
+    </script>
+    
+    <h2>Ejercicio 9: Generar una cadena de números de un array</h2>
+    <div id="Ej9"></div>
+    
+    <script>
+
+        let nums = [10,20,30,40];
+        let cadenaNums2 = nums.toString();
+
+        document.getElementById("Ej9").innerHTML = `
+        <p>Cadena de números: ${cadenaNums2}
+        `;
+    </script>
+    
+    <h2>Ejercicio 10: Mostrar precios en diferentes formatos locales</h2>
+    <div id="Ej10"></div>
+    
+    <script>
+
+        let precios2 = [1000,1500,2000];
+        let preciosUS = precios2.toLocaleString("en-US", { style: "currency", currency: "USD" });
+        let perciosEUR = precios2.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+
+        document.getElementById("Ej10").innerHTML = `
+        <p>Precio en dólares: ${preciosUS}</p>
+        <p>Preciop en euros: ${perciosEUR}</p>
+        `;
+    </script>
+    
+
+</body>
+
+</html>

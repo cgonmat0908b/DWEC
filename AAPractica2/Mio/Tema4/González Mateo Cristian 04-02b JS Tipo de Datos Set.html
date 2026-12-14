@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Nombre: Cristian González Mateo</h2>
+    <h2>Práctica: 04-02b JS Tipo de Datos Set </h2>
+    
+    <h2>
+        Ejercicio 1: Crear un Set de Personajes Crea un conjunto (Set) llamado personajesSet y
+        agrega al menos cinco personajes de "El Señor de los Anillos" como elementos.
+    </h2>
+    <div id="Ej1"></div>
+
+    <script>
+
+        let personajesSet = new Set();
+
+        personajesSet.add("Mario");
+        personajesSet.add("Luigi");
+        personajesSet.add("Bowser");
+        personajesSet.add("Wario");
+        personajesSet.add("Waluigi");
+
+        let arraySet1 = [...personajesSet];
+
+        document.getElementById("Ej1").innerHTML = `
+        <p>Contenido de mi set: ${arraySet1}`;
+
+    </script>
+
+    <h2>
+        Ejercicio 2: Imprimir Personajes Itera sobre el conjunto personajesSet e imprime cada personaje
+        en la consola.
+    </h2>
+    <div id="Ej2"></div>
+
+    <script>
+        let resultadoEj2 = "";
+
+        // Con forEach
+        personajesSet.forEach(personaje =>{
+            resultadoEj2 += `${personaje},` 
+        });
+
+        // Con for of
+        for(let p of personajesSet){
+            resultadoEj2 += `${p},`;
+        }
+
+        document.getElementById("Ej2").innerHTML = resultadoEj2;
+    </script>
+
+    <h2>
+        Ejercicio 3: Verificar la Existencia de un Personaje Escribe una función que tome el conjunto
+        personajesSet y un nombre de personaje como argumentos, y devuelva true si el personaje está
+        presente en el conjunto, y false en caso contrario.
+    </h2>
+    <div id="Ej3"></div>
+    
+    <script>
+
+        let existe = (set,pj) => {
+            let existe = false;
+            if(set.has(pj)) existe = true;
+            return existe;
+        }
+
+        document.getElementById("Ej3").innerHTML = `
+        <p>Existe "Paco en el set?": ${existe(personajesSet,"Paco")}`;
+
+    </script>
+
+    <h2>
+        Ejercicio 4: Obtener el Número de Personajes Escribe una función que tome el conjunto
+        personajesSet como argumento y devuelva el número total de personajes en el conjunto.
+    </h2>
+    <div id="Ej4"></div>
+
+    <script>
+
+        let tamanio = (set) =>{
+            return set.size;
+        };
+
+        document.getElementById("Ej4").innerHTML = `
+        <p>Tamaño del set: ${tamanio(personajesSet)}`;
+
+    </script>
+
+    <h2>
+        Ejercicio 5: Agregar Personajes Únicos Escribe una función que tome el conjunto personajesSet y
+        un nuevo personaje como argumentos, y añada el nuevo personaje al conjunto solo si no está presente.
+        Devuelve el conjunto actualizado. 
+    </h2>
+    <div id="Ej5"></div>
+
+    <script>
+
+        let anyadir = (set,pj) =>{
+            if(!set.has(pj)){
+                set.add(pj);
+            }
+            return set;
+        }
+
+        let anyadido = [...anyadir(personajesSet,"Peach")];
+
+        document.getElementById("Ej5").innerHTML = `
+        <p>Tras añadir a "Peach" en el set, se queda así: ${anyadido}`;
+
+    </script>
+
+    <h2>
+        Ejercicio 6: Eliminar Personaje Escribe una función que tome el conjunto personajesSet y un
+        personaje como argumentos, y elimine el personaje del conjunto si está presente. Imprime un mensaje
+        indicando si el personaje fue eliminado o si no estaba en el conjunto.
+    </h2>
+    <div id="Ej6"></div>
+
+    <script>
+
+        let eliminar = (set,pj) =>{
+            let mensaje = "";
+            if(set.has(pj)){
+                set.delete(pj);
+                mensaje = `El personaje ${pj} ha sido eliminado`;
+            }else{
+                mensaje = `El personaje ${pj} no se ha encontrado en el set`;
+            }
+            return mensaje;
+        }
+
+        let eliminado =  eliminar(personajesSet,"Paco");
+
+        document.getElementById("Ej6").innerHTML = `
+        <p>Se ha podido eliminar a "Paco"? ${eliminado}`;
+
+    </script>
+
+    <h2>
+        Ejercicio 7: Combinar dos Sets de Personajes Crea dos conjuntos de personajes, set1 y set2, y
+        luego escribe una función que combine ambos conjuntos en uno solo. Asegúrate de que no haya
+        elementos duplicados en el nuevo conjunto.
+    </h2>
+    <div id="Ej7"></div>
+
+    <script>
+
+        let inter = (set1, set2) =>{
+            let arr1 = [...set1];
+            let arr2 = [...set2];
+
+            let interseccion = arr1.concat(arr2);
+
+            return new Set(interseccion);
+        }
+
+        let personajesSet2 = new Set(["Mario","Luigi","Bowser","Peach","Boo","Estella"]);
+        let mostrarInterseccion = [...inter(personajesSet,personajesSet2)];
+
+        document.getElementById("Ej7").innerHTML = `
+        <p>Interseccion de 2 sets: ${mostrarInterseccion}</p>`
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Ej1</h2>
+    <div id="salida"></div>
+
+    <script>
+
+        function aleatoriosEnteros(n,min,max){
+            let arrAleatorios = [];
+            let diferencia = max - min + 1;
+
+            for(let i = 0; i < n; i++){
+                arrAleatorios.push(Math.floor(Math.random() * diferencia + min));
+            }
+            return arrAleatorios;
+        }
+
+        function estadisticas(arr){
+            let ordenadoDesc = [...arr].sort((num1,num2) => num2 - num1);
+            let max = ordenadoDesc[0];
+            let min = ordenadoDesc[ordenadoDesc.length - 1];
+
+            let media = arr.reduce((acum,num) => acum + num, 0) / arr.length;
+
+            let mediana = ordenadoDesc.length % 2 == 0 ? (ordenadoDesc[Math.floor(ordenadoDesc.length / 2)] + ordenadoDesc[Math.floor(ordenadoDesc.length / 2 - 1)]) / 2 :  ordenadoDesc[Math.floor(ordenadoDesc.length / 2)];
+
+            let contador = 1;
+            let maxFrecuencia = 0;
+            let modas = []; 
+
+            for(let i = 0; i < ordenadoDesc.length; i++){
+                if(ordenadoDesc[i] === ordenadoDesc[i + 1]) {
+                    contador++;
+                }else{
+                    if(contador > maxFrecuencia){
+                        maxFrecuencia = contador;
+                        modas = [ordenadoDesc[i]];
+                        
+                    }else if(contador === maxFrecuencia){
+                        modas.push(ordenadoDesc[i]);
+                    }
+                    contador = 1;
+                }
+            }
+
+            return{
+                "Max" : max,
+                "Min" : min,
+                "Media" : media,
+                "Moda" : modas,
+                "Mediana" : mediana,
+                "OrdenadoDesc" : ordenadoDesc
+            };
+
+        }
+
+        let aleatorios = aleatoriosEnteros(1000,1,10);
+        let objeto = estadisticas(aleatorios);
+
+        document.getElementById("salida").innerHTML = `
+        <p>estadisticas([${aleatorios}])</p>
+        <p>${JSON.stringify(objeto)}</p>
+        `;
+
+    </script>
+
+</body>
+
+</html>
