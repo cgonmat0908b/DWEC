@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Nombre: Cristian González Mateo</h2>
+    <h2>Práctica: 04-10 JS Metodos funcionales 1</h2>
+
+    <h2>
+        Ejercicio 1: Inventario de productos en una tienda
+    
+        Contexto: Estás manejando el inventario de una tienda y comienzas con un inventario básico de productos.
+    
+        1. Descripción: Crea un array con los ID de los productos de la tienda [1, 2, 3, 4, 5] usando Array.of(). Luego:
+        - Un cliente devolvió productos dañados, así que usa Array.fill() para marcar los productos en las posiciones 2 a 4
+        con el código 7 (producto defectuoso).
+        - La tienda recibió nuevos productos, así que usa Array.unshift() para agregar dos nuevos IDs (0 y 0) al inventario
+        (nuevos productos).
+        - Se vendió el último producto, así que usa Array.pop() para eliminar el último ID.
+        - Finalmente, llega un nuevo lote con IDs [10, 20, 30], por lo que debes combinar los arrays con Array.concat().
+    
+    </h2>
+    <div id="Ej1"></div>
+    
+    <script>
+
+        // Primer apartado
+        let arr1 = Array.of(1,2,3,4,5);
+
+        // Segundo apartado, llenar desde la posición 2 a la 4 con 7s
+        arr1.fill(7,2,4);
+
+        // Tercer apartado, añadir 2 elementos al principio
+        arr1.unshift(0,0);
+
+        // Cuarto apartado eliminar el último elemento
+        arr1.pop(arr1.length - 1);
+
+        // Quinto apartado concatenar nuevos productos
+        arr1 = arr1.concat([10,20,30]);
+
+        document.getElementById("Ej1").innerHTML = `
+        <p>Resultado tras las operaciones: ${arr1}</p>`;
+
+    </script>
+
+    <h2>
+        Ejercicio 2: Lista de empleados
+    
+        Contexto: Estás gestionando una lista de empleados de una empresa.
+    
+        1. Descripción: Crea un array de empleados a partir de las iniciales de sus nombres usando Array.from() a partir del
+        string "abcdef" (por ejemplo: Ana, Bruno, Carlos, Daniela, Ernesto, Fernanda). Luego:
+        - Usa Array.at() para obtener el nombre del tercer y último empleado.
+        - El segundo empleado ha cambiado de departamento, así que usa Array.with() para cambiar su inicial por "X".
+        - El primer empleado se ha jubilado, por lo que debes eliminarlo con Array.shift().
+        - Finalmente, has contratado a dos nuevos empleados, así que usa Array.push() para añadir "Y" y "Z" al final de la
+        lista.
+    </h2>
+
+    <div id="Ej2"></div>
+    
+    <script>
+
+        let cadena = "ABCDEF";
+
+        let arr2 = Array.from(cadena);
+
+        // Cambiar segundo empleado por X
+        let empleadoX = arr2.with(1,"X");
+
+        // Eliminar el primer empleado
+        empleadoX.shift();
+
+        // Añadir 2 nuevos empleados
+        empleadoX.push("Y","Z");
+
+        document.getElementById("Ej2").innerHTML = `
+        <p>Nombre del tercer empleado: ${arr2.at(2)}, Nombre del ultimo empleado: ${arr2.at(arr2.length - 1)}</p>
+        <p>Resultado del array: ${empleadoX}`;
+
+    </script>
+
+    <h2>
+        Ejercicio 3: Gestión de calificaciones
+    
+        Contexto: Eres un profesor que está gestionando las calificaciones de los estudiantes.
+    
+        1. Descripción: Tienes un array que contiene las calificaciones de los estudiantes [10, 11, 12, 13, 14, 15, 16, 17,
+        18, 19, 20]. Luego:
+        - Algunas calificaciones deben ser ajustadas, así que usa Array.fill() para modificar las calificaciones entre las
+        posiciones 4 y 8 por 99 (ajuste especial).
+        - Se agregaron estudiantes a la lista, así que usa Array.unshift() para agregar las calificaciones de tres nuevos
+        estudiantes (5, 6, 7).
+        - Un estudiante ha sido transferido y uno más se graduó, por lo que usa Array.pop() y Array.shift() para eliminar
+        las calificaciones del último y primer estudiante respectivamente.
+    </h2>
+
+    <div id="Ej3"></div>
+    
+    <script>
+
+        let arr3 = [10,11,12,13,14,15,16,17,18,19,20];
+
+        // Modificar notas desde la posición 4 hasta la 8
+        arr3.fill(99,4,8);
+
+        // Agregar al principio 3 nuevas notas
+        arr3.unshift(5,6,7);
+
+        // Eliminar el primer y último estudiante
+        arr3.pop(arr3.length - 1);
+        arr3.shift();
+
+        document.getElementById("Ej3").innerHTML = `
+        <p>Resultado tras todas las operaciones: ${arr3}</p>`;
+
+    </script>
+
+    <h2>
+        Ejercicio 4: Precio de productos
+    
+        Contexto: Estás gestionando los precios de productos de un supermercado.
+    
+        1. Descripción: Tienes un array con los precios de algunos productos [100, 200, 300, 400]. Luego:
+        - Usa Array.push() para añadir los precios de nuevos productos (500 y 600).
+        - El primer producto ya no está en venta, por lo que usa Array.shift() para eliminar su precio.
+        - El tercer producto tiene un nuevo precio, así que usa Array.with() para cambiar su precio a 999.
+        - Finalmente, tienes una nueva lista de precios [700, 800, 900], así que combina los arrays con Array.concat().
+    </h2>
+
+    <div id="Ej4"></div>
+    
+    <script>
+
+        let arr4 = [100,200,300,400];
+
+        // Añadir 2 nuevos precios
+        arr4.push(500,600);
+
+        // Quitar el primer elemento
+        arr4.shift();
+
+        // Cambiar precio del tercer producto
+        let arr4c = arr4.with(2,999);
+
+        // Concatenar lista
+        arr4c = arr4c.concat(["700","800","900"]);
+
+        document.getElementById("Ej4").innerHTML = `
+        <p>Resultado tras las operaciones: ${arr4c}</p>`;
+
+    </script>
+
+    <h2>
+        Ejercicio 5: Modificación de texto en una base de datos
+    
+        Contexto: Estás procesando un texto que se va a almacenar en una base de datos.
+    
+        1. Descripción: Crea un array de caracteres a partir del texto "hello world" usando Array.from(). Luego:
+        - Usa Array.at() para obtener el quinto carácter (debes validar que es una letra válida) y el último.
+        - Usa Array.unshift() para añadir un marcador especial "#" al inicio del array.
+        - Reemplaza todos los espacios con el carácter "*" usando Array.fill().
+        - Combina el texto con una nueva frase exclamativa agregando ['!', '!', '!'] al final con Array.concat().
+    </h2>
+
+    <div id="Ej5"></div>
+    
+    <script>
+
+        let arr5 = Array.from("hello world");
+
+        let quintoCaracter = arr5.at(4);
+        let caracterValido = true;
+
+        if(quintoCaracter == null || !isNaN(quintoCaracter) || quintoCaracter.trim().length == 0){
+            caracterValido = false;
+        }
+
+        // Añadir "#" al inicio del array
+        arr5.unshift("#");
+
+        // Reemplazar " " con "*"
+        let arr5r = arr5.fill("*",6,7);
+
+        // Añadir "!","!","!" al final del array
+        arr5r = arr5r.concat(["!","!","!"]);
+
+        document.getElementById("Ej5").innerHTML = `
+        <p>${arr5r}</p>`;
+
+    </script>
+
+    <h2>
+        Ejercicio 6: Gestión de pedidos
+    
+        Contexto: Estás gestionando los números de pedidos de una tienda en línea.
+    
+        1. Descripción: Crea un array con los números de los pedidos pendientes [1, 2, 3, 4, 5, 6]. Luego:
+        - Usa Array.at() para obtener el número del tercer pedido y del último pedido.
+        - El primer pedido ha sido procesado, así que usa Array.with() para cambiar el número del primer pedido a 0 (pedido
+        procesado).
+        - Los pedidos del 2 al 4 se han cancelado, así que usa Array.fill() para cambiar esos valores por 8 (pedido
+        cancelado).
+        - El primer y último pedido han sido procesados, así que usa Array.shift() y Array.pop() para eliminarlos.
+        - Finalmente, se agregaron tres nuevos pedidos, así que usa Array.push() para agregar los pedidos 7, 8, 9.
+    </h2>
+
+    <div id="Ej6"></div>
+    
+    <script>
+
+        let arr6 = [1,2,3,4,5,6];
+
+        // Números del tercer y último pedido
+        let tercero = arr6.at(2);
+        let ultimo = arr6.at(-1);
+
+        // Cambiar el primer valor a 0
+        let pedidoMod = arr6.with(0,0);
+
+        // Del 2 al 4 cancelados
+        pedidoMod.fill(8,1,4);
+
+        // Eliminar primer y último pedido
+        pedidoMod.shift();
+        pedidoMod.pop(); 
+
+        // Agregar 3 nuevos pedidos
+        pedidoMod.push(7,8,9);
+
+        document.getElementById("Ej6").innerHTML = `
+        <p>Resultado tras las operaciones: ${pedidoMod}</p>`;
+
+    </script>
+
+</body>
+
+</html>

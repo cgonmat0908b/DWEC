@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04-01 JS Arrays</title>
+</head>
+
+<body>
+
+    <h2>Cristian González Mateo</h2>
+    <h2>04-01 JS Arrays</h2>
+
+    <h2>
+        Ejercicio 1. Realiza un ejercicio que te cree un array con 50 números random (Math.random) con un bucle y
+        que te calcule el mayor menor, media.
+    </h2>
+    <div id="Ej1"></div>
+
+    <script>
+        
+        let arrEj1 = new Array(50);
+
+        for(let i = 0; i < arrEj1.length; i++){
+            arrEj1[i] = Math.round(Math.random() * 100);
+        }
+
+        let media = 0;
+        let min = Number.MAX_SAFE_INTEGER;
+        let max = Number.MIN_SAFE_INTEGER;
+        
+        for(n in arrEj1){
+            media += arrEj1[n];
+
+            min = min > arrEj1[n]? min = arrEj1[n]: min;
+            max = max < arrEj1[n]? max = arrEj1[n]: max;
+        }
+
+        media /= arrEj1.length;
+
+        document.getElementById("Ej1").innerHTML = `<p>Array entero: ${arrEj1.join("-")}</p>
+        <p>Media: ${media}</p><p>Mínimo: ${min}</p><p>Máximo: ${max}</p>`;
+
+
+    </script>
+
+    <h2>
+        Ejercicio 2. Realiza un ejercicio que te cree un array con 50 números random (Math.random) enteros del uno
+        al 10 con un bucle y que te los ordene de mayor a menor y te calcule la moda (elemento que mas se
+        repite ) y la mediana
+    </h2>
+    <div id="Ej2"></div>
+
+    <script>
+
+        let arrEj2 = new Array(50);
+        let contadorModaDefinitivo = 0;
+        let numModa = 0;
+        let contadorModaAnterior = 1;
+
+        for(let i = 0; i < arrEj2.length; i++){
+            arrEj2[i] = Math.round(Math.random() * 10);
+        }
+
+        arrEj2.sort();
+
+        for(let i = 0; i < arrEj2.length - 1; i++){
+            actual = arrEj2[i];
+            siguiente = arrEj2[i + 1];
+
+            if(actual == siguiente){
+                contadorModaAnterior++;
+            }else{
+                if(contadorModaAnterior > contadorModaDefinitivo){
+                    contadorModaDefinitivo = contadorModaAnterior;
+                    numModa = actual;
+                }
+                contadorModaAnterior = 1;
+            }
+        }
+
+        let mediana = arrEj2[arrEj2.length / 2];
+
+        document.getElementById("Ej2").innerHTML = `<p>Array entero: ${arrEj2.join("-")}</p>
+        <p>El número ${numModa} es la moda, repetido ${contadorModaDefinitivo} veces</p>
+        <p>La mediana es: ${mediana}`;
+
+    </script>
+
+    <h2>
+        Ejercicio 3. Ejecuta este código y observa que hace
+    </h2>
+
+    <br>
+    <h2>Ejercicio Arrays</h2>
+
+    <p>
+        Array X
+        <input type="text" size="60" name="caja1" value="X1,X2,X3,X4,X5">
+    </p>
+
+    <p>
+        <input type="button" name="button" value="Add Array" onclick="addArrays();">
+    </p>
+
+    <hr>
+
+    <p id="explica"></p>
+    <h2 id="tamano"></h2>
+
+    <br>
+
+    <script language="JavaScript">
+        var arrayX = new Array();
+        var arraymix = new Array();
+
+        function addArrays() {
+            arrayXstr = document.getElementsByName("caja1")[0].value;
+            arrayX = arrayXstr.split(',');
+            lX = arrayX.length;
+
+            for (var i = 0; i < lX; i++) {
+                arraymix.push(arrayX[i]);
+            }
+
+            contenidostr = "El contenido del array es " + arraymix.join('-');
+            tamanostr = "El tamano del array es " + arraymix.length;
+
+            //alert(contenidostr);
+
+            document.getElementById("explica").innerHTML = contenidostr;
+            document.getElementById("tamano").innerHTML = tamanostr;
+        }
+    </script>
+
+    <h2>
+        Ejercicio 4. Realiza un ejercicio que te añada los datos de un campo text a un 
+        array pulsando en un botón y te los muestre debajo
+    </h2>
+
+    <div id="Ej4">
+        <label for="valores">Valores:</label><br>
+        <input type="text" name="" id="valorEj4"><button onclick="anyadir()">Añadir elemento</button><br>
+        <p id="textoEj4"></p>
+    </div>
+
+    <script>
+        let valorEj4 = []
+
+        function anyadir(){
+            valorEj4.push(document.getElementById("valorEj4").value);
+
+            document.getElementById("textoEj4").innerHTML = `El contenido del array es: ${valorEj4.join('-')}`
+        }
+    </script>
+
+    <h2>
+        Ejercicio 5. Modifica el ejercicio anterior para que pulsando en un
+        botón y te los ordene y muestre
+    </h2>
+
+    <div id="Ej5">
+        <label for="valores">Valores:</label><br>
+        <input type="text" name="" id="valorEj5"><button onclick="anyadirEj5()">Añadir elemento</button><button onclick="ordenarEj5()">Ordenar</button><br>
+        <p id="textoEj5"></p>
+    </div>
+
+    <script>
+        let valorEj5 = []
+
+        function anyadirEj5(){
+            valorEj5.push(document.getElementById("valorEj5").value);
+            document.getElementById("textoEj5").innerHTML = `El contenido del array es: ${valorEj5.join('-')}`;
+        }
+
+        function ordenarEj5(){
+            valorEj5.sort();
+            document.getElementById("textoEj5").innerHTML = `El contenido del array es: ${valorEj5.join('-')}`;
+        }
+    </script>
+
+    <h2>
+        Ejercicio 6. Dado un vector de enteros, comprobar el mayor, el
+        menor y por último la media de todos.
+    </h2>
+    <div id="Ej6">
+        <label for="nums">Introduce los números separados por ,</label><br>
+        <input type="text" name="" id="arrEj6"><button>Introducir valores</button><br>
+        <button onclick="calcularEj6()">Calcular</button><button onclick="reiniciarEj6()">Reiniciar</button>
+        <p id="textoEj6"></p>
+    </div>
+
+    <script>
+
+        function calcularEj6(){
+            // Guardar los valores de los elementos separados por coma en un string
+            let stringEj6 = document.getElementById("arrEj6").value;
+
+            // Guardar los valores en un array
+            let arrEj6 = stringEj6.split(",");
+
+            let cadenaEj6 = "";
+            
+            let sumaEj6 = 0;
+            let mediaEj6 = 0;
+            let minEj6 = arrEj6[0];
+            let maxEj6 = arrEj6[0];
+
+            for(let i = 0; i < arrEj6.length; i++){
+                sumaEj6 += Number(arrEj6[i]);
+
+                if(minEj6 > arrEj6[i]){
+                    minEj6 = arrEj6[i];
+                }
+
+                if(maxEj6 < arrEj6[i]){
+                    maxEj6 = arrEj6[i];
+                }
+            }
+
+            mediaEj6 = Number(Math.round(sumaEj6 / arrEj6.length));
+        
+            document.getElementById("textoEj6").innerHTML = `<p>La suma es: ${sumaEj6}</p>
+            <p>La media es: ${mediaEj6}</p>
+            <p>El mayor es: ${maxEj6}</p>
+            <p>El menor es ${minEj6}</p>`;
+
+        }
+
+    </script>
+
+    <h2>
+
+        Ejercicio 7. Concatenar dos arrays A y B de la siguiente forma: A0, B0, A1, B1, A2, B2, ..., An, Bn. Los
+        vectores tendrán la misma longitud.
+
+    </h2>
+    <div id="Ej7">
+        <label for="nums">Array 1</label>
+        <input type="text" name="" id="arra1Ej7"><br>
+
+        <label for="nums">Array 2</label>
+        <input type="text" name="" id="arra2Ej7"><br>
+
+        <button onclick="mezclar()">Meclar Arrays</button>
+
+        <p id="textoEj7"></p>
+    </div>
+
+    <script>
+
+        function mezclar(){
+
+            // Guardar los valores de los elementos separados por coma en un string
+            let string1Ej7 = document.getElementById("arra1Ej7").value;
+            let string2Ej7 = document.getElementById("arra2Ej7").value;
+            
+            // Guardar los valores en un array
+            let arr1Ej7 = string1Ej7.split(",");
+            let arr2Ej7 = string2Ej7.split(",");
+
+            let arrEj7Completo = [];
+
+            for(let i = 0; i  < arr2Ej7.length; i++){
+                arrEj7Completo.push(arr1Ej7[i]);
+                arrEj7Completo.push(arr2Ej7[i]);
+            }
+
+            document.getElementById("textoEj7").innerHTML = `<p>Contenido del array: ${arrEj7Completo}</p>`; 
+        }
+
+    </script>
+
+    <h2>
+
+        Ejercicio 8. Modifica el anterior para Concatenar tres arraysX
+
+        ,ArrayY, arraysZ de la siguiente forma:
+        X1-Y1-Z1-X2-Y2-Z2-X3-Z3-X4-Z4-X5-Z5-Z6-Z7-Z8 .(ojo que
+        debes usar push para añadir por detras) .
+        Los vectores tendrán la diferente longitud. (El for es el máximo
+        de los tamaños y tienes que hacer un if antes de insertar para
+        asegurarte que estas en tamaño)
+        
+    </h2>
+
+    <div id="Ej8">
+
+        <label for="">Array X</label>
+        <input type="text" name="" id="txtX"><br>
+
+        <label for="">Array Y</label>
+        <input type="text" name="" id="txtY"><br>
+
+        <label for="">Array Z</label>
+        <input type="text" name="" id="txtZ"><br>
+        <button onclick="calcularEj8bis()">Mezclar arrays</button>
+
+        <p id="Ej8Salida"></p>
+
+    </div>
+
+
+    <script>
+
+        function calcularEj8bis(){
+
+            // Guardar los valores de los elementos separados por coma en un string
+            let stringX = document.getElementById("txtX").value;
+            let stringY = document.getElementById("txtY").value;
+            let stringZ = document.getElementById("txtZ").value;
+
+            // Guardar los valores en un array
+            let arrX = stringX.split(",");
+            let arrY = stringY.split(",");
+            let arrZ = stringZ.split(",");
+
+            // Variable para la salida del array completo
+            let completo = [];
+
+            // Cual es el mayor tamaño y cual el menor
+            let mayorTamanio = Math.max(arrX.length,arrY.length,arrZ.length);
+
+            for(let i = 0; i < mayorTamanio; i++){
+                if(arrX[i] != undefined){
+                    completo.push(arrX[i]);
+                }
+                if(arrY[i] != undefined){
+                    completo.push(arrY[i]);
+                }
+                if(arrZ[i] != undefined){
+                    completo.push(arrZ[i]);
+                }
+            }
+
+            document.getElementById("Ej8Salida").innerHTML = completo;
+        }
+
+    </script>
+
+    <h2>
+        Ejercicio 9. Para una Gestionar el personal de una empresa hay
+        que crear un formulario que tome 5 entradas id, nombre, apellido, fecha de nacimiento y Puesto.
+
+        Debes crear 4 funciones que se activaran mediante botones
+
+        <ul>
+            <li>
+                Insertar datos, Guarda los datos en un solo array (debes insertar datos de 5 en 5) ojo el id sera una
+                clave así que deberá ser diferente en cada usuario
+            </li>
+            <li>
+                Mostrar datos, muestra todos los datos usando listas desordenadas ol multinivel nombre y apellido
+                ->
+            </li>
+            <li>
+                Mostrar un registro, toma un id mediante un input text y muestra los registros asociados
+            </li>
+            <li>
+                Años activos hasta jubilación, Nos debe mostrar un listado de todos los trabajadores y los días
+                que le quedan en la empresa considerando edad jubilación 67
+            </li>
+        </ul>
+    </h2>
+
+    <fieldset>
+    
+        <legend>Entrada</legend>
+    
+        <label for="id">Id</label>
+        <input type="text" name="id" id="id" required><br>
+    
+        <label for="nom">Nombre:</label>
+        <input type="text" name="nom" id="nom" required><br>
+    
+        <label for="apellido">Apellido:</label>
+        <input type="text" name="apellido" id="apellido" required><br>
+    
+        <label for="nacim">Fecha de nacimiento:</label>
+        <input type="date" name="nacim" id="nacim" required><br>
+    
+        <label for="puesto">Puesto:</label>
+        <input type="text" name="puesto" id="puesto" required><br>
+    
+        <button onclick="introducir()">Introducir trabajador</button>
+    
+        <hr>
+    
+        <h2>Mostrar datos</h2>
+    
+        <button onclick="mostrarDatos()">Mostar todo</button><br>
+    
+        <div id="mostrarTodos"></div>
+    
+        <hr>
+    
+        <h2>Mostrar Uno</h2>
+    
+        <label for="idMostar">Id:</label>
+        <input type="text" name="idMostrar" id="idMostrar"><br>
+    
+        <button onclick="mostrarPorId()">Mostrar</button><br>
+    
+        <div id="mostarPorId"></div>
+    
+        <hr>
+    
+        <h2>Mostrar años activos hasta jubilación</h2>
+        <button onclick="calcularDias()">Calcular días restantes</button>
+        <div id="diasRestantes"></div>
+    
+    </fieldset>
+
+    <script>
+        let personal = [];
+
+        let comprobarEntradas = (id,nom,apellido,fechaNacim,puesto) =>{
+            let entradaValida = true;
+
+            // Validación de cadenas
+            if(typeof id !== "string" || id.trim().length === 0){
+                entradaValida = false;
+            }
+
+            if(typeof nom !== "string" || nom.trim().length === 0){
+                entradaValida = false;
+            }
+
+            if(typeof apellido !== "string" || apellido.trim().length === 0){
+                entradaValida = false;
+            }
+
+            // Validación de fecha, vacia 
+            if(fechaNacim === ""){
+                entradaValida = false;
+            
+            // Si la cadena no esta vacia
+            }else{
+                let fechaDate = new Date(fechaNacim);
+
+                // Si la fecha al pasarla a número no es un número
+                if(isNaN(fechaDate.getTime())){
+                    entradaValida = false;
+                }else{
+                    // La fecha es correcta numericamente
+                    let hoy = new Date();
+
+                    // Guardamos en 3 posiciones año, mes y dia
+                    let anyoMesDia = [];
+                    anyoMesDia[0] = fechaDate.getFullYear();
+                    anyoMesDia[1] = fechaDate.getMonth();
+                    anyoMesDia[2] = fechaDate.getDate();
+
+                    // Edad imprecisa es restar el año actual al año de la fecha del usuario
+                    let edadImprecisa = hoy.getFullYear() - anyoMesDia[0];
+                    let edadFinal = 0;
+
+                    // Si el mes actual es Enero y el cumpleaños es en Febrero se le resta un año
+                    if(hoy.getMonth() < anyoMesDia[1]){
+                        edadFinal = edadImprecisa - 1;
+                    // Si el mes de entrada es el mismo comprobamos el día aplicando la misma regla anterior que en mes
+                    }else if(hoy.getMonth() == anyoMesDia[1]){
+                        if(hoy.getDate() < anyoMesDia[2]){
+                            edadFinal = edadImprecisa - 1
+                        }else{
+                            edadFinal = edadImprecisa;
+                        }
+                    }else{
+                        edadFinal = edadImprecisa;
+                    }
+
+                    // Si la fecha introducida es posterior a hoy o tiene menos de dieciocho o más de 66
+                    if(fechaDate > hoy ||edadFinal < 18 || edadFinal >= 67){
+                        entradaValida = false;
+                    }
+
+                }
+            }
+
+            // Validación de cadena
+            if(typeof puesto !== "string" || puesto.trim().length === 0){
+                entradaValida = false;
+            }
+
+            return entradaValida;
+        }
+
+        let introducir = () => {
+            
+            // Cogemos todos los valores
+            let nom = document.getElementById("nom").value;
+            let apellido = document.getElementById("apellido").value;
+            let id = document.getElementById("id").value;
+            let fechaNacim = document.getElementById("nacim").value;
+            let puesto = document.getElementById("puesto").value;
+
+            // Comprobamos la entrada
+            let entradaValida = comprobarEntradas(id,nom,apellido,fechaNacim,puesto);
+
+            // Si es correcta, advertimos al usuario de ello
+            if(!entradaValida){
+                alert("Algún dato introducido es incorrecto, intentelo de nuevo.");
+            }else{
+
+                // Si la entrada es correcta y no tenemos ningun usuario aún, lo guardamos
+                if(personal.length == 0){
+                    
+                    personal[0] = [
+                        nom,apellido,id,fechaNacim,puesto
+                    ];
+                
+                // Si ya tenemos usuarios en la lista, comprobamos el ID
+                }else{
+                    let id = document.getElementById("id").value;
+                    let existe = false;
+
+                    for(let i = 0; i < personal.length; i++){
+                        if(personal[i][2] == id){
+                            existe = true;
+                        }
+                    }
+
+                    // Si el ID ya se encontraba en la lista, alertamos al usuario
+                    if(existe){
+                        alert("La id ya se encuentra en la lista, prueba con otra.");
+                    }else{
+                        // Si el id no se encuentra en la lista, guardamos al usuario
+                        personal.push(
+                            [
+                                document.getElementById("nom").value,
+                                document.getElementById("apellido").value,
+                                document.getElementById("id").value,
+                                document.getElementById("nacim").value,
+                                document.getElementById("puesto").value,
+                            ]
+                        );
+                    }
+                }
+            }
+        };
+
+        let mostrarDatos = () =>{
+
+            if(personal.length > 0){
+                let datos = "";
+                for(let i = 0; i < personal.length; i++){
+
+                    if(i == 0){
+                        datos = `<ol><li>${personal[i][0]}  ${personal[i][1]}`; 
+                    }else{
+                        datos += `<li>${personal[i][0]}  ${personal[i][1]}`
+                    }
+
+                    datos += `
+                        <ul>
+                            <li>ID: ${personal[i][2]}</li>
+                            <li>Fecha de nacimiento: ${personal[i][3]}</li>
+                            <li>Puesto: ${personal[i][4]}</li>
+                        </ul></li>
+                    `;
+
+                }
+
+                document.getElementById("mostrarTodos").innerHTML = datos + "</ol>";
+            }else{
+                alert("Aún no hay trabajadores que mostrar.");
+            }
+        };
+
+        let mostrarPorId = () =>{
+
+            let idUsuario = document.getElementById("idMostrar").value;
+            let entradaValida = true;
+            let idExiste = false;
+
+            let indiceTrabajador = 0;
+            
+            // Validación de cadenas
+            if(typeof idUsuario !== "string" || idUsuario.trim().length === 0){
+                entradaValida = false;
+            }
+
+            if(!entradaValida){
+                alert("La ID introducida no es valida");
+            }else if(personal.length == 0 ){
+                alert("No hay personal que mostrar.");
+            }else{
+                for(let i = 0; i < personal.length; i++){
+                    if(personal[i][2] == idUsuario){
+                        idExiste = true;
+                        indiceTrabajador = i;
+                    }
+                }
+            }
+
+            if(idExiste){
+                document.getElementById("mostarPorId").innerHTML = `
+                <ol><li>${personal[indiceTrabajador][0]} ${personal[indiceTrabajador][1]}
+                    <ul>
+                        <li>Indice: ${personal[indiceTrabajador][2]}</li>
+                        <li>Fecha de nacimiento: ${personal[indiceTrabajador][3]}</li>
+                        <li>Puesto: ${personal[indiceTrabajador][4]}</li>
+                    </ul>º
+                </li></ol>` 
+            }else{
+                alert("La ID introducida no existe en la lista.");
+            }
+        }
+
+        let calcularDias = () => {
+
+            if(personal.length == 0){
+                alert("Aún no hay trabajadores que mostrar.");
+            }else{
+                let datos = "<ul>";
+                let hoy = new Date();
+
+                for(let i = 0; i < personal.length; i++){
+
+                    // Obtenemos la fecha de nacimiento
+                    let fechaNacimiento = new Date(personal[i][3]);
+
+                    // Calculamos la fecha en la que cumplirá 67 años
+                    let fechaJubilacion = new Date(
+                        fechaNacimiento.getUTCFullYear() + 67,
+                        fechaNacimiento.getUTCMonth(),
+                        fechaNacimiento.getUTCDate()
+                    );
+
+                    // Calculamos los días restantes hasta la jubilación
+                    let hoyUTC = Date.UTC(
+                        hoy.getFullYear(),
+                        hoy.getMonth(),
+                        hoy.getDate()
+                    );
+
+                    let jubilacionUTC = Date.UTC(
+                        fechaJubilacion.getFullYear(),
+                        fechaJubilacion.getMonth(),
+                        fechaJubilacion.getDate()
+                    );
+
+                    let diasRestantes = Math.max(0, 
+                        (jubilacionUTC - hoyUTC) / (1000 * 60 * 60 * 24)
+                    );
+
+                    datos += `
+                        <li>
+                            ${personal[i][0]} ${personal[i][1]}:
+                            ${diasRestantes} días restantes hasta la jubilación.
+                        </li>
+                    `;
+                }
+
+                datos += "</ul>";
+
+                document.getElementById("diasRestantes").innerHTML = datos;
+            }
+        };
+
+    </script>
+
+</body>
+
+</html>
