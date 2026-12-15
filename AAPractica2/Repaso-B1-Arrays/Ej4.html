@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Ej4</h2>
+    <div id="salida"></div>
+    
+    <script>
+
+        const ciudades = [
+            [1, "Madrid", 3334730, 3273049, 2882860, 3120732, 3188297, 3146071,
+                "Comunidad de Madrid"],
+            [2, "Barcelona", 1664182, 1619337, 1496266, 1707286, 1754900, 1745142,
+                "Cataluña"],
+            [32, "Fuenlabrada", 194514, 198973, 173788, 141496, 77626, 7327,
+                "Comunidad de Madrid"],
+            [50, "Parla", 133482, 120182, 74203, 69017, 55933, 10213,
+                "Comunidad de Madrid"],
+            [57, "Cádiz", 115439, 125826, 140061, 156903, 157766, 135743,
+                "Andalucía"]
+        ];
+
+        function mediaPorAnio(tabla){
+            let mediaAnyos = [];
+
+            for(let i = 2; i < tabla[0].length - 1; i++){
+                let acum = 0;
+                for(let f = 0; f < tabla.length;f++){
+                    acum += tabla[f][i];
+                }
+                acum /= tabla.length;
+                mediaAnyos.push(Number(acum.toFixed(1)));
+            }
+            return mediaAnyos;
+        }
+
+        function crecimiento(tabla){
+            let diferencia = 0;
+            let porcentaje = 0;
+
+            let crecimientos = [];
+
+            for(let i = 0; i < tabla.length; i++){
+                diferencia = tabla[i][2] - tabla[i][7];
+                porcentaje = (diferencia / tabla[i][7]) * 100;
+                
+                crecimientos.push(Number(porcentaje.toFixed(2)));
+            }
+
+            return crecimientos;
+        }
+
+        let calcularCrecimientos = crecimiento(ciudades);
+
+        let crecimientoMax = Math.max(...calcularCrecimientos);
+        let indiceCrecimientoMax = calcularCrecimientos.indexOf(crecimientoMax);
+
+        let crecimientoMin = Math.min(...calcularCrecimientos);
+        let indiceCrecimientoMin = calcularCrecimientos.indexOf(crecimientoMin);
+
+        document.getElementById("salida").innerHTML = `
+        <p>Crecimiento mayor: ${ciudades[indiceCrecimientoMax][1]} (${crecimientoMax}%)</p>
+        <p>Mayor perdida: ${ciudades[indiceCrecimientoMin][1]} (${crecimientoMin}%)</p>`;
+        
+        function totalComMadrid(tabla){
+            let total = 0;
+
+            for(let i = 0; i < tabla.length;i++){
+                if(tabla[i][8] === "Comunidad de Madrid"){
+                    total += tabla[i][2];
+                }
+            }
+
+            return total;
+
+        }
+
+
+    </script>
+
+</body>
+
+</html>

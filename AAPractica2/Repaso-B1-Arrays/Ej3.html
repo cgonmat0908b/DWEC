@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    
+    <div id="resultado"></div>
+
+    <script>
+
+        function crearMatriz(filas,cols,generador){
+            let matriz = [];
+            let filaGenerada = [];
+
+            for(let i = 0;i < filas; i++){
+                filaGenerada = [];
+                for(let f = 0; f < cols; f++){
+                    filaGenerada.push(generador(i,f));
+                }
+                matriz.push(filaGenerada);
+            }
+
+            return matriz;
+        }
+
+        function mostrarTabla(matriz,id){
+            let tabla = "<table>";
+            tabla += matriz.map((elem) =>{
+                return "<tr>" + elem.map((elem2) =>{
+                    return "<td>" + elem2 + "</td>";
+                }).join("") + "</tr>";
+            }).join("");
+            
+            document.getElementById(id).innerHTML = tabla + "</table>";
+        }
+
+        function sumasFilas(m){
+            let suma = m.map((elem) =>{
+                return elem.reduce((acum,elem2) =>{
+                    return acum + elem2;
+                },0);
+            });
+
+            return suma;
+        }
+    
+        function sumasColumnas(m){
+            return (m[0].map((_,f) => m.reduce((acum,fila) => acum + fila[f], 0)));
+        }
+
+        function transponer(m){
+            let transpuesto2 = m[0].map((_,f) => m.map(fila => fila[f]));
+
+            let longitudFilas = m.length;
+            let longitudColumnas = m[0].length;
+
+            let transpuesto = [];
+            let temporal = [];
+
+            for(let i = 0; i < longitudColumnas;i++){
+                temporal = [];
+                for(let f = 0; f < longitudFilas; f++){
+                    temporal.push(m[f][i]);
+                }
+                transpuesto.push(temporal);
+            }
+
+            return transpuesto;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Ejercicio 2</h2>
+    <div id="salida"></div>
+    
+
+    <script>
+
+        function intercalar(...arrays){
+            let longitudes = [];
+
+            for(let i = 0; i < arrays.length;i++){
+                longitudes.push(arrays[i].length);
+            }
+
+            let mayor = Math.max(...longitudes);
+            let arrIntercalado = [];
+
+            for(let i = 0; i < mayor;i++){
+                for(let f = 0; f < arrays.length; f++){
+                    if(arrays[f].length > i){
+                        arrIntercalado.push(arrays[f][i]);
+                    }
+                }
+            }
+
+            return arrIntercalado;
+            
+        }
+
+        let salida = intercalar(["Paco","Pepe"],[1,2,3,4],[true,false,true],["a"]);
+
+        document.getElementById("salida").innerHTML = salida;
+
+    </script>
+
+</body>
+
+</html>
