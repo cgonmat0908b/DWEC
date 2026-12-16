@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h2>Nombre: Cristian González Mateo</h2>
+    <h2>Práctica: 04-02c JS Tipo de Datos Map</h2>
+
+    <h2>
+        Ejercicio 0: Ejecuta cada uno de los ejemplos pero modificando
+        la salida para que lo muestre en un div.
+    </h2>
+
+    <div id="Ejemplos">
+
+        <h2>Ejem1</h2>
+        <div id="Ejem1"></div>
+
+        <script>
+            let map = new Map();
+
+            map.set('1', 'str1');   // un string como clave
+            map.set(1, 'num1');     // un número como clave
+            map.set(true, 'bool1'); // un booleano como clave
+
+            // ¿recuerda el objeto regular? convertiría las claves a string.
+            // Map mantiene el tipo de dato en las claves, por lo que estas dos son diferentes
+
+            document.getElementById("Ejem1").innerHTML += map.get(1) + "<br>"; 
+            document.getElementById("Ejem1").innerHTML += map.get('1') + "<br>"; 
+            document.getElementById("Ejem1").innerHTML += map.size + "<br>"; 
+        </script>
+
+        <h2>Ejem2</h2>
+        <div id="Ejem2"></div>
+
+        <script>
+
+            let recipeMap = new Map([
+                ['pepino',500],
+                ['tomates',350],
+                ['cebollas',50]
+            ]);
+
+            document.getElementById("Ejem2").innerHTML += map.get('pepino') + "<br>";
+            document.getElementById("Ejem2").innerHTML += map.get('tomates') + "<br>";
+
+        </script>
+
+        
+
+        <h2>Ejem3</h2>
+        <div id="Ejem3"></div>
+
+        <script>
+
+            let john = { name: "John" };
+
+            // para cada usuario, almacenemos el recuento de visitas
+            let visitsCountMap = new Map();
+
+            // john es la clave para el Map
+            visitsCountMap.set(john, 123);
+
+            document.getElementById("Ejem3").innerHTML += visitsCountMap.get(john);
+        </script>
+
+        <h2>Ejem4</h2>
+        <div id="Ejem4"></div>
+
+        <script>
+            let ben = { name: "Ben" };
+
+            let visitsCountObj = {}; // intenta usar un objeto
+
+            visitsCountObj[ben] = 234; // intenta usar el objeto ben como clave
+            visitsCountObj[john] = 123; // intenta usar el objeto john como clave, el objeto ben es reemplazado
+
+            document.getElementById("Ejem4").innerHTML += visitsCountObj["[object Object]"];
+        </script>
+
+        <h2>Ejem5</h2>
+        <div id="Ejem5"></div>
+
+        <script>
+            let mapconjunto = map.set('1', 'str1').set(1, 'num1').set(true, 'bool1');
+            document.getElementById("Ejem5").innerHTML += mapconjunto;
+        </script>
+
+        <h2>Ejem6</h2>
+        <div id="Ejem6"></div>
+
+        <script>
+
+
+            // iterando sobre las claves (verduras)
+            for (let vegetable of recipeMap.keys()) {
+                // pepino, tomates, cebollas
+                document.getElementById("Ejem6").innerHTML += vegetable + "<br>";
+            }
+
+            // iterando sobre los valores (precios)
+            for (let amount of recipeMap.values()) {
+                // 500, 350, 50
+                document.getElementById("Ejem6").innerHTML += amount + "<br>";
+            }
+
+            // iterando sobre las entradas [clave, valor]
+            for (let entry of recipeMap) { // lo mismo que recipeMap.entries()
+                // pepino,500 (etc)
+                document.getElementById("Ejem6").innerHTML += entry + "<br>";
+            }
+        </script>
+
+        <h2>Ejem7</h2>
+        <div id="Ejem7"></div>
+
+        <script>
+            // recorre la función para cada par (clave, valor)
+            recipeMap.forEach( (value, key, map) => {
+                document.getElementById("Ejem7").innerHTML +=  `${key}: ${value} `;
+            });
+            
+        </script>
+
+        <h2>Ejem8</h2>
+        <div id="Ejem8"></div>
+
+        <script>
+            // array de [clave, valor]
+            document.getElementById("Ejem8").innerHTML += map.get('1');
+        </script>
+
+        <h2>Ejem9</h2>
+        <div id="Ejem9"></div>
+
+        <script>
+            let obj = {
+                name: "John",
+                age: 30
+            };
+
+            let map2 = new Map(Object.entries(obj));
+            //John
+            document.getElementById("Ejem9").innerHTML += map2.get('name');
+        </script>
+
+        <h2>Ejem10</h2>
+        <div id="Ejem10"></div>
+
+        <script>
+            let prices = Object.fromEntries([
+                ['banana', 1],
+                ['orange', 2],
+                ['meat', 4]
+            ]);
+            // ahora prices = { banana: 1, orange: 2, meat: 4 }
+            document.getElementById("Ejem10").innerHTML += prices.orange;
+        </script>
+
+        <h2>Ejem11</h2>
+        <div id="Ejem11"></div>
+
+        <script>
+
+            let map3 = new Map();
+            map3.set('banana', 1);
+            map3.set('orange', 2);
+            map3.set('meat', 4);
+
+            let obj2 = Object.fromEntries(map3.entries()); // hace un objeto simple (*)
+
+            // Hecho!
+            // obj = { banana: 1, orange: 2, meat: 4 }
+
+            document.getElementById("Ejem11").innerHTML += obj2.orange;
+        </script>
+
+    </div>
+
+    <h2>
+        Ejercicio 1: Crear un Map de Personajes Crea un objeto Map llamado
+        personajes donde las claves sean los nombres de algunos personajes
+        de Los Simpsons y los valores sean las ocupaciones de esos personajes.
+    </h2>
+    <div id="salida1"></div>
+
+    <script>
+
+        let simpsons = new Map([
+            ["Homer","Nose"],
+            ["Bart","Estudiante"],
+            ["March", "Ama de casa"]
+        ]);
+
+    </script>
+
+    <h2>
+        Ejercicio 2: Imprimir Ocupaciones Itera sobre el mapa de personajes e imprime en la consola
+        el nombre del personaje seguido de su ocupación.
+    </h2>
+    <div id="salida2"></div>
+
+    <script>
+
+        let salida2 = "";
+
+        simpsons.forEach((elem,key)=>{
+            salida2 += `${key}: ${elem}<br>`;
+        });
+
+        document.getElementById("salida2").innerHTML = salida2;
+
+    </script>
+
+    <h2>
+        Ejercicio 3: Encontrar Personajes por Ocupación Escribe una función
+        que tome el mapa de personajes y una ocupación como argumentos, y
+        devuelva un array con los nombres de los personajes que tienen esa
+        ocupación.
+    </h2>
+    <div id="salida3"></div>
+
+    <script>
+
+        let nombresOcupacion = (mapa,ocupacion) =>{
+            let nombres = [];
+            mapa.forEach((ocup,nombre) =>{
+                if(ocup === ocupacion){
+                    nombres.push(nombre);
+                }
+            })
+            return nombres;
+        };
+
+        let noms = nombresOcupacion(simpsons,"Nose")
+
+        document.getElementById("salida3").innerHTML = noms;
+
+    </script>
+
+    <h2>
+        Ejercicio 4: Modificar Ocupación Escribe una función que tome el mapa
+        de personajes, el nombre de un personaje y una nueva ocupación,
+        y actualice la ocupación del personaje en el mapa.
+    </h2>
+    <div id="salida4"></div>
+
+    <script>
+
+        let actualizarOcupacion = (mapa,nombre,ocupacion) =>{
+            return mapa.set(nombre,ocupacion);
+        };
+
+        let salida4 = "";
+    
+        simpsons = actualizarOcupacion(simpsons,"Homer","Bombero");
+
+        simpsons.forEach((elem,key)=>{
+            salida4 += `${key}: ${elem}<br>`;
+        });
+        document.getElementById("salida4").innerHTML = salida4;
+    </script>
+
+    <h2>
+        Ejercicio 5: Contar Ocupaciones Únicas Escribe una función que tome
+        el mapa de personajes y devuelva el número de ocupaciones únicas
+        presentes en el mapa.
+    </h2>
+    <div id="salida5"></div>
+
+    <script>
+
+        let numOcupUnicas = (mapa,ocupacion) => {
+            return new Set(mapa.values()).size;
+        };
+
+        let numOcup = numOcupUnicas(simpsons,"Bombero")
+
+        document.getElementById("salida5").innerHTML = numOcup;
+    </script>
+
+    <h2>
+        Ejercicio 6: Eliminar Personaje Escribe una función que tome
+        el mapa de personajes y el nombre de un personaje, y elimine
+        ese personaje del mapa.
+    </h2>
+    <div id="salida6"></div>
+    <script>
+
+        let eliminarPersonaje = (mapa,nombre) =>{
+            return mapa.delete(nombre);
+        }
+
+        let salida6 = "";
+
+        eliminarPersonaje(simpsons,"Homer");
+        
+        simpsons.forEach((elem,key)=>{
+            salida6 += `${key}: ${elem}<br>`;
+        });
+
+        document.getElementById("salida6").innerHTML = salida6; 
+
+    </script>
+
+    <h2>
+        Ejercicio 7: Combinar dos Maps de Personajes Crea dos mapas de personajes
+        y luego escribe una función que combine ambos mapas en uno solo.
+        En caso de conflictos (mismas claves), suma las ocupaciones.
+    </h2>
+    <div id="salida7"></div>
+
+    <script>
+
+        const mapa1 = new Map([
+            ["Frodo", "Portador del anillo"],
+            ["Aragorn", "Montaraz"],
+        ]);
+
+        const mapa2 = new Map([
+            ["Aragorn", "Rey"],
+            ["Gandalf", "Mago"],
+        ]);
+
+        let combinarMapas = (mapaA, mapaB) =>{
+            const combinado = new Map(mapaA);
+
+            for(const [nombre,ocupacion] of mapaB){
+                if(combinado.has(nombre)){
+                    combinado.set(nombre, `${combinado.get(nombre)}, ${ocupacion}`);
+                }else{
+                    combinado.set(nombre,ocupacion);
+                }
+            }
+
+            return combinado;
+        }
+
+        let combo = combinarMapas(mapa1,mapa2);
+        let salida7 = "";
+
+        combo.forEach((elem,key)=>{
+            salida7 += `${key}: ${elem}<br>`;
+        });
+
+        document.getElementById("salida7").innerHTML = salida7;
+
+    </script>
+
+    <h2>
+        Ejercicio 8: Elimina los personajes repetidos Crea un mapas de
+        personajes nuevo eliminando los personajes que esten repetidos
+        (mismas claves y ocupaciones.)
+    </h2>
+    <div id="salida8"></div>
+
+    <script>
+
+        let eliminarRepetidos = (mapa1,mapa2) => {
+            const resultado = new Map(mapa1)
+            for([nombre,ocupacion] of mapa2){
+                if(!resultado.has(nombre)){
+                    // Solo esta en el segundo mapa, se añade
+                    resultado.set(nombre,ocupacion);
+                }else if(resultado.get(nombre) === ocupacion){
+                    // Misma clave y ocupacion repetida, se elimina
+                    resultado.delete(nombre);
+                }else{
+                    // Misma clave, distinta ocupación, no repetido, se juntan ocupaciones
+                    resultado.set(nombre,`${resultado.get(nombre)}, ${ocupacion}`);
+                }
+            }
+            return resultado
+        };
+
+        let eliminadosRepetidos = eliminarRepetidos(mapa1,mapa2);
+        let salida8 = "";
+
+        eliminadosRepetidos.forEach((elem,key)=>{
+            salida8 += `${key}: ${elem}<br>`;
+        });
+
+        document.getElementById("salida8").innerHTML = salida8;
+
+    </script>
+
+</body>
+
+</html>
