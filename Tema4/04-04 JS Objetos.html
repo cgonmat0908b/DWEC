@@ -30,18 +30,18 @@
     <script>
         
         // Constructor
-        function Alumno(nombre,apellidos,id,NombreModulos,notasModulos){
+        function Alumno(nombre,apellidos,id,nombreModulos,notasModulos){
             this.nombre = nombre;
             this.apellidos = apellidos
             this.id = id;
-            this.NombreModulos = NombreModulos;
+            this.nombreModulos = nombreModulos;
             this.notasModulos = notasModulos;
         };
 
         // setters
-        Alumno.prototype.setNombre = function(nombre) {this.nombre = nombre};
-        Alumno.prototype.setApellidos = function(apellidos) {this.apellidos = apellidos};
-        Alumno.prototype.setId = function(id) {this.id = id};
+        Alumno.prototype.setNombre = function(nombre) {return this.nombre = nombre};
+        Alumno.prototype.setApellidos = function(apellidos) {return this.apellidos = apellidos};
+        Alumno.prototype.setId = function(id) {return this.id = id};
 
         // getters
         Alumno.prototype.getNombre = function() {return this.nombre};
@@ -49,11 +49,11 @@
         Alumno.prototype.getId = function() {return this.id};
 
         // Mostrar módulos
-        Alumno.prototype.modulos = function (id){ document.getElementById(id).innerHTML = this.NombreModulos};
+        Alumno.prototype.mostrarModulos = function (id){ document.getElementById(id).innerHTML = this.nombreModulos};
 
         // Nota módulo
         Alumno.prototype.nota = function(nomMod){
-            let indice = this.NombreModulos.indexOf(nomMod);
+            let indice = this.nombreModulos.indexOf(nomMod);
             document.getElementById("Ej1").innerHTML = this.notasModulos[indice];
         };
 
@@ -87,42 +87,73 @@
     <div id="Ej2"></div>
 
     <script>
-        // Mostrar módulos
-        Alumno.prototype.modulos =(id) => { document.getElementById(id).innerHTML = this.NombreModulos};
 
-        // Nota módulo
-        Alumno.prototype.nota = (nomMod) => {
-            let indice = this.NombreModulos.indexOf(nomMod);
-            document.getElementById("Ej1").innerHTML = this.notasModulos[indice];
+        // Constructor
+        function Alumno(nombre,apellidos,id,nombreModulos,notasModulos){
+            this.nombre = nombre;
+            this.apellidos = apellidos
+            this.id = id;
+            this.nombreModulos = nombreModulos;
+            this.notasModulos = notasModulos;
+
+            // Mostrar módulos
+            this.mostrarModulos = (id) => { document.getElementById(id).innerHTML = this.nombreModulos};
+            
+            // Nota módulo
+            this.nota = (nomMod) => {
+                let indice = this.nombreModulos.indexOf(nomMod);
+                document.getElementById("Ej2").innerHTML = this.notasModulos[indice];
+            };
+
+            // Media notas
+            this.media = (id) => {
+                let suma = this.notasModulos.reduce((acum,num) => acum + num,0)
+                document.getElementById(id).innerHTML = suma / this.notasModulos.length;
+            };
+
+            // Suspensas
+            this.suspensas = (id) => {
+                let suspensas = this.notasModulos.filter((num) => num < 5);
+                document.getElementById(id).innerHTML = suspensas;
+            };
+
+            // Aprobadas
+            this.aprobadas = (id) => {
+                let aprobadas = this.notasModulos.filter((num) => num >= 5);
+                document.getElementById(id).innerHTML = aprobadas;
+            };
+            
+
+            // setters
+            this.setNombre = (nombre) => { this.nombre = nombre};
+            this.setApellidos = (apellidos) => { this.apellidos = apellidos};
+            this.setId = (id) => { this.id = id};
+
+            // getters
+            this.getNombre = () => {return this.nombre};
+            this.getApellidos = () => {return this.apellidos};
+            this.getId = () => {return this.id};
+
         };
 
-        // Media notas
-        Alumno.prototype.media = (id) => {
-            let suma = this.notasModulos.reduce((acum,num) => acum + num,0)
-            document.getElementById(id).innerHTML = suma / this.notasModulos.length;
-        };
 
-        // Suspensas
-        Alumno.prototype.suspensas = (id) => {
-            let suspensas = this.notasModulos.filter((num) => num < 5);
-            document.getElementById(id).innerHTML = suspensas;
-        }
-
-        // Aprobadas
-        Alumno.prototype.aprobadas = (id) => {
-            let aprobadas = this.notasModulos.filter((num) => num >= 5);
-            document.getElementById(id).innerHTML = aprobadas;
-        }
+        
     </script>
 
     <h2>
         Ejercicio 3. Crea un ejemplo que Muestra cada elemento.
     </h2>
     <div id="Ej3"></div>
+    <div id="modulos"></div>
 
     <script>
+        let alum1 = new Alumno("Cristian","González Mateo",1,nombreModulos,notasMods);
+        let salida1 = `<p>Nombre: ${alum1.getNombre()}, Apellidos: ${alum1.getApellidos()}
+        Id: ${alum1.getId()}</p>`;
 
-        document.getElementById("Ej3").innerHTML = ``;
+        alum1.mostrarModulos("modulos");
+
+        document.getElementById("Ej3").innerHTML = salida1;
     </script>
 
     <h2></h2>
