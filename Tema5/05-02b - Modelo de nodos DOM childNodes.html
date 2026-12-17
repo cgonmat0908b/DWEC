@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <h2>
+        Ejercicio 1: Crear elementos simples con createElement(), createTextNode() y appendChild()
+    </h2>
+
+    <script>
+
+        let botonDinamico = document.createElement("button");
+        let textoBoton = document.createTextNode("Crear parrafo de manera dinamica");
+        
+        botonDinamico.appendChild(textoBoton);
+        document.body.appendChild(botonDinamico);
+
+        let crearParrafo = () =>{
+            let p = document.createElement("p");
+            let texto = document.createTextNode("Este párrafo fue creado dinámicamente");
+            p.appendChild(texto);
+            document.body.appendChild(p);
+        }
+        
+        botonDinamico.onclick = crearParrafo;
+
+    </script>
+
+    <h2>
+        Ejercicio 2: Lista dinámica
+    </h2>
+
+    <ul id="lista">
+
+        <script>
+            let lista = document.getElementById("lista");
+
+            for(let i = 1; i <= 5; i++){
+                let li = document.createElement("li");
+                let texto = document.createTextNode("Elemento " + i);
+                li.appendChild(texto);
+                lista.appendChild(li);
+            }
+        </script>
+    
+    </ul>
+
+    <h2>
+        Ejercicio 3: Lista dinámica
+    </h2>
+
+    <select id="sel1">
+
+    </select>
+
+    <script>
+
+        let arr = [
+            {text : "Opcion 1", value : 1 },
+            {text : "Opcion 2", value : 2 },
+            {text : "Opcion 3", value : 3 }
+        ];
+
+        let idEj3 = document.getElementById("sel1");
+
+        for(let i = 0; i < arr.length;i++){
+            let opcion = document.createElement("option");
+            let texto = document.createTextNode(arr[i].text);
+            opcion.appendChild(texto);
+            opcion.value = arr[i.value];
+            idEj3.appendChild(opcion);
+        }
+
+    </script>
+
+    <h2>
+        Ejercicio 4: Lista dinámica = Igual que el 5
+    </h2>
+
+    <h2>
+        Ejercicio 5: Contar nodos hijos con childNodes
+    </h2>
+    
+    <div id="contenedor">
+        <p>Texto 1</p>
+        <p>Texto 2</p>
+    </div>
+
+    <script>
+        let div = document.getElementById("contenedor");
+        let cantidadNodos = div.childNodes.length;
+        let tipos = [];
+        for(let i = 0; i < cantidadNodos;i++){
+            tipos.push(div.childNodes[i].nodeType);
+        }
+
+        let p = document.createElement("p");
+        let texto = document.createTextNode(`Cantidad de nodos: ${cantidadNodos}, Tipos de cada nodo: ${tipos.join("-")}`);
+        p.appendChild(texto);
+        document.body.appendChild(p);
+    </script>
+
+    <h2>
+        Ejercicio 6: Cambiar texto usando childNodes
+        Modifica el texto del primer nodo de tipo texto que encuentres dentro del contenedor del ejercicio 2 y 3
+        para que diga: “Opcion modificada”
+    </h2>
+    
+</body>
+
+</html>
