@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Práctica 04-04 Objetos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f2f5f9;
+            color: #202938;
+            font: 16px/1.5 system-ui, Arial, sans-serif;
+        }
+
+        header,
+        main {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        header {
+            padding: 28px 22px 10px;
+        }
+
+        main {
+            padding: 0 22px 50px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+        }
+
+        .exercise {
+            background: white;
+            border: 1px solid #dce3ec;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 18px 0;
+        }
+
+        .output {
+            margin: 10px 0;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #dce3ec;
+            border-radius: 7px;
+            min-height: 42px;
+            overflow-x: auto;
+            overflow-wrap: anywhere;
+        }
+
+        code {
+            background: #eef2f7;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #172033;
+            color: #e6edf7;
+            padding: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Cristian González Mateo</h1>
+        <p><strong>Práctica 04-04 Objetos</strong></p>
+    </header>
+    <main>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 1. Objeto alumno</h2>
+            <p>Propiedades: <code>nombre</code>, <code>apellidos</code>, <code>id</code>, <code>nombreModulos</code>,
+                <code>notasModulos</code> (arrays paralelos). Métodos: set y get de nombre, apellidos e id,
+                <code>mostrarModulos(id)</code>, <code>nota(nombreModulo)</code>, <code>media(id)</code>,
+                <code>suspensas(id)</code> y <code>aprobadas(id)</code>.</p>
+            <p><strong>Get y set:</strong></p>
+            <div id="salida1Get" class="output"></div>
+            <p><strong>mostrarModulos(id):</strong></p>
+            <div id="salida1Modulos" class="output"></div>
+            <p><strong>nota(nombreModulo):</strong></p>
+            <div id="salida1Nota" class="output"></div>
+            <p><strong>media(id):</strong></p>
+            <div id="salida1Media" class="output"></div>
+            <p><strong>suspensas(id):</strong></p>
+            <div id="salida1Suspensas" class="output"></div>
+            <p><strong>aprobadas(id):</strong></p>
+            <div id="salida1Aprobadas" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 1 //////////////////////////////////////////////////
+
+            // Definición de la "Clase" Alumno (función constructora)
+            function Alumno(nombre, apellidos, id, nombreModulos, notasModulos) {
+                // Propiedades
+                this.nombre = nombre;
+                this.apellidos = apellidos;
+                this.id = id;
+                this.nombreModulos = nombreModulos; // arrays paralelos:
+                this.notasModulos = notasModulos;   // nombreModulos[i] tiene la nota notasModulos[i]
+
+                // Métodos set y get
+                this.setNombre = function (nombre) {
+                    this.nombre = nombre;
+                };
+                this.getNombre = function () {
+                    return this.nombre;
+                };
+                this.setApellidos = function (apellidos) {
+                    this.apellidos = apellidos;
+                };
+                this.getApellidos = function () {
+                    return this.apellidos;
+                };
+                this.setId = function (id) {
+                    this.id = id;
+                };
+                this.getId = function () {
+                    return this.id;
+                };
+
+                // Muestra el nombre de los módulos en el elemento con ese id
+                this.mostrarModulos = function (id) {
+                    document.getElementById(id).innerHTML = this.nombreModulos.join(", ");
+                };
+
+                // Devuelve la nota del módulo indicado
+                this.nota = function (nombreModulo) {
+                    let posicion = this.nombreModulos.indexOf(nombreModulo);
+                    return this.notasModulos[posicion];
+                };
+
+                // Muestra la media en el elemento con ese id
+                this.media = function (id) {
+                    let suma = 0;
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        suma += this.notasModulos[i];
+                    }
+                    document.getElementById(id).innerHTML = (suma / this.notasModulos.length).toFixed(2);
+                };
+
+                // Muestra las notas suspensas (< 5) en el elemento con ese id
+                this.suspensas = function (id) {
+                    let texto = "";
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        if (this.notasModulos[i] < 5) {
+                            texto += this.nombreModulos[i] + ": " + this.notasModulos[i] + "<br>";
+                        }
+                    }
+                    document.getElementById(id).innerHTML = texto;
+                };
+
+                // Muestra las notas aprobadas (>= 5) en el elemento con ese id
+                this.aprobadas = function (id) {
+                    let texto = "";
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        if (this.notasModulos[i] >= 5) {
+                            texto += this.nombreModulos[i] + ": " + this.notasModulos[i] + "<br>";
+                        }
+                    }
+                    document.getElementById(id).innerHTML = texto;
+                };
+            }
+
+            let alumno1 = new Alumno("Lucía", "Martín Ruiz", 1,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [8, 4, 6.5, 3, 7]);
+
+            // get y set
+            let textoGet = "Antes: " + alumno1.getNombre() + " " + alumno1.getApellidos() + " (id " + alumno1.getId() + ")<br>";
+            alumno1.setNombre("Lucía María");
+            alumno1.setApellidos("Martín Ortega");
+            alumno1.setId(10);
+            textoGet += "Después de los set: " + alumno1.getNombre() + " " + alumno1.getApellidos() + " (id " + alumno1.getId() + ")";
+            document.getElementById("salida1Get").innerHTML = textoGet;
+
+            alumno1.mostrarModulos("salida1Modulos");
+            document.getElementById("salida1Nota").innerHTML = "Nota de DWEC: " + alumno1.nota("DWEC");
+            alumno1.media("salida1Media");
+            alumno1.suspensas("salida1Suspensas");
+            alumno1.aprobadas("salida1Aprobadas");
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 2. Alumno con funciones flecha</h2>
+            <p>El mismo objeto, pero con todos los métodos escritos con la notación <code>() =&gt;</code>.</p>
+            <p><strong>Get y set:</strong></p>
+            <div id="salida2Get" class="output"></div>
+            <p><strong>mostrarModulos(id):</strong></p>
+            <div id="salida2Modulos" class="output"></div>
+            <p><strong>nota(nombreModulo):</strong></p>
+            <div id="salida2Nota" class="output"></div>
+            <p><strong>media(id):</strong></p>
+            <div id="salida2Media" class="output"></div>
+            <p><strong>suspensas(id):</strong></p>
+            <div id="salida2Suspensas" class="output"></div>
+            <p><strong>aprobadas(id):</strong></p>
+            <div id="salida2Aprobadas" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 2 //////////////////////////////////////////////////
+
+            // Dentro de la función constructora, las funciones flecha toman el this del
+            // constructor, que es el objeto que se está creando.
+            function AlumnoFlecha(nombre, apellidos, id, nombreModulos, notasModulos) {
+                // Propiedades
+                this.nombre = nombre;
+                this.apellidos = apellidos;
+                this.id = id;
+                this.nombreModulos = nombreModulos;
+                this.notasModulos = notasModulos;
+
+                // Métodos set y get
+                this.setNombre = (nombre) => {
+                    this.nombre = nombre;
+                };
+                this.getNombre = () => this.nombre;
+                this.setApellidos = (apellidos) => {
+                    this.apellidos = apellidos;
+                };
+                this.getApellidos = () => this.apellidos;
+                this.setId = (id) => {
+                    this.id = id;
+                };
+                this.getId = () => this.id;
+
+                this.mostrarModulos = (id) => {
+                    document.getElementById(id).innerHTML = this.nombreModulos.join(", ");
+                };
+
+                this.nota = (nombreModulo) => {
+                    let posicion = this.nombreModulos.indexOf(nombreModulo);
+                    return this.notasModulos[posicion];
+                };
+
+                this.media = (id) => {
+                    let suma = 0;
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        suma += this.notasModulos[i];
+                    }
+                    document.getElementById(id).innerHTML = (suma / this.notasModulos.length).toFixed(2);
+                };
+
+                this.suspensas = (id) => {
+                    let texto = "";
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        if (this.notasModulos[i] < 5) {
+                            texto += this.nombreModulos[i] + ": " + this.notasModulos[i] + "<br>";
+                        }
+                    }
+                    document.getElementById(id).innerHTML = texto;
+                };
+
+                this.aprobadas = (id) => {
+                    let texto = "";
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        if (this.notasModulos[i] >= 5) {
+                            texto += this.nombreModulos[i] + ": " + this.notasModulos[i] + "<br>";
+                        }
+                    }
+                    document.getElementById(id).innerHTML = texto;
+                };
+            }
+
+            let alumno2 = new AlumnoFlecha("Pablo", "Sánchez Gil", 2,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [5, 9, 2, 6, 4.5]);
+
+            let textoGet2 = "Antes: " + alumno2.getNombre() + " " + alumno2.getApellidos() + " (id " + alumno2.getId() + ")<br>";
+            alumno2.setNombre("Pablo José");
+            alumno2.setApellidos("Sánchez Vega");
+            alumno2.setId(20);
+            textoGet2 += "Después de los set: " + alumno2.getNombre() + " " + alumno2.getApellidos() + " (id " + alumno2.getId() + ")";
+            document.getElementById("salida2Get").innerHTML = textoGet2;
+
+            alumno2.mostrarModulos("salida2Modulos");
+            document.getElementById("salida2Nota").innerHTML = "Nota de DWES: " + alumno2.nota("DWES");
+            alumno2.media("salida2Media");
+            alumno2.suspensas("salida2Suspensas");
+            alumno2.aprobadas("salida2Aprobadas");
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 3. Mostrar cada elemento</h2>
+            <p>Recorrido del objeto <code>alumno1</code> del ejercicio 1 con <code>for...in</code>, mostrando cada
+                clave con su valor.</p>
+            <div id="salida3" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 3 //////////////////////////////////////////////////
+
+            let textoElementos = "";
+            for (let clave in alumno1) {
+                if (typeof alumno1[clave] == "function") {
+                    textoElementos += clave + ": [método]<br>";
+                } else {
+                    textoElementos += clave + ": " + alumno1[clave] + "<br>";
+                }
+            }
+            document.getElementById("salida3").innerHTML = textoElementos;
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 4. Objeto clase (array de alumnos)</h2>
+            <p>Array de alumnos con los métodos <code>matricular(alumno)</code>, <code>eliminar(alumno)</code>,
+                <code>numero()</code> y <code>mostrar(id)</code>, escritos con notación anónima (flecha).</p>
+            <p><strong>Después de matricular a tres alumnos:</strong></p>
+            <div id="salida4a" class="output"></div>
+            <p><strong>Después de eliminar a Pablo:</strong></p>
+            <div id="salida4b" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 4 //////////////////////////////////////////////////
+
+            // El objeto clase es un array; le añadimos los métodos como propiedades.
+            // En las funciones flecha no hay this propio, por eso usamos el nombre del array.
+            let clase = [];
+
+            clase.matricular = (alumno) => {
+                clase.push(alumno);
+            };
+
+            clase.eliminar = (alumno) => {
+                let posicion = clase.indexOf(alumno);
+                if (posicion != -1) {
+                    clase.splice(posicion, 1);
+                }
+            };
+
+            clase.numero = () => clase.length;
+
+            clase.mostrar = (id) => {
+                let texto = "";
+                for (let i = 0; i < clase.length; i++) {
+                    texto += clase[i].nombre + " " + clase[i].apellidos + "<br>";
+                }
+                document.getElementById(id).innerHTML = texto;
+            };
+
+            let alumno3 = new Alumno("Marta", "López Díaz", 3,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [7, 8, 9, 6, 5]);
+
+            clase.matricular(alumno1);
+            clase.matricular(alumno2);
+            clase.matricular(alumno3);
+            clase.mostrar("salida4a");
+            document.getElementById("salida4a").innerHTML += "Número de alumnos: " + clase.numero();
+
+            clase.eliminar(alumno2);
+            clase.mostrar("salida4b");
+            document.getElementById("salida4b").innerHTML += "Número de alumnos: " + clase.numero();
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 5. Objeto instituto literal</h2>
+            <p>Objeto literal con <code>nombre</code>, <code>direccion</code> e <code>id</code>.</p>
+            <div id="salida5" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 5 //////////////////////////////////////////////////
+
+            let instituto = {
+                nombre: "IES Los Olivos",
+                direccion: "Calle Mayor, 1",
+                id: 1
+            };
+
+            document.getElementById("salida5").innerHTML =
+                "Nombre: " + instituto.nombre + "<br>" +
+                "Dirección: " + instituto["direccion"] + "<br>" +
+                "Id: " + instituto.id;
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 6. Instituto literal con funciones anónimas</h2>
+            <p>Se añaden <code>cambiarnombre()</code> y <code>mostrar(id)</code> dentro del literal con
+                <code>function</code>.</p>
+            <div id="salida6" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 6 //////////////////////////////////////////////////
+
+            // Con funciones anónimas, this es el propio objeto instituto.
+            let institutoAnonimas = {
+                nombre: "IES Los Olivos",
+                direccion: "Calle Mayor, 1",
+                id: 1,
+                cambiarnombre: function (nombre) {
+                    this.nombre = nombre;
+                },
+                mostrar: function (id) {
+                    document.getElementById(id).innerHTML +=
+                        "Nombre: " + this.nombre + " - Dirección: " + this.direccion + " - Id: " + this.id + "<br>";
+                }
+            };
+
+            institutoAnonimas.mostrar("salida6");
+            institutoAnonimas.cambiarnombre("IES Las Palmeras");
+            institutoAnonimas.mostrar("salida6");
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 7. Instituto literal con funciones flecha</h2>
+            <p>Los mismos métodos, pero con funciones flecha.</p>
+            <div id="salida7" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 7 //////////////////////////////////////////////////
+
+            // En un objeto literal, una función flecha NO tiene this propio: su this es el de
+            // fuera (window). Por eso this.nombre sería undefined y hay que usar el nombre del objeto.
+            let institutoFlechas = {
+                nombre: "IES Los Olivos",
+                direccion: "Calle Mayor, 1",
+                id: 1,
+                cambiarnombre: (nombre) => {
+                    institutoFlechas.nombre = nombre;
+                },
+                mostrar: (id) => {
+                    document.getElementById(id).innerHTML +=
+                        "Nombre: " + institutoFlechas.nombre + " - Dirección: " + institutoFlechas.direccion +
+                        " - Id: " + institutoFlechas.id + "<br>";
+                }
+            };
+
+            institutoFlechas.mostrar("salida7");
+            institutoFlechas.cambiarnombre("IES Las Palmeras");
+            institutoFlechas.mostrar("salida7");
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 8. this con función anónima y con función flecha</h2>
+            <p>La función anónima del <code>setTimeout</code> se ejecuta en el ámbito de <code>window</code>, así que
+                su <code>this.age</code> es 10. La función flecha conserva el <code>this</code> de
+                <code>Person2</code>, así que su <code>this.age</code> es 42.</p>
+            <div id="msg" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 8 //////////////////////////////////////////////////
+
+            var p = new Person1();
+
+            window.age = 10; // <- Age en ventana
+
+            function Person1() {
+                this.age = 41; // <- Age en Persona1
+                setTimeout(function () {
+                    // <-- La función ejecutando en el ámbito de window
+                    document.getElementById('msg').innerHTML += "<br> funcion anonima this.age1:" + this.age; // genera "10" porque la función se ejecuta en el ámbito de window
+                }, 100);
+            }
+
+            function Person2() {
+                this.age = 42; // <- Age en Persona2
+                setTimeout(() => {
+                    // <-- La función flecha ejecutando en Person2
+                    document.getElementById('msg').innerHTML += "<br> funcion flecha this.age2:" + this.age; // genera "42" porque la flecha toma el this de Person2
+                }, 100);
+            }
+
+            var p = new Person2();
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 10. Métodos añadidos con prototype</h2>
+            <p>Se añaden de forma dinámica a <code>Alumno</code> (ejercicio 1) los métodos <code>nombreCompleto()</code>,
+                <code>notaMaxima()</code> y <code>notaMinima()</code>. Se usan funciones normales porque con
+                <code>prototype</code> no se pueden usar funciones flecha.</p>
+            <div id="salida10" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 10 /////////////////////////////////////////////////
+
+            Alumno.prototype.nombreCompleto = function () {
+                return this.nombre + " " + this.apellidos;
+            };
+
+            Alumno.prototype.notaMaxima = function () {
+                return Math.max(...this.notasModulos);
+            };
+
+            Alumno.prototype.notaMinima = function () {
+                return Math.min(...this.notasModulos);
+            };
+
+            // Están disponibles en todos los alumnos, también en los creados antes
+            document.getElementById("salida10").innerHTML =
+                alumno1.nombreCompleto() + " - Nota máxima: " + alumno1.notaMaxima() + " - Nota mínima: " + alumno1.notaMinima() + "<br>" +
+                alumno3.nombreCompleto() + " - Nota máxima: " + alumno3.notaMaxima() + " - Nota mínima: " + alumno3.notaMinima();
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 11. Especial Santa Claus</h2>
+            <p><code>organizeInventory(inventory)</code> agrupa los juguetes por categoría y suma las cantidades de los
+                que se llaman igual.</p>
+            <p><strong>inventory:</strong></p>
+            <div id="salida11a" class="output"></div>
+            <p><strong>inventory2:</strong></p>
+            <div id="salida11b" class="output"></div>
+            <p><strong>Array vacío:</strong></p>
+            <div id="salida11c" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 11 /////////////////////////////////////////////////
+
+            const inventory = [
+                { name: 'doll', quantity: 5, category: 'toys' },
+                { name: 'car', quantity: 3, category: 'toys' },
+                { name: 'ball', quantity: 2, category: 'sports' },
+                { name: 'car', quantity: 2, category: 'toys' },
+                { name: 'racket', quantity: 4, category: 'sports' },
+                { name: 'racket', quantity: 7, category: 'sports' }
+            ];
+
+            const inventory2 = [
+                { name: 'book', quantity: 10, category: 'education' },
+                { name: 'book', quantity: 5, category: 'education' },
+                { name: 'paint', quantity: 3, category: 'art' }
+            ];
+
+            /**
+             * @param {{ name: string, quantity: number, category: string }[]} inventory
+             * @returns {object} The organized inventory
+             */
+            function organizeInventory(inventory) {
+                let resultado = {};
+
+                for (let juguete of inventory) {
+                    // Si la categoría todavía no existe, se crea vacía
+                    if (resultado[juguete.category] == undefined) {
+                        resultado[juguete.category] = {};
+                    }
+                    // Si el juguete todavía no existe en esa categoría, empieza en 0
+                    if (resultado[juguete.category][juguete.name] == undefined) {
+                        resultado[juguete.category][juguete.name] = 0;
+                    }
+                    resultado[juguete.category][juguete.name] += juguete.quantity;
+                }
+
+                return resultado;
+            }
+
+            document.getElementById("salida11a").innerHTML = JSON.stringify(organizeInventory(inventory));
+            document.getElementById("salida11b").innerHTML = JSON.stringify(organizeInventory(inventory2));
+            document.getElementById("salida11c").innerHTML = JSON.stringify(organizeInventory([]));
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+    </main>
+</body>
+
+</html>

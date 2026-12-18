@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Práctica 04-05 Objetos ECMA2015 o ES6</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f2f5f9;
+            color: #202938;
+            font: 16px/1.5 system-ui, Arial, sans-serif;
+        }
+
+        header,
+        main {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        header {
+            padding: 28px 22px 10px;
+        }
+
+        main {
+            padding: 0 22px 50px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+        }
+
+        .exercise {
+            background: white;
+            border: 1px solid #dce3ec;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 18px 0;
+        }
+
+        .output {
+            margin: 10px 0;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #dce3ec;
+            border-radius: 7px;
+            min-height: 42px;
+            overflow-x: auto;
+            overflow-wrap: anywhere;
+        }
+
+        code {
+            background: #eef2f7;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Cristian González Mateo</h1>
+        <p><strong>Práctica 04-05 Objetos ECMA2015 o ES6</strong></p>
+    </header>
+    <main>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 1. El ejercicio anterior con class y extends</h2>
+            <p>En la práctica 04-04 se creaba el alumno con una función constructora y después se le añadían
+                <code>nombreCompleto()</code>, <code>notaMaxima()</code> y <code>notaMinima()</code> con
+                <code>prototype</code>. Aquí se hace con <code>class</code> y esos métodos los añade una clase hija con
+                <code>extends</code>.</p>
+            <div id="salida1" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 1 //////////////////////////////////////////////////
+
+            class AlumnoBase {
+                constructor(nombre, apellidos, id, nombreModulos, notasModulos) {
+                    this.nombre = nombre;
+                    this.apellidos = apellidos;
+                    this.id = id;
+                    this.nombreModulos = nombreModulos;
+                    this.notasModulos = notasModulos;
+                }
+            }
+
+            // La clase hija hereda las propiedades y añade los métodos que antes iban en el prototype
+            class AlumnoAmpliado extends AlumnoBase {
+                constructor(nombre, apellidos, id, nombreModulos, notasModulos) {
+                    super(nombre, apellidos, id, nombreModulos, notasModulos);
+                }
+
+                nombreCompleto() {
+                    return this.nombre + " " + this.apellidos;
+                }
+
+                notaMaxima() {
+                    return Math.max(...this.notasModulos);
+                }
+
+                notaMinima() {
+                    return Math.min(...this.notasModulos);
+                }
+            }
+
+            let alumnoEj1 = new AlumnoAmpliado("Lucía", "Martín Ruiz", 1,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [8, 4, 6.5, 3, 7]);
+
+            document.getElementById("salida1").innerHTML =
+                alumnoEj1.nombreCompleto() + " - Nota máxima: " + alumnoEj1.notaMaxima() +
+                " - Nota mínima: " + alumnoEj1.notaMinima() + "<br>" +
+                "¿Es AlumnoBase? " + (alumnoEj1 instanceof AlumnoBase);
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 2. Clase Alumno</h2>
+            <p>Propiedades: <code>nombre</code>, <code>apellidos</code>, <code>id</code>, <code>nombreModulos</code>,
+                <code>notasModulos</code> (arrays paralelos). Métodos: <code>get</code> y <code>set</code> de nombre,
+                apellidos e id, <code>mostrarModulos(id)</code>, <code>nota(nombreModulo)</code>, <code>media(id)</code>,
+                <code>suspensas(id)</code> y <code>aprobadas(id)</code>.</p>
+            <p><strong>Get y set:</strong></p>
+            <div id="salida2Get" class="output"></div>
+            <p><strong>mostrarModulos(id):</strong></p>
+            <div id="salida2Modulos" class="output"></div>
+            <p><strong>nota(nombreModulo):</strong></p>
+            <div id="salida2Nota" class="output"></div>
+            <p><strong>media(id):</strong></p>
+            <div id="salida2Media" class="output"></div>
+            <p><strong>suspensas(id):</strong></p>
+            <div id="salida2Suspensas" class="output"></div>
+            <p><strong>aprobadas(id):</strong></p>
+            <div id="salida2Aprobadas" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 2 //////////////////////////////////////////////////
+
+            class Alumno {
+                constructor(nombre, apellidos, id, nombreModulos, notasModulos) {
+                    // Las propiedades con get/set se guardan con _ para que no choquen con el get/set
+                    this._nombre = nombre;
+                    this._apellidos = apellidos;
+                    this._id = id;
+                    this.nombreModulos = nombreModulos; // arrays paralelos
+                    this.notasModulos = notasModulos;
+                }
+
+                // get y set
+                get nombre() {
+                    return this._nombre;
+                }
+                set nombre(nombre) {
+                    this._nombre = nombre;
+                }
+
+                get apellidos() {
+                    return this._apellidos;
+                }
+                set apellidos(apellidos) {
+                    this._apellidos = apellidos;
+                }
+
+                get id() {
+                    return this._id;
+                }
+                set id(id) {
+                    this._id = id;
+                }
+
+                // Muestra los módulos en el elemento con ese id y devuelve el string
+                mostrarModulos(id) {
+                    let texto = this.nombreModulos.join(", ");
+                    document.getElementById(id).innerHTML = texto;
+                    return texto;
+                }
+
+                // Devuelve un string con la nota del módulo
+                nota(nombreModulo) {
+                    let posicion = this.nombreModulos.indexOf(nombreModulo);
+                    return nombreModulo + ": " + this.notasModulos[posicion];
+                }
+
+                media(id) {
+                    let suma = 0;
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        suma += this.notasModulos[i];
+                    }
+                    document.getElementById(id).innerHTML = (suma / this.notasModulos.length).toFixed(2);
+                }
+
+                suspensas(id) {
+                    let texto = "";
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        if (this.notasModulos[i] < 5) {
+                            texto += this.nombreModulos[i] + ": " + this.notasModulos[i] + "<br>";
+                        }
+                    }
+                    document.getElementById(id).innerHTML = texto;
+                }
+
+                aprobadas(id) {
+                    let texto = "";
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+                        if (this.notasModulos[i] >= 5) {
+                            texto += this.nombreModulos[i] + ": " + this.notasModulos[i] + "<br>";
+                        }
+                    }
+                    document.getElementById(id).innerHTML = texto;
+                }
+            }
+
+            let alumno1 = new Alumno("Pablo", "Sánchez Gil", 2,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [5, 9, 2, 6, 4.5]);
+
+            // Con get y set se usan como si fueran propiedades
+            let textoGet = "Antes: " + alumno1.nombre + " " + alumno1.apellidos + " (id " + alumno1.id + ")<br>";
+            alumno1.nombre = "Pablo José";
+            alumno1.apellidos = "Sánchez Vega";
+            alumno1.id = 20;
+            textoGet += "Después de los set: " + alumno1.nombre + " " + alumno1.apellidos + " (id " + alumno1.id + ")";
+            document.getElementById("salida2Get").innerHTML = textoGet;
+
+            alumno1.mostrarModulos("salida2Modulos");
+            document.getElementById("salida2Nota").innerHTML = alumno1.nota("DWES");
+            alumno1.media("salida2Media");
+            alumno1.suspensas("salida2Suspensas");
+            alumno1.aprobadas("salida2Aprobadas");
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 3. Clase como array de alumnos</h2>
+            <p><code>Clase</code> hereda de <code>Array</code> y tiene los métodos <code>matricular(alumno)</code>,
+                <code>eliminar(alumno)</code>, <code>numero()</code> y <code>mostrar(id)</code> con notación anónima
+                (flecha).</p>
+            <p><strong>Después de matricular a tres alumnos:</strong></p>
+            <div id="salida3a" class="output"></div>
+            <p><strong>Después de eliminar a Pablo:</strong></p>
+            <div id="salida3b" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 3 //////////////////////////////////////////////////
+
+            class Clase extends Array {
+                constructor(...elementos) {
+                    super(...elementos);
+
+                    // Las funciones flecha toman el this del constructor, que es el propio array
+                    this.matricular = (alumno) => {
+                        this.push(alumno);
+                    };
+
+                    this.eliminar = (alumno) => {
+                        let posicion = this.indexOf(alumno);
+                        if (posicion != -1) {
+                            this.splice(posicion, 1);
+                        }
+                    };
+
+                    this.numero = () => this.length;
+
+                    this.mostrar = (id) => {
+                        let texto = "";
+                        for (let i = 0; i < this.length; i++) {
+                            texto += this[i].nombre + " " + this[i].apellidos + "<br>";
+                        }
+                        document.getElementById(id).innerHTML = texto;
+                    };
+                }
+            }
+
+            let alumno2 = new Alumno("Marta", "López Díaz", 3,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [7, 8, 9, 6, 5]);
+            let alumno3 = new Alumno("Javier", "Romero Pérez", 4,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [3, 5, 6, 4, 8]);
+
+            let clase = new Clase();
+            clase.matricular(alumno1);
+            clase.matricular(alumno2);
+            clase.matricular(alumno3);
+            clase.mostrar("salida3a");
+            document.getElementById("salida3a").innerHTML += "Número de alumnos: " + clase.numero();
+
+            clase.eliminar(alumno1);
+            clase.mostrar("salida3b");
+            document.getElementById("salida3b").innerHTML += "Número de alumnos: " + clase.numero();
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 4. AlumnoFP y AlumnoFPDual</h2>
+            <p><code>AlumnoFP</code> hereda de <code>Alumno</code> y tiene <code>empresaFct</code> y
+                <code>hacerFCT(empresa)</code>. <code>AlumnoFPDual</code> hereda de <code>AlumnoFP</code> y tiene
+                <code>empresaFctDual</code> y <code>hacerFCTDual(empresaDual)</code>.</p>
+            <div id="salida4" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 4 //////////////////////////////////////////////////
+
+            class AlumnoFP extends Alumno {
+                constructor(nombre, apellidos, id, nombreModulos, notasModulos) {
+                    super(nombre, apellidos, id, nombreModulos, notasModulos);
+                    this.empresaFct = "";
+                }
+
+                hacerFCT(empresa) {
+                    this.empresaFct = empresa;
+                }
+            }
+
+            class AlumnoFPDual extends AlumnoFP {
+                constructor(nombre, apellidos, id, nombreModulos, notasModulos) {
+                    super(nombre, apellidos, id, nombreModulos, notasModulos);
+                    this.empresaFctDual = "";
+                }
+
+                hacerFCTDual(empresaDual) {
+                    this.empresaFctDual = empresaDual;
+                }
+            }
+
+            let alumnoFP = new AlumnoFP("Ana", "Torres Ruiz", 5,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [6, 7, 5, 8, 9]);
+            alumnoFP.hacerFCT("Empresa Web S.L.");
+
+            let alumnoDual = new AlumnoFPDual("Sergio", "Navarro Gil", 6,
+                ["DWEC", "DWES", "DIW", "DAW", "EIE"],
+                [9, 8, 7, 6, 5]);
+            alumnoDual.hacerFCT("Desarrollos Sur S.A.");
+            alumnoDual.hacerFCTDual("Software Málaga S.L.");
+
+            // Los métodos heredados de Alumno también funcionan
+            document.getElementById("salida4").innerHTML =
+                "AlumnoFP: " + alumnoFP.nombre + " " + alumnoFP.apellidos +
+                " - FCT en: " + alumnoFP.empresaFct + " - " + alumnoFP.nota("DWEC") + "<br>" +
+                "AlumnoFPDual: " + alumnoDual.nombre + " " + alumnoDual.apellidos +
+                " - FCT en: " + alumnoDual.empresaFct + " - FCT Dual en: " + alumnoDual.empresaFctDual +
+                " - " + alumnoDual.nota("DWEC");
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+        <!-- ===================================================================== -->
+        <section class="exercise">
+            <h2>Ejercicio 5. Mixin matricular</h2>
+            <p>El mixin <code>matricular</code> tiene el método <code>matricula(clase)</code>, que matricula al alumno
+                en una <code>Clase</code> del ejercicio 3. Se asigna con <code>Object.assign</code> a
+                <code>Alumno</code>, <code>AlumnoFP</code> y <code>AlumnoFPDual</code>.</p>
+            <div id="salida5" class="output"></div>
+        </section>
+
+        <script>
+            /////////////////////// Ejercicio 5 //////////////////////////////////////////////////
+
+            // mixin
+            let matricular = {
+                matricula(clase) {
+                    clase.matricular(this);
+                }
+            };
+
+            // copia los métodos en las tres clases
+            Object.assign(Alumno.prototype, matricular);
+            Object.assign(AlumnoFP.prototype, matricular);
+            Object.assign(AlumnoFPDual.prototype, matricular);
+
+            let claseDAW = new Clase();
+            alumno2.matricula(claseDAW);     // Alumno
+            alumnoFP.matricula(claseDAW);    // AlumnoFP
+            alumnoDual.matricula(claseDAW);  // AlumnoFPDual
+
+            claseDAW.mostrar("salida5");
+            document.getElementById("salida5").innerHTML += "Número de alumnos: " + claseDAW.numero();
+            /////////////////////////////////////////////////////////////////////////////////////
+        </script>
+
+    </main>
+</body>
+
+</html>
